@@ -31,6 +31,7 @@ class User(Base):
     is_suspended: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
     is_admin: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
     is_private: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    show_on_leaderboard: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
     aura_points: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     day_streak: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     timezone_name: Mapped[str] = mapped_column(String(64), nullable=False, default="UTC")

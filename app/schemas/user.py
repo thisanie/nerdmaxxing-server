@@ -46,6 +46,15 @@ class UserProfileResponse(BaseModel):
 
 class MyUserProfileResponse(UserProfileResponse):
     is_admin: bool
+    show_on_leaderboard: bool = True
+
+
+class LeaderboardPreferenceUpdate(BaseModel):
+    show_on_leaderboard: bool
+
+
+class LeaderboardPreferenceResponse(BaseModel):
+    show_on_leaderboard: bool
 
 
 class UserProfileUpdate(BaseModel):

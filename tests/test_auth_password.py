@@ -129,8 +129,11 @@ def test_self_profile_includes_admin_flag_without_changing_public_profile(monkey
 
     result = users_api.get_my_profile(
         db=None,
-        current_user=SimpleNamespace(id="user-1", is_admin=True),
+        current_user=SimpleNamespace(
+            id="user-1", is_admin=True, show_on_leaderboard=True
+        ),
     )
 
     assert result.is_admin is True
+    assert result.show_on_leaderboard is True
     assert "is_admin" not in profile.model_dump()

@@ -283,7 +283,7 @@ Response:
 
 Entries are ordered by metric descending, aura descending, achievement timestamp ascending, and user ID ascending. Competition ranking is used for equal metric values (`1, 2, 2, 4`), and `viewer.rank` uses the same metric ranking. Pagination is server-side and stable across pages.
 
-Only public users and public, published challenges are included. Deleted, suspended, private, or opted-out users and private/draft challenge completions are excluded. Only public profile fields are returned; email and private challenge data are never exposed. Users with zero activity remain eligible and return zero metric values. `viewer` is null for unauthenticated requests or when the authenticated user is not eligible for the selected public ranking.
+Only public users and public, published challenges are included. Deleted, suspended, private, or opted-out users and private/draft challenge completions are excluded. Only public profile fields are returned; email and private challenge data are never exposed. Users with zero activity remain eligible and return zero metric values. `viewer` is null for unauthenticated requests or when the authenticated user is not otherwise eligible for the selected ranking. An opted-out authenticated user still receives their personal `viewer.rank`, calculated among otherwise eligible users, but is omitted from `entries` and `total`; their removal shifts the displayed leaderboard positions accordingly.
 
 ### Notification routing payloads
 
@@ -387,11 +387,21 @@ Returns `409 Conflict` when the requested username is unavailable.
 
 Requires authentication. Returns the current user's profile, including the
 boolean `is_admin` flag. This flag is only present on the authenticated
-self-profile response and is not included in public user profiles.
+self-profile response and is not included in public user profiles. The response
+also includes `show_on_leaderboard`, which defaults to `true` and controls
+whether the user appears in public leaderboard entries.
 
 ### `PATCH /api/v1/users/me/profile`
 
 Requires authentication. Accepts `multipart/form-data` with optional `name`, `bio`, and `avatar` fields. The `avatar` field must be an image file and replaces the current profile avatar in blob storage.
+
+### `PATCH /api/v1/users/me/leaderboard-preference`
+
+Requires authentication. Updates whether the current user appears in public
+leaderboard entries. Send JSON `{"show_on_leaderboard": false}` to opt out or
+`{"show_on_leaderboard": true}` to opt back in. The response contains the
+updated `show_on_leaderboard` value. Opting out does not hide the user's own
+`viewer.rank` when they view the leaderboard.
 
 ### `GET /api/v1/users/me/followers?search={search}&limit={limit}&offset={offset}`
 
