@@ -35,7 +35,14 @@ def _player_rank_expression():
     )
 
 
-def _ranking_query(db: Session, period: str, metric: str, player_rank: str | None, now: datetime):
+def _ranking_query(
+    db: Session,
+    period: str,
+    metric: str,
+    player_rank: str | None,
+    now: datetime,
+    include_opted_out: bool = False,
+):
     start = period_start(period, now)
     aura_filters = [AuraTransaction.created_at >= start] if start else []
     completion_filters = [*public_challenge_conditions(), ChallengeParticipant.completion_status == "COMPLETED"]
@@ -104,6 +111,8 @@ def _ranking_query(db: Session, period: str, metric: str, player_rank: str | Non
         .outerjoin(lifetime_completion_subquery, lifetime_completion_subquery.c.user_id == User.id)
         .where(*PUBLIC_USER)
     )
+    if not include_opted_out:
+        statement = statement.where(User.show_on_leaderboard.is_(True))
     if player_rank:
         minimum = dict((rank, minimum) for rank, minimum, _ in RANK_THRESHOLDS)[player_rank]
         maximum = next(maximum for rank, _, maximum in RANK_THRESHOLDS if rank == player_rank)
@@ -135,10 +144,18 @@ def get_leaderboard(
     ).all()
     viewer = None
     if current_user is not None:
-        viewer_rows = db.execute(statement.where(User.id == current_user.id)).all()
+        viewer_statement = statement
+        viewer_metric_expression = metric_value
+        if not current_user.show_on_leaderboard:
+            viewer_statement, viewer_metric_expression, _ = _ranking_query(
+                db, period, metric, player_rank, datetime.utcnow(), include_opted_out=True
+            )
+        viewer_rows = db.execute(viewer_statement.where(User.id == current_user.id)).all()
         if viewer_rows:
             viewer_metric = viewer_rows[0].metric_value
-            ranked_values = statement.with_only_columns(metric_value.label("metric_value")).subquery()
+            ranked_values = viewer_statement.with_only_columns(
+                viewer_metric_expression.label("metric_value")
+            ).subquery()
             rank = (db.scalar(select(func.count()).select_from(ranked_values).where(ranked_values.c.metric_value > viewer_metric)) or 0) + 1
             viewer = LeaderboardViewerResponse(rank=rank, metric_value=viewer_metric, user_id=current_user.id)
     entries = []

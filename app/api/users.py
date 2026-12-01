@@ -28,6 +28,8 @@ from app.schemas.user import (
     ActivityDayResponse,
     AuraDayResponse,
     FollowStatusResponse,
+    LeaderboardPreferenceResponse,
+    LeaderboardPreferenceUpdate,
     MyUserProfileResponse,
     UsernameAvailabilityResponse,
     UsernameRequest,
@@ -238,7 +240,23 @@ def get_my_profile(
     current_user: User = Depends(get_current_user),
 ) -> MyUserProfileResponse:
     profile = profile_response(db, current_user, current_user.id)
-    return MyUserProfileResponse(**profile.model_dump(), is_admin=current_user.is_admin)
+    return MyUserProfileResponse(
+        **profile.model_dump(),
+        is_admin=current_user.is_admin,
+        show_on_leaderboard=current_user.show_on_leaderboard,
+    )
+
+
+@router.patch("/me/leaderboard-preference", response_model=LeaderboardPreferenceResponse)
+def update_leaderboard_preference(
+    payload: LeaderboardPreferenceUpdate,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+) -> LeaderboardPreferenceResponse:
+    current_user.show_on_leaderboard = payload.show_on_leaderboard
+    db.commit()
+    db.refresh(current_user)
+    return LeaderboardPreferenceResponse(show_on_leaderboard=current_user.show_on_leaderboard)
 
 
 @router.delete("/me", status_code=status.HTTP_204_NO_CONTENT)
@@ -491,7 +509,11 @@ async def update_my_profile(
     db.commit()
     db.refresh(current_user)
     profile = profile_response(db, current_user, current_user.id)
-    return MyUserProfileResponse(**profile.model_dump(), is_admin=current_user.is_admin)
+    return MyUserProfileResponse(
+        **profile.model_dump(),
+        is_admin=current_user.is_admin,
+        show_on_leaderboard=current_user.show_on_leaderboard,
+    )
 
 
 def list_user_challenges(
