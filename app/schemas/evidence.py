@@ -25,6 +25,8 @@ class EvidenceCreatedResponse(BaseModel):
 class EvidenceApprovalStatusResponse(BaseModel):
     is_approved: bool
     note: str | None = None
+    aura_rewarded: int = 0
+    day_streak: int | None = None
 
 
 class EvidenceVerificationRequest(BaseModel):
@@ -53,6 +55,8 @@ class EvidenceResponse(BaseModel):
     file_name: str | None = None
     mime_type: str | None = None
     review_reason: str | None = None
+    day_streak: int | None = None
+    aura_rewarded: int = 0
 
 
 class EvidenceSubmissionListResponse(BaseModel):
