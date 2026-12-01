@@ -2,7 +2,7 @@
   "challenges": [
     {
       "title": "Solve a Rubik's Cube in Under 2 Minutes",
-      "image_url": "https://pub-a2856655d1b247a696d16744a412d1e3.r2.dev/images/0d05380082104bfea781f024d3fe42d4.png",
+      "image_url": "https://pub-a2856655d1b247a696d16744a412d1e3.r2.dev/images/1685cd87759743458ea154470190775c.png",
       "short_description": "Go from a scrambled 3x3 to solved in under two minutes using a beginner-friendly method.",
       "full_description": "Learn the beginner method, then drill it until you can solve a scrambled Rubik's Cube in under 120 seconds. You only need a few short move sequences, not heavy memorising, but it takes real practice to get fast. Your solve must be timed on camera from a proper scramble.",
       "difficulty_level": "INTERMEDIATE",
@@ -130,7 +130,7 @@
     },
     {
       "title": "Learn Conversational Spanish",
-      "image_url": "https://source.unsplash.com/featured/800x600/?spanish,language",
+      "image_url": "https://pub-a2856655d1b247a696d16744a412d1e3.r2.dev/images/15c509fe23094a0b8fe8b9d80266e8f8.png",
       "short_description": "Hold a 5-minute conversation in Spanish.",
       "full_description": "Study vocabulary, grammar, and pronunciation daily, then practice with a native speaker or language partner until you can hold a basic 5-minute conversation.",
       "difficulty_level": "INTERMEDIATE",
@@ -164,7 +164,7 @@
     },
     {
       "title": "Do 50 Push-Ups in a Row",
-      "image_url": "https://source.unsplash.com/featured/800x600/?pushup,fitness",
+      "image_url": "https://pub-a2856655d1b247a696d16744a412d1e3.r2.dev/images/7ae35bf415d24271ae8aacdb1f53e0dd.png",
       "short_description": "Perform 50 consecutive push-ups with proper form.",
       "full_description": "Build upper body and core strength through progressive training until you can complete 50 push-ups in a row without breaking form.",
       "difficulty_level": "INTERMEDIATE",
@@ -186,7 +186,7 @@
     },
     {
       "title": "Master the Splits",
-      "image_url": "https://source.unsplash.com/featured/800x600/?stretching,flexibility",
+      "image_url": "https://pub-a2856655d1b247a696d16744a412d1e3.r2.dev/images/1a5511115b174005866f66552ce4157d.png",
       "short_description": "Achieve a full front split.",
       "full_description": "Follow a daily stretching and flexibility routine over several weeks to safely progress towards a full front split.",
       "difficulty_level": "ADVANCED",
@@ -216,7 +216,7 @@
     
     {
       "title": "Learn to Play a Song on Guitar",
-      "image_url": "https://source.unsplash.com/featured/800x600/?guitar,music",
+      "image_url": "https://pub-a2856655d1b247a696d16744a412d1e3.r2.dev/images/562a906f69814c7db033e579c50ff647.png",
       "short_description": "Play a full song on guitar from memory.",
       "full_description": "Learn basic chords and strumming patterns, then practice until you can play a complete song from memory without sheet music.",
       "difficulty_level": "BEGINNER",
@@ -300,7 +300,7 @@
     },
     {
       "title": "Learn to Solve a Sudoku in Under 5 Minutes",
-      "image_url": "https://source.unsplash.com/featured/800x600/?sudoku,puzzle",
+      "image_url": "https://pub-a2856655d1b247a696d16744a412d1e3.r2.dev/images/d08fa7f33ce2402eae12e39327593ac6.png",
       "short_description": "Solve a medium-difficulty Sudoku puzzle in under 5 minutes.",
       "full_description": "Learn Sudoku solving techniques and strategies, then practice regularly until you can complete a medium-difficulty puzzle in under 5 minutes.",
       "difficulty_level": "BEGINNER",
