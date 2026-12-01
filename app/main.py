@@ -20,20 +20,8 @@ from app.api.integrations import router as integrations_router
 from app.api.admin_challenges import router as admin_challenges_router
 from app.api.daily_quests import router as daily_quests_router
 from app.api.admin_daily_quests import router as admin_daily_quests_router
-from app.core.database import ensure_local_schema, schema_engine
-from app.models.base import Base
 from app.core.config import settings
 from app.core.dependencies import limiter
-
-
-import app.models
-
-
-Base.metadata.create_all(
-    bind= schema_engine)
-ensure_local_schema(schema_engine)
-
-
 
 
 app = FastAPI(title = "NerdMaxxing API")
