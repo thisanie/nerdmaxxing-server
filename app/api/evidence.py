@@ -207,6 +207,29 @@ def evidence_response(
     )
 
 
+def purge_evidence_content(db: Session, submission: EvidenceSubmission) -> None:
+    items = list(
+        db.scalars(
+            select(EvidenceItem).where(EvidenceItem.submission_id == submission.id)
+        ).all()
+    )
+    try:
+        for item in items:
+            if item.storage_key:
+                delete_blob(item.storage_key, settings.r2_evidence_bucket)
+    except HTTPException:
+        db.rollback()
+        raise
+
+    for item in items:
+        db.delete(item)
+    submission.explanation = None
+    submission.provider_account_id = None
+    submission.provider_metric = None
+    submission.provider_value = None
+    submission.provider_observed_at = None
+
+
 async def _file_size(file: UploadFile, maximum: int) -> int:
     if file.size is not None:
         return file.size
@@ -702,6 +725,7 @@ def verify_evidence(
             )
         )
 
+    purge_evidence_content(db, submission)
     db.add_all(notifications)
     db.commit()
     db.refresh(submission)

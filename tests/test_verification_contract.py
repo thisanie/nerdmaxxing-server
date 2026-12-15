@@ -22,7 +22,7 @@ from app.api.users import get_profile
 from app.models.base import Base
 from app.models.aura import AuraTransaction
 from app.models.challenge import Challenge
-from app.models.evidence import EvidenceSubmission
+from app.models.evidence import EvidenceItem, EvidenceSubmission
 from app.models.follow import UserFollow
 from app.models.invitation import Notification
 from app.models.participation import ChallengeParticipant
@@ -477,6 +477,69 @@ def test_rejection_note_is_visible_as_unapproved_status_and_can_retry(monkeypatc
     assert notifications[0].user_id == current_user.id
     assert notifications[0].notification_type == "EVIDENCE_REJECTED"
     assert pushed_notifications == notifications
+
+
+@pytest.mark.parametrize(
+    ("decision", "expected_status"),
+    [("APPROVE", "VERIFIED"), ("REJECT", "REJECTED")],
+)
+def test_review_purges_evidence_content_but_retains_result(
+    monkeypatch, decision, expected_status
+):
+    db, current_user, reviewer, _, _, submission = create_review_database()
+    submission.explanation = "Detailed evidence explanation"
+    submission.provider_account_id = "provider-account"
+    submission.provider_metric = "rating"
+    submission.provider_value = 1200
+    submission.provider_observed_at = datetime(2026, 12, 1)
+    file_item = EvidenceItem(
+        id="file-evidence",
+        submission_id=submission.id,
+        evidence_type="FILE",
+        storage_key="evidence/test-proof.mp4",
+        file_name="proof.mp4",
+        content_type="video/mp4",
+        file_size=123,
+    )
+    text_item = EvidenceItem(
+        id="text-evidence",
+        submission_id=submission.id,
+        evidence_type="TEXT",
+        text_content="Submitted proof text",
+        external_url="https://example.com/proof",
+    )
+    db.add_all([file_item, text_item])
+    db.commit()
+    deleted_blobs = []
+    monkeypatch.setattr(
+        "app.api.evidence.delete_blob",
+        lambda key, bucket: deleted_blobs.append((key, bucket)),
+    )
+    monkeypatch.setattr("app.api.evidence.send_notification_push", lambda db, notification: None)
+
+    result = verify_evidence(
+        submission.id,
+        EvidenceVerificationRequest(decision=decision),
+        db,
+        reviewer,
+    )
+
+    assert result.status == expected_status
+    assert result.explanation is None
+    assert result.provider_metric is None
+    assert result.provider_value is None
+    assert result.provider_observed_at is None
+    assert result.items == []
+    assert deleted_blobs == [("evidence/test-proof.mp4", "evidence")]
+    db.refresh(submission)
+    assert submission.provider_account_id is None
+    assert db.get(EvidenceSubmission, submission.id) is not None
+    assert db.scalar(
+        select(func.count()).select_from(EvidenceItem).where(
+            EvidenceItem.submission_id == submission.id
+        )
+    ) == 0
+    assert get_evidence(submission.id, db, current_user).items == []
 
 
 def test_non_admin_cannot_review_or_view_other_users_evidence():

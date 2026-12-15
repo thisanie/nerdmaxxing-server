@@ -1172,6 +1172,11 @@ Request:
 `decision` must be `APPROVE` or `REJECT`; `note` may be omitted or `null`.
 The response is the reviewed evidence submission. Rejected submissions return
 the participation to `IN_PROGRESS` so the user can submit evidence again.
+After either decision, uploaded files are deleted from blob storage, evidence
+item rows, the submission explanation, and external-account proof values are
+removed, and the response contains no evidence content. The submission's review
+status, note, and reward metadata remain available for result and idempotency
+checks.
 Evidence responses include `day_streak`, the submitter's streak snapshot at
 approval. The streak advances on consecutive local dates with at least one
 completed daily quest or verified major challenge. They also include
