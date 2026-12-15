@@ -14,6 +14,10 @@ class GroupCreate(BaseModel):
     visibility: GroupVisibility = "PUBLIC"
 
 
+class GroupLeaveRequest(BaseModel):
+    new_creator_id: str | None = Field(default=None, min_length=1)
+
+
 class GroupResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 

@@ -466,7 +466,19 @@ Requires authentication. Joins a public group immediately and returns an `ACTIVE
 
 ### `DELETE /api/v1/groups/{group_id}/leave`
 
-Requires authentication. Removes the caller's active membership or pending request. The creator cannot leave their own group.
+Requires authentication. Removes the caller's active membership or pending request. If the creator is the only active member, leaving deletes the group. If other active members remain, the creator must choose one as the new creator:
+
+```json
+{
+  "new_creator_id": "active-member-user-id"
+}
+```
+
+The ownership transfer and creator's departure happen atomically. The selected creator must be another active member of the same group.
+
+### `DELETE /api/v1/groups/{group_id}`
+
+Requires authentication by the group creator. Permanently deletes the group and its memberships, messages, challenge invitations, and group notifications. Other users receive `403 Forbidden`.
 
 ### `GET /api/v1/groups/{group_id}/join-requests`
 
