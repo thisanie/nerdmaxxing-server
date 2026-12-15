@@ -340,15 +340,15 @@ def test_admin_approval_completes_and_awards_aura_once(monkeypatch):
     assert participant_value.completed_at is not None
     assert current_user.day_streak == 1
     assert result.day_streak == 1
-    assert result.aura_rewarded == 2000
-    assert current_user.aura_points == 2000
-    assert submission.aura_rewarded == 2000
+    assert result.aura_rewarded == 950
+    assert current_user.aura_points == 950
+    assert submission.aura_rewarded == 950
     assert submission.day_streak_at_completion == 1
     owner_result = get_evidence(submission.id, db, current_user)
-    assert owner_result.aura_rewarded == 2000
+    assert owner_result.aura_rewarded == 950
     assert owner_result.day_streak == 1
     approval_status = get_evidence_approval_status(submission.id, db, current_user)
-    assert approval_status.aura_rewarded == 2000
+    assert approval_status.aura_rewarded == 950
     assert approval_status.day_streak == 1
     assert db.scalar(
         select(func.count()).select_from(AuraTransaction).where(
@@ -376,7 +376,7 @@ def test_admin_approval_completes_and_awards_aura_once(monkeypatch):
     assert approval_notification.submission_id == submission.id
     assert approval_notification.challenge_slug == challenge_value.slug
     assert approval_notification.challenge_title == challenge_value.title
-    assert approval_notification.aura_rewarded == 2000
+    assert approval_notification.aura_rewarded == 950
     assert approval_notification.day_streak == 1
     assert len(pushed_notifications) == 3
     assert get_evidence_approval_status(submission.id, db, current_user).is_approved is True
@@ -388,7 +388,7 @@ def test_admin_approval_completes_and_awards_aura_once(monkeypatch):
             reviewer,
         )
     assert error.value.status_code == 409
-    assert current_user.aura_points == 2000
+    assert current_user.aura_points == 950
     assert db.scalar(
         select(func.count()).select_from(AuraTransaction).where(
             AuraTransaction.user_id == current_user.id,
