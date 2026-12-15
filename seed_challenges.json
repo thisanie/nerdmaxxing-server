@@ -2,7 +2,7 @@
   "challenges": [
     {
       "title": "Solve a Rubik's Cube in Under 2 Minutes",
-      "image_url": "https://pub-a2856655d1b247a696d16744a412d1e3.r2.dev/images/1685cd87759743458ea154470190775c.png",
+      "image_url": "https://pub-a2856655d1b247a696d16744a412d1e3.r2.dev/images/fbcab649eb6e48e09bff84eaf625a1cf.jpg",
       "short_description": "Go from a scrambled 3x3 to solved in under two minutes using a beginner-friendly method.",
       "full_description": "Learn the beginner method, then drill it until you can solve a scrambled Rubik's Cube in under 120 seconds. You only need a few short move sequences, not heavy memorising, but it takes real practice to get fast. Your solve must be timed on camera from a proper scramble.",
       "difficulty_level": "INTERMEDIATE",
@@ -130,341 +130,847 @@
     },
     {
       "title": "Learn Conversational Spanish",
-      "image_url": "https://pub-a2856655d1b247a696d16744a412d1e3.r2.dev/images/15c509fe23094a0b8fe8b9d80266e8f8.png",
-      "short_description": "Hold a 5-minute conversation in Spanish.",
-      "full_description": "Study vocabulary, grammar, and pronunciation daily, then practice with a native speaker or language partner until you can hold a basic 5-minute conversation.",
+      "image_url": "https://pub-a2856655d1b247a696d16744a412d1e3.r2.dev/images/466a883f72d24075aa31f69734f73f51.jpg",
+      "short_description": "Go from zero Spanish to a 5-minute conversation in 10 weeks.",
+      "full_description": "About 70 hours over 10 weeks (roughly 1 hour a day). Start with a free video course, build speaking habits with audio lessons, train your ear with Dreaming Spanish, then practise with real people before recording a 5-minute conversation.",
       "difficulty_level": "INTERMEDIATE",
-      "verification_type": "VIDEO_VERIFIED",
+      "estimated_effort_min_minutes": 3600,
+      "estimated_effort_max_minutes": 4800,
+      "estimated_duration_minutes": 100800,
+      "verification_type": "VIDEO_UPLOAD",
+      "metrics": [
+        {
+          "key": "conversation_minutes",
+          "label": "Minutes of Spanish conversation",
+          "kind": "COUNT",
+          "unit": "minutes",
+          "target": 5,
+          "baseline": 0,
+          "direction": "AT_LEAST",
+          "is_primary": true,
+          "format": "INTEGER"
+        }
+      ],
+      "requirements": [
+        {
+          "metric_key": "conversation_minutes",
+          "operator": "AT_LEAST",
+          "value": 5,
+          "unit": "minutes",
+          "label": "Hold a basic conversation in Spanish for at least 5 minutes"
+        }
+      ],
+      "verification_instructions": "Record one video of a Spanish conversation lasting 5 to 7 minutes. Record a call or meeting with a native speaker or language partner (Tandem works well). Your face does not need to be shown, but both voices must be clearly audible.\n\nDuring the conversation you must:\n1. Greet your partner and introduce yourself (name, where you are from, what you do).\n2. Talk about at least 2 everyday topics, such as family, work, hobbies, food or daily routine.\n3. Ask at least 3 questions of your own.\n4. Ask your partner to repeat or speak more slowly at least once (for example, 'Puedes repetir, por favor?').\n\nPass: the conversation runs at least 5 minutes, is mostly in Spanish and is understandable to your partner. Mistakes and pauses are fine. Don't read from a script, and use English only for the occasional word.",
       "resources": [
         {
-          "title": "Spanish for Beginners Course",
-          "url": "https://www.duolingo.com/course/es/en/Learn-Spanish",
+          "title": "FREE Spanish Course: 200 Lessons for Beginners (YouTube playlist)",
+          "url": "https://www.youtube.com/playlist?list=PLGt9uY8s2l54n7MbzPyEfjUpRlPdbytzL",
+          "resource_type": "VIDEO",
+          "rationale": "Your main structured course. Start here and follow the lessons in order. You don't need to finish all 200.",
+          "order_index": 0
+        },
+        {
+          "title": "Language Transfer: Complete Spanish (free audio course)",
+          "url": "https://www.languagetransfer.org/courses",
           "resource_type": "COURSE",
-          "rationale": "Structured curriculum for building conversational fluency."
+          "rationale": "90 short audio lessons where you pause and build sentences out loud. Do one a day to build real speaking habits.",
+          "order_index": 1
         },
         {
-          "title": "500 Most Common Spanish Words",
-          "url": "https://example.com/spanish-vocab-500",
-          "resource_type": "ARTICLE",
-          "rationale": "A high-frequency word list to prioritize practical vocabulary."
+          "title": "Dreaming Spanish (YouTube channel)",
+          "url": "https://www.youtube.com/@DreamingSpanish",
+          "resource_type": "VIDEO",
+          "rationale": "Slow, clear videos with drawings, so you can follow without translation. Start with Superbeginner and watch daily from week 2.",
+          "order_index": 2
         },
         {
-          "title": "Tandem Language Exchange App",
+          "title": "Dreaming Spanish Podcast: Chats in Beginner Spanish",
+          "url": "https://podcasts.apple.com/podcast/id1776743104",
+          "resource_type": "LINK",
+          "rationale": "Real beginner-level conversations. The closest listening practice to the conversation you'll have in the final step.",
+          "order_index": 3
+        },
+        {
+          "title": "Tandem Language Exchange",
           "url": "https://www.tandem.net/",
           "resource_type": "TOOL",
-          "rationale": "Connects you with native Spanish speakers for real conversation practice."
+          "rationale": "Find native Spanish speakers for real conversation practice and for recording your final video.",
+          "order_index": 4
         },
         {
-          "title": "Spanish Pronunciation Guide",
-          "url": "https://www.youtube.com/watch?v=xvW3dEEjjfU",
-          "resource_type": "VIDEO",
-          "rationale": "Helps you master accent and pronunciation before speaking with natives."
+          "title": "Optional: Getting started with Spanish 1 (OpenLearn)",
+          "url": "https://www.open.edu/openlearn/mod/oucontent/view.php?id=108269",
+          "resource_type": "COURSE",
+          "rationale": "Optional. A free written beginner course if you want extra reading support for the alphabet and basics. Not needed to pass.",
+          "order_index": 5
+        }
+      ],
+      "milestones": [
+        {
+          "title": "First Words",
+          "description": "Weeks 1-2. Start the playlist from lesson 1 and do Language Transfer lessons 1-10. Learn the sounds, greetings and how to say your name and where you're from. About 14 hours.",
+          "target_value": 1,
+          "resource_order_indexes": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "Building Sentences",
+          "description": "Weeks 3-4. Continue the playlist and Language Transfer lessons 11-30. Start Dreaming Spanish Superbeginner videos. Practise saying 5-10 sentences about your family, work and hobbies. About 14 hours.",
+          "target_value": 2,
+          "resource_order_indexes": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "title": "Understanding Spanish",
+          "description": "Weeks 5-6. Work through the playlist's core grammar, Language Transfer lessons 31-55, and more Dreaming Spanish videos. Aim to follow a Superbeginner video without subtitles. About 14 hours.",
+          "target_value": 3,
+          "resource_order_indexes": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "title": "Asking and Answering",
+          "description": "Weeks 7-8. Move to the playlist's questions and daily-life lessons and Language Transfer lessons 56-75. Add the Dreaming Spanish podcast. Practise asking questions and asking someone to repeat or slow down. About 14 hours.",
+          "target_value": 4,
+          "resource_order_indexes": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "title": "First Real Conversations",
+          "description": "Week 9. Join Tandem and have at least 3 short conversations with a partner. Keep listening to the podcast. Write down 5 topics you can talk about. About 7 hours.",
+          "target_value": 5,
+          "resource_order_indexes": [
+            3,
+            4
+          ]
+        },
+        {
+          "title": "The 5-Minute Conversation",
+          "description": "Week 10. Practise with your partner using your topic list, then record your 5-minute conversation and upload it. About 7 hours.",
+          "target_value": 6,
+          "resource_order_indexes": [
+            4
+          ]
         }
       ]
     },
     {
       "title": "Do 50 Push-Ups in a Row",
-      "image_url": "https://pub-a2856655d1b247a696d16744a412d1e3.r2.dev/images/7ae35bf415d24271ae8aacdb1f53e0dd.png",
-      "short_description": "Perform 50 consecutive push-ups with proper form.",
-      "full_description": "Build upper body and core strength through progressive training until you can complete 50 push-ups in a row without breaking form.",
+      "image_url": "https://pub-a2856655d1b247a696d16744a412d1e3.r2.dev/images/09b156d1b2654d3291fe871108810f07.jpg",
+      "short_description": "Build up to 50 clean push-ups in a row in 10 weeks, from beginner or intermediate.",
+      "full_description": "About 17 hours over 10 weeks (4 sessions a week, roughly 25 minutes each). Test your max, follow a progression that fits your level, and move up through 10, 25, 35 and 45 clean reps before filming a single unbroken set of 50. Beginners start with easier variations; if you can already do 10 or more, you can clear the early milestones fast. Rest days matter. Stop if you feel sharp wrist or shoulder pain, and check with a doctor first if you have a health condition.",
       "difficulty_level": "INTERMEDIATE",
-      "verification_type": "VIDEO_VERIFIED",
+      "estimated_effort_min_minutes": 900,
+      "estimated_effort_max_minutes": 1500,
+      "estimated_duration_minutes": 100800,
+      "verification_type": "VIDEO_UPLOAD",
+      "metrics": [
+        {
+          "key": "max_consecutive_pushups",
+          "label": "Consecutive push-ups with good form",
+          "kind": "COUNT",
+          "unit": "push-ups",
+          "target": 50,
+          "baseline": 0,
+          "direction": "AT_LEAST",
+          "is_primary": true,
+          "format": "INTEGER"
+        }
+      ],
+      "requirements": [
+        {
+          "metric_key": "max_consecutive_pushups",
+          "operator": "AT_LEAST",
+          "value": 50,
+          "unit": "push-ups",
+          "label": "Complete 50 consecutive push-ups with proper form in one unbroken set"
+        }
+      ],
+      "verification_instructions": "Record one continuous, unedited video of a single set of 50 push-ups.\n\nFilming: Place the camera to the side so your whole body is visible from head to feet for the entire set. Say the date and 'starting now' before you begin. Count the reps out loud, or show a counter on screen.\n\nEvery rep must have:\n1. Hands about shoulder-width apart, body in a straight line from head to heels. No sagging hips and no piking up.\n2. Chest lowered until it touches a fist or a marked object on the floor (or about a fist-height from the ground).\n3. Arms fully straight at the top.\n4. Only your hands and toes touching the floor. No knees.\n\nResting: Brief pauses at the top of the push-up position (1-2 seconds) are fine. If you drop to the floor, put your knees down or take your hands off the ground, the set ends and must be restarted.\n\nPass: 50 counted reps in one set, with clear form throughout. If a few reps look shallow, they won't count, so aim for a margin and film 52-55 if you can. Face does not need to be shown.",
       "resources": [
         {
-          "title": "Push-Up Progression Guide",
-          "url": "https://example.com/pushup-progression",
-          "resource_type": "ARTICLE",
-          "rationale": "Breaks down a step-by-step strength building plan for push-ups."
-        },
-        {
-          "title": "Perfect Push-Up Form",
+          "title": "Perfect Push-Up Form (YouTube)",
           "url": "https://www.youtube.com/watch?v=IODxDxX7oi4",
           "resource_type": "VIDEO",
-          "rationale": "Demonstrates correct form to avoid injury and maximize effectiveness."
+          "rationale": "Check your form before you start and again before filming. Good form is what counts for the final video.",
+          "order_index": 0
+        },
+        {
+          "title": "BarBend: Beginner Push-Up Program",
+          "url": "https://barbend.com/beginner-push-up-program/",
+          "resource_type": "ARTICLE",
+          "rationale": "A 4-week program using assisted variations. Start here if you can't yet do 10 full push-ups.",
+          "order_index": 1
+        },
+        {
+          "title": "Marathon Handbook: Push-Up Progression Plan",
+          "url": "https://marathonhandbook.com/push-up-progression/",
+          "resource_type": "ARTICLE",
+          "rationale": "Steps from wall and incline push-ups to full push-ups, with an advanced section for long sets.",
+          "order_index": 2
+        },
+        {
+          "title": "Repscroll: 50 Push-Ups Challenge Plan",
+          "url": "https://repscroll.com/tools/push-up-challenge/50-push-ups-challenge-plan",
+          "resource_type": "ARTICLE",
+          "rationale": "Your main plan for the 25-to-50 stage. If you start from 15-25 reps, this is where you begin.",
+          "order_index": 3
+        },
+        {
+          "title": "Generation Iron: One-Month Push-Up Plan",
+          "url": "https://generationiron.com/one-month-beginner-push-up-plan/",
+          "resource_type": "ARTICLE",
+          "rationale": "Extra planks and shoulder-stability work to add on rest-adjacent days, plus a way to set reps from your max.",
+          "order_index": 4
+        }
+      ],
+      "milestones": [
+        {
+          "title": "Baseline and Form",
+          "description": "Week 1. Watch the form video, warm up, and test your max clean push-ups. If you can't do a full push-up, test on an incline or the wall and note where you start. Write down your number. (60 minutes)",
+          "target_value": 1,
+          "resource_order_indexes": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "10 Clean Push-Ups in a Row",
+          "description": "Weeks 1-4. If you're under 10, follow the beginner program and the early steps of the progression plan, 3-4 sessions a week. If you already do 10 or more, log it and move on. (240 minutes)",
+          "target_value": 2,
+          "resource_order_indexes": [
+            1,
+            2
+          ]
+        },
+        {
+          "title": "25 in a Row",
+          "description": "Weeks 3-6. Keep building with the progression plan, and add planks and shoulder work from Generation Iron on lighter days. Test your max at the end of the block. (240 minutes)",
+          "target_value": 3,
+          "resource_order_indexes": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "title": "35 in a Row",
+          "description": "Weeks 5-8. Move onto the Repscroll plan: structured sets that add reps over time. Test your max at the end of the block. (200 minutes)",
+          "target_value": 4,
+          "resource_order_indexes": [
+            3,
+            4
+          ]
+        },
+        {
+          "title": "45 in a Row",
+          "description": "Weeks 7-9. Continue the Repscroll plan, then take a lighter week before testing your max. (160 minutes)",
+          "target_value": 5,
+          "resource_order_indexes": [
+            3
+          ]
+        },
+        {
+          "title": "The 50 Attempt: Film It",
+          "description": "Week 10. Rest for 2 days, warm up, set your camera to the side, then film your single set of 50 and upload it. If you miss, rest and try again. (100 minutes)",
+          "target_value": 6,
+          "resource_order_indexes": [
+            0,
+            3
+          ]
         }
       ]
     },
     {
       "title": "Master the Splits",
-      "image_url": "https://pub-a2856655d1b247a696d16744a412d1e3.r2.dev/images/1a5511115b174005866f66552ce4157d.png",
-      "short_description": "Achieve a full front split.",
-      "full_description": "Follow a daily stretching and flexibility routine over several weeks to safely progress towards a full front split.",
+      "image_url": "https://pub-a2856655d1b247a696d16744a412d1e3.r2.dev/images/feeb85bef11a47998f8d0cf5258a7d4d.png",
+      "short_description": "Build up to a front split in 60 days and hold it on camera.",
+      "full_description": "About 12 hours. Learn safe stretching for your hamstrings and hips, practise a short routine 3 to 4 times a week, then hold a front split on both legs.",
       "difficulty_level": "ADVANCED",
-      "verification_type": "VIDEO_VERIFIED",
+      "estimated_effort_min_minutes": 700,
+      "estimated_effort_max_minutes": 1000,
+      "estimated_duration_minutes": 86400,
+      "verification_type": "VIDEO_UPLOAD",
+      "metrics": [
+        {
+          "key": "stretching_sessions",
+          "label": "Stretching sessions completed",
+          "kind": "COUNT",
+          "unit": "sessions",
+          "target": 30,
+          "baseline": 0,
+          "direction": "AT_LEAST",
+          "is_primary": true,
+          "format": "INTEGER"
+        }
+      ],
+      "requirements": [
+        {
+          "metric_key": "stretching_sessions",
+          "operator": "AT_LEAST",
+          "value": 30,
+          "unit": "sessions",
+          "label": "Complete 30 stretching sessions"
+        }
+      ],
+      "verification_instructions": "Record one video of up to 3 minutes.\n\n1. Show your warm-up for about 20 seconds.\n2. Film from the side at floor height, with your whole body in frame.\n3. Go into a front split with your right leg forward. Hold it for 10 seconds and count aloud. Keep one hand flat on the floor beside your hips, so the gap to the floor can be seen.\n4. Repeat with your left leg forward for 10 seconds.\n5. Turn to face the camera for a few seconds, so both legs are visible.\n\nTo pass:\n- Hips within about one hand's width (8 to 10 cm) of the floor, or touching it\n- Both legs straight\n- Hips facing forward\n- No bouncing, held for 10 seconds on each side\n\nSafety rules:\n- Warm up before you stretch\n- Stretch to a pull, never to sharp pain\n- Never force or bounce\n- This is not medical advice. Check with a professional if you have an injury.",
       "resources": [
         {
-          "title": "30-Day Flexibility Program",
-          "url": "https://example.com/flexibility-program",
-          "resource_type": "COURSE",
-          "rationale": "Provides a safe, progressive stretching routine to build flexibility."
-        },
-        {
-          "title": "Anatomy of the Splits",
-          "url": "https://example.com/splits-anatomy",
+          "title": "Master the Splits: The Practice Guide (NerdMaxxing)",
+          "url": "https://nerdmaxxing.com/blog?slug=REPLACE_WITH_REAL_SLUG",
           "resource_type": "ARTICLE",
-          "rationale": "Explains which muscles to target and how to avoid common injuries."
+          "rationale": "Safety rules, how to warm up, how to measure your baseline and a 60-day plan.",
+          "order_index": 0
         },
         {
-          "title": "Daily Mobility Community",
-          "url": "https://www.reddit.com/r/flexibility/",
-          "resource_type": "COMMUNITY",
-          "rationale": "Share progress and get form feedback from others working toward splits."
+          "title": "The Best 10 Minute Hamstring Stretches! (YouTube)",
+          "url": "https://www.youtube.com/watch?v=GHb1xKvO3NY",
+          "resource_type": "VIDEO",
+          "rationale": "Stretches for the back of your front leg. Do them after a warm-up.",
+          "order_index": 1
+        },
+        {
+          "title": "8 Min. Beginner Hip Mobility Routine (YouTube)",
+          "url": "https://www.youtube.com/watch?v=uxp5xb7Sdo8",
+          "resource_type": "VIDEO",
+          "rationale": "A short routine to open your hips. Easy to do on most days.",
+          "order_index": 2
+        },
+        {
+          "title": "Front Splits Follow-Along Stretch Routine (YouTube)",
+          "url": "https://www.youtube.com/watch?v=63bhMpFZnvQ",
+          "resource_type": "VIDEO",
+          "rationale": "An 18-minute routine that covers hips, hamstrings and hip flexors on both sides, and ends with a splits attempt. Warm up first.",
+          "order_index": 3
+        },
+        {
+          "title": "Unlock Your Splits Fast With PNF Stretching Technique (YouTube)",
+          "url": "https://www.youtube.com/watch?v=h14lpOZWb4o",
+          "resource_type": "VIDEO",
+          "rationale": "Learn contract-relax (PNF) stretching to build control at your end range. Go gently and stop at any sharp pain.",
+          "order_index": 4
+        },
+        {
+          "title": "Bonus: How to do an Over Split Fast! Stretches for Oversplits Flexibility (YouTube)",
+          "url": "https://www.youtube.com/watch?v=XOwwHtdgNpM",
+          "resource_type": "VIDEO",
+          "rationale": "Bonus. An oversplit goes beyond a full split, so only try it after you can hold your front split comfortably.",
+          "order_index": 5
+        }
+      ],
+      "milestones": [
+        {
+          "title": "Hamstrings and Baseline",
+          "description": "Read the guide and the safety rules. Warm up, film your baseline split attempt and measure how far your hips are from the floor. Learn hamstring stretches, about 20 minutes a session, 5 sessions. (about 1.5 hours)",
+          "target_value": 5,
+          "resource_order_indexes": [
+            1
+          ]
+        },
+        {
+          "title": "Hip Mobility",
+          "description": "Do the hip mobility routine, about 15 minutes a session, 5 more sessions. Warm up first and never stretch into sharp pain. (about 1.25 hours)",
+          "target_value": 10,
+          "resource_order_indexes": [
+            2
+          ]
+        },
+        {
+          "title": "The Daily Splits Routine",
+          "description": "Follow the full routine, which covers hips, hamstrings and hip flexors and ends with a splits attempt. About 25 minutes a session, 12 more sessions. (about 5 hours)",
+          "target_value": 22,
+          "resource_order_indexes": [
+            3
+          ]
+        },
+        {
+          "title": "Hold the Split and Film It",
+          "description": "Use contract-relax (PNF) stretching carefully to build control at your end range. Practise holding the split, about 35 minutes a session, 8 more sessions, then warm up and record your final video. (about 4.5 hours)",
+          "target_value": 30,
+          "resource_order_indexes": [
+            4,
+            5
+          ]
         }
       ]
     },
-
-    
     {
       "title": "Learn to Play a Song on Guitar",
-      "image_url": "https://pub-a2856655d1b247a696d16744a412d1e3.r2.dev/images/562a906f69814c7db033e579c50ff647.png",
-      "short_description": "Play a full song on guitar from memory.",
-      "full_description": "Learn basic chords and strumming patterns, then practice until you can play a complete song from memory without sheet music.",
+      "image_url": "https://pub-a2856655d1b247a696d16744a412d1e3.r2.dev/images/d3b2e9f4018d4efab2e0563f989c8cc4.jpg",
+      "short_description": "Go from your first chord to playing a full song from memory in 8 weeks.",
+      "full_description": "About 17 hours over 8 weeks (5 days a week, roughly 25 minutes a day). Follow JustinGuitar's free Beginner Grade 1 course to learn your first chords, strumming and chord changes, pick a simple song you love, then record yourself playing it from memory. No experience needed. You'll need a guitar (acoustic or electric).",
       "difficulty_level": "BEGINNER",
-      "verification_type": "VIDEO_VERIFIED",
+      "estimated_effort_min_minutes": 900,
+      "estimated_effort_max_minutes": 1500,
+      "estimated_duration_minutes": 80640,
+      "verification_type": "VIDEO_UPLOAD",
+      "metrics": [
+        {
+          "key": "songs_played_from_memory",
+          "label": "Songs played from memory",
+          "kind": "COUNT",
+          "unit": "song",
+          "target": 1,
+          "baseline": 0,
+          "direction": "AT_LEAST",
+          "is_primary": true,
+          "format": "INTEGER"
+        }
+      ],
+      "requirements": [
+        {
+          "metric_key": "songs_played_from_memory",
+          "operator": "AT_LEAST",
+          "value": 1,
+          "unit": "song",
+          "label": "Play one full song on guitar from memory"
+        }
+      ],
+      "verification_instructions": "Record one continuous video of yourself playing a full song or melody on guitar from memory. Show your guitar and your fretting hand in the frame. Your face is optional, and so is singing. Only the guitar is judged.\n\nYour video must:\n1. Be one unbroken take of at least 2 minutes. No cuts or edits.\n2. Cover a complete song, with at least one verse and one chorus (or the full melody, if it is an instrumental).\n3. Be played from memory. No sheet music, chord sheet, phone or screen in view.\n4. Keep going if you make a mistake. Small slips and slow chord changes are fine, but you should not stop and restart.\n5. Stay roughly in time, with a steady beat.\n\nYou can pick any song you like, as long as you can play it on guitar. Songs with 3 to 5 open chords are a good choice.\n\nPass: a recognisable full song, played start to finish from memory.",
       "resources": [
         {
-          "title": "Guitar Basics for Absolute Beginners",
-          "url": "https://www.justinguitar.com/",
-          "resource_type": "COURSE",
-          "rationale": "Covers essential chords and strumming needed to play your first song."
+          "title": "JustinGuitar Beginner Course, Grade 1 (YouTube playlist)",
+          "url": "https://www.youtube.com/watch?v=ZulHB_cW5IA&list=PLlwfspJqZ126JHOY5rTkKCSAp2Ua907-v",
+          "resource_type": "VIDEO",
+          "rationale": "Your main course. Follow the lessons in order, from tuning to chords, strumming and chord changes.",
+          "order_index": 0
         },
         {
-          "title": "Easy Songs for Beginners",
-          "url": "https://example.com/easy-guitar-songs",
+          "title": "Fender: Easy Songs with 3 Chords or Less",
+          "url": "https://fender.com/articles/songs/10-easy-songs-to-learn-with-3-chords-or-less",
           "resource_type": "ARTICLE",
-          "rationale": "A curated list of simple songs using only 3-4 chords."
+          "rationale": "A short list of easy songs to choose from once you know a few chords.",
+          "order_index": 1
         },
         {
-          "title": "Chord Chart Reference",
-          "url": "https://example.com/downloads/guitar-chord-chart.pdf",
-          "resource_type": "DOCUMENT",
-          "rationale": "Printable reference for common open chords."
+          "title": "MusicRadar: Songs for Beginner Guitar Players",
+          "url": "https://www.musicradar.com/how-to/beginner-guitar-songs",
+          "resource_type": "ARTICLE",
+          "rationale": "More beginner songs, with the chords listed for each one.",
+          "order_index": 2
         },
         {
-          "title": "r/Guitar Community",
-          "url": "https://www.reddit.com/r/Guitar/",
-          "resource_type": "COMMUNITY",
-          "rationale": "Share progress videos and get feedback from other learners."
+          "title": "JustinGuitar Community: Beginner Grade 1",
+          "url": "https://community.justinguitar.com/c/beginner-guitar-course-grade-one/34",
+          "resource_type": "LINK",
+          "rationale": "Ask questions and get help from other Grade 1 learners if you get stuck.",
+          "order_index": 3
+        }
+      ],
+      "milestones": [
+        {
+          "title": "Set Up, A and D Chords, Your First Song",
+          "description": "Weeks 1-2. Watch the guitar basics (tuning, holding the guitar, reading chord charts), then learn the A and D chords and play the first song in the course. (200 minutes)",
+          "target_value": 1,
+          "resource_order_indexes": [
+            0
+          ]
+        },
+        {
+          "title": "Rhythm and Clean Chord Changes",
+          "description": "Weeks 3-4. Learn the E chord and your first riff, and practise changing chords in time without stopping. (250 minutes)",
+          "target_value": 2,
+          "resource_order_indexes": [
+            0
+          ]
+        },
+        {
+          "title": "Strumming Pattern and the C Chord",
+          "description": "Weeks 5-6. Learn the main strumming pattern and the C chord. Practise playing a loop of 3-4 chords at a steady beat. (250 minutes)",
+          "target_value": 3,
+          "resource_order_indexes": [
+            0
+          ]
+        },
+        {
+          "title": "G Chord, Faster Changes, and Your Song",
+          "description": "Weeks 6-7. Learn the G chord and faster chord changes. Pick a song from the lists, learn its chord order, and play along slowly. (200 minutes)",
+          "target_value": 4,
+          "resource_order_indexes": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "title": "Play It From Memory, Then Film It",
+          "description": "Week 8. Practise your song 3 times in a row with no sheet. When you can get through it without restarting, record your video and upload it. (100 minutes)",
+          "target_value": 5,
+          "resource_order_indexes": [
+            0,
+            3
+          ]
         }
       ]
     },
     {
-      "title": "Reach a 500 lb Combined Lift",
-      "image_url": "https://source.unsplash.com/featured/800x600/?powerlifting,gym",
-      "short_description": "Reach a combined 500 lbs across squat, bench, and deadlift.",
-      "full_description": "Train progressively in the big three powerlifting movements until your combined one-rep max across squat, bench press, and deadlift totals 500 lbs.",
-      "difficulty_level": "ADVANCED",
-      "verification_type": "VIDEO_VERIFIED",
-      "resources": [
-        {
-          "title": "Beginner Powerlifting Program",
-          "url": "https://example.com/powerlifting-program",
-          "resource_type": "COURSE",
-          "rationale": "Provides a structured strength training program for the big three lifts."
-        },
-        {
-          "title": "Squat, Bench, Deadlift Form Guide",
-          "url": "https://www.youtube.com/watch?v=ultWZbUMPL8",
-          "resource_type": "VIDEO",
-          "rationale": "Covers proper form for the three lifts to maximize strength safely."
-        },
-        {
-          "title": "r/Powerlifting Community",
-          "url": "https://www.reddit.com/r/powerlifting/",
-          "resource_type": "COMMUNITY",
-          "rationale": "Get programming advice and share lift progress with experienced lifters."
-        }
-      ]
-    },
-    {
-      "title": "Learn Basic Sign Language",
-      "image_url": "https://source.unsplash.com/featured/800x600/?signlanguage",
-      "short_description": "Learn 100 common signs in ASL.",
-      "full_description": "Study and practice 100 commonly used American Sign Language signs until you can recognize and perform them fluently.",
+      "title": "Learn 100 Basic ASL Signs",
+      "image_url": "https://pub-a2856655d1b247a696d16744a412d1e3.r2.dev/images/0894c2984f664d93ac8b7af45af4e6e3.png",
+      "short_description": "Learn 100 common American Sign Language signs and show them on video in 5 weeks.",
+      "full_description": "About 10 hours over 5 weeks (5 days a week, roughly 25 minutes a day). Follow Lifeprint's free First 100 Signs, learn about 5 new signs a day with Deaf-led video lessons, learn to fingerspell, test yourself, then record a short video signing your name, 30 signs and 3 simple sentences. No experience needed.",
       "difficulty_level": "BEGINNER",
-      "verification_type": "VIDEO_VERIFIED",
+      "estimated_effort_min_minutes": 600,
+      "estimated_effort_max_minutes": 900,
+      "estimated_duration_minutes": 50400,
+      "verification_type": "VIDEO_UPLOAD",
+      "metrics": [
+        {
+          "key": "asl_signs_learned",
+          "label": "ASL signs learned",
+          "kind": "COUNT",
+          "unit": "signs",
+          "target": 100,
+          "baseline": 0,
+          "direction": "AT_LEAST",
+          "is_primary": true,
+          "format": "INTEGER"
+        }
+      ],
+      "requirements": [
+        {
+          "metric_key": "asl_signs_learned",
+          "operator": "AT_LEAST",
+          "value": 100,
+          "unit": "signs",
+          "label": "Learn the 100 signs in Lifeprint's First 100 Signs list, shown by signing 30 of them correctly on video"
+        }
+      ],
+      "verification_instructions": "Record one video, about 3 to 5 minutes long. Show yourself from the waist up, with both hands and your face clearly visible, in good light. Do not speak or use captions for the signs themselves. ASL uses your hands, face and body.\n\nIn your video:\n1. Fingerspell your first name.\n2. Show 30 different signs from Lifeprint's First 100 Signs list. Before each sign, hold up a card or show the English word on screen, then sign it. Choose signs from across the whole list, not only the first 30.\n3. Sign 3 of the practice sentences from the First 100 Signs page (for example, 'I LOVE MY FAMILY'). Show the English sentence first, then sign it. Don't sign the words in [ ] brackets.\n\nPass: your name is fingerspelled clearly, at least 25 of the 30 signs match the Lifeprint videos in handshape, location and movement, and the 3 sentences are understandable. Small differences in speed or style are fine. Try to look at the camera and keep your facial expression natural.\n\nYou may keep a Lifeprint tab or notes just off camera to prepare, but do not read from them or copy a video while you sign.",
       "resources": [
         {
-          "title": "ASL 100 Common Signs",
-          "url": "https://www.youtube.com/watch?v=v1desDduz5M",
-          "resource_type": "VIDEO",
-          "rationale": "Demonstrates the 100 most commonly used signs for beginners."
+          "title": "Lifeprint: First 100 Signs",
+          "url": "https://lifeprint.com/asl101/pages-layout/concepts.htm",
+          "resource_type": "ARTICLE",
+          "rationale": "Your main resource. A '100 Basic Signs' video plus a page for each sign, and practice sentences. Learn about 5 new signs a day.",
+          "order_index": 0
         },
         {
-          "title": "ASL Alphabet Chart",
-          "url": "https://example.com/downloads/asl-alphabet.pdf",
-          "resource_type": "DOCUMENT",
-          "rationale": "Reference chart for fingerspelling, a foundational ASL skill."
+          "title": "Lifeprint: First 100 Signs Test",
+          "url": "https://lifeprint.com/asl101/pages-layout/testfirstonehundredsigns.htm",
+          "resource_type": "ARTICLE",
+          "rationale": "A practice test you can use to check yourself before you film.",
+          "order_index": 1
+        },
+        {
+          "title": "Lifeprint: ASL Lessons (free self-study)",
+          "url": "https://lifeprint.com/asl101/lessons/lessons.htm",
+          "resource_type": "COURSE",
+          "rationale": "Optional next step. Free, ordered ASL lessons with vocabulary videos and quizzes, if you want to keep learning after your 100 signs.",
+          "order_index": 2
+        },
+        {
+          "title": "Dr. Bill Vicars (ASL University) on YouTube",
+          "url": "https://YouTube.com/@aslu",
+          "resource_type": "VIDEO",
+          "rationale": "More video lessons from the creator of ASL University, a Deaf ASL educator. Use these to see signs in motion.",
+          "order_index": 3
+        },
+        {
+          "title": "Lifeprint: Fingerspelling Practice",
+          "url": "https://www.lifeprint.com/asl101/fingerspelling/fingerseek/",
+          "resource_type": "TOOL",
+          "rationale": "Practise the ASL alphabet and fingerspelling, which you need for your name.",
+          "order_index": 4
+        }
+      ],
+      "milestones": [
+        {
+          "title": "Fingerspelling and Signs 1-20",
+          "description": "Week 1. Learn the ASL alphabet and fingerspell your name. Then learn the first 20 signs on the First 100 Signs page, about 5 a day. Practise each sign in front of a mirror. (140 minutes)",
+          "target_value": 20,
+          "resource_order_indexes": [
+            0,
+            4
+          ]
+        },
+        {
+          "title": "Signs 21-50",
+          "description": "Week 2. Learn the next 30 signs, about 5 a day, and quickly review the earlier ones each day. (130 minutes)",
+          "target_value": 50,
+          "resource_order_indexes": [
+            0
+          ]
+        },
+        {
+          "title": "Signs 51-80",
+          "description": "Week 3. Learn the next 30 signs. Start putting signs together by practising the sample sentences on the page. (130 minutes)",
+          "target_value": 80,
+          "resource_order_indexes": [
+            0,
+            3
+          ]
+        },
+        {
+          "title": "Signs 81-100",
+          "description": "Week 4. Learn the last 20 signs, then take the First 100 Signs practice test to see which ones you still need to review. (130 minutes)",
+          "target_value": 100,
+          "resource_order_indexes": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "Review and Film Your Video",
+          "description": "Week 5. Redo the weak spots from the practice test. Pick your 30 signs and 3 sentences, rehearse, then record your video and upload it. Optional: start the Lifeprint ASL Lessons. (90 minutes)",
+          "target_value": 101,
+          "resource_order_indexes": [
+            1,
+            2
+          ]
         }
       ]
     },
     {
       "title": "Learn to Solve a Sudoku in Under 5 Minutes",
-      "image_url": "https://pub-a2856655d1b247a696d16744a412d1e3.r2.dev/images/d08fa7f33ce2402eae12e39327593ac6.png",
-      "short_description": "Solve a medium-difficulty Sudoku puzzle in under 5 minutes.",
-      "full_description": "Learn Sudoku solving techniques and strategies, then practice regularly until you can complete a medium-difficulty puzzle in under 5 minutes.",
+      "image_url": "https://pub-a2856655d1b247a696d16744a412d1e3.r2.dev/images/1bc88074fa214023a76bfadcf500e177.jpg",
+      "short_description": "Learn the core techniques and solve a Medium Sudoku in under 5 minutes in 4 weeks.",
+      "full_description": "About 7 hours over 4 weeks (5 days a week, roughly 20 minutes a day). Watch a short tutorial, learn scanning, naked singles and hidden singles, then practise daily on Sudoku.com, moving from Easy to Medium. Finish by screen-recording a Medium puzzle solved in under 5 minutes. No experience needed.",
       "difficulty_level": "BEGINNER",
-      "verification_type": "VIDEO_VERIFIED",
+      "estimated_effort_min_minutes": 360,
+      "estimated_effort_max_minutes": 600,
+      "estimated_duration_minutes": 40320,
+      "verification_type": "VIDEO_UPLOAD",
+      "metrics": [
+        {
+          "key": "medium_solve_time",
+          "label": "Time to solve a Medium Sudoku",
+          "kind": "COUNT",
+          "unit": "minutes",
+          "target": 5,
+          "baseline": 15,
+          "direction": "AT_MOST",
+          "is_primary": true,
+          "format": "INTEGER"
+        }
+      ],
+      "requirements": [
+        {
+          "metric_key": "medium_solve_time",
+          "operator": "AT_MOST",
+          "value": 5,
+          "unit": "minutes",
+          "label": "Solve a Medium Sudoku puzzle on Sudoku.com in under 5 minutes"
+        }
+      ],
+      "verification_instructions": "Record your screen while you solve one Medium puzzle on Sudoku.com. Your face does not need to be shown.\n\nYour recording must:\n1. Be one continuous, unedited screen recording of a single puzzle.\n2. Show the difficulty is set to Medium, at the start of the puzzle.\n3. Show the game timer on screen the whole time. If the timer is hidden, turn it on in the settings first.\n4. Show the completed grid and the final time at the end.\n5. Be solved without hints. Do not use the hint button or any auto-fill or auto-check feature, and don't use a solver or other app. Pencil notes inside the game are fine.\n\nPass: a completed, correct Medium puzzle with a final time under 5:00. If your time is 5:00 or more, try again with a new puzzle.",
       "resources": [
         {
-          "title": "Sudoku Solving Strategies",
-          "url": "https://example.com/sudoku-strategies",
-          "resource_type": "ARTICLE",
-          "rationale": "Teaches key techniques to solve Sudoku puzzles quickly."
+          "title": "Sudoku tutorial (YouTube)",
+          "url": "https://youtu.be/8zRXDsGydeQ?si=4bem8gRig2rXyien",
+          "resource_type": "VIDEO",
+          "rationale": "A video walkthrough of how to solve Sudoku. Watch it first, then try the techniques on a few Easy puzzles.",
+          "order_index": 0
         },
         {
-          "title": "Sudoku.com - Daily Practice",
+          "title": "Sudoku Bliss: Sudoku Scanning Techniques",
+          "url": "https://sudokubliss.com/sudoku-scanning.aspx",
+          "resource_type": "ARTICLE",
+          "rationale": "Explains scanning, naked singles and hidden singles with examples. Hidden singles are the key skill for Medium puzzles.",
+          "order_index": 1
+        },
+        {
+          "title": "Sudoku.com",
           "url": "https://sudoku.com/",
           "resource_type": "TOOL",
-          "rationale": "Unlimited puzzles with built-in timer to track your improvement."
+          "rationale": "Your daily practice. Unlimited puzzles from Easy to Medium, with a built-in timer to track your progress.",
+          "order_index": 2
+        }
+      ],
+      "milestones": [
+        {
+          "title": "Learn the Basics",
+          "description": "Week 1. Watch the tutorial and read the scanning guide. Then solve 3-5 Easy puzzles on Sudoku.com with no time pressure, using scanning and naked singles. (100 minutes)",
+          "target_value": 1,
+          "resource_order_indexes": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "title": "Easy in Under 10 Minutes",
+          "description": "Week 2. Solve one Easy puzzle a day. Check the timer afterwards, and aim to finish in under 10 minutes. (140 minutes)",
+          "target_value": 2,
+          "resource_order_indexes": [
+            1,
+            2
+          ]
+        },
+        {
+          "title": "Medium in Under 10 Minutes",
+          "description": "Week 3. Move up to Medium puzzles. When you get stuck, look for hidden singles. Aim to finish a Medium puzzle in under 10 minutes. (120 minutes)",
+          "target_value": 3,
+          "resource_order_indexes": [
+            1,
+            2
+          ]
+        },
+        {
+          "title": "Medium in Under 5 Minutes: Film It",
+          "description": "Week 4. Keep practising Medium puzzles. When you are regularly finishing near 5 minutes, start a screen recording and solve one Medium puzzle in under 5 minutes. Upload it. (60 minutes)",
+          "target_value": 4,
+          "resource_order_indexes": [
+            2
+          ]
         }
       ]
     },
     {
-  "title": "Do a Handstand for 30 Seconds",
-  "image_url": "https://pub-a2856655d1b247a696d16744a412d1e3.r2.dev/images/7c064fbd679744dbaac9de3aee214c66.jpg",
-  "short_description": "Hold a freestanding handstand for 30 seconds, with no wall or support.",
-  "full_description": "Build the wrist strength, shoulder mobility and balance to hold a freestanding handstand for 30 seconds. You'll progress from wall walk-ups and kick-ups to balancing on your own, and learn to bail out safely first. Expect weeks to months of patient practice.",
-  "difficulty_level": "ADVANCED",
-  "estimated_effort_min_minutes": 15,
-  "estimated_effort_max_minutes": 45,
-  "estimated_duration_minutes": 129600,
-  "verification_type": "VIDEO_UPLOAD",
-  "metrics": [
-    {
-      "key": "hold_duration",
-      "label": "Freestanding hold",
-      "kind": "DURATION",
-      "unit": "seconds",
-      "target": 30,
-      "baseline": 0,
-      "direction": "AT_LEAST",
-      "is_primary": true,
-      "format": "INTEGER"
-    }
-  ],
-  "requirements": [
-    {
-      "metric_key": "hold_duration",
-      "operator": "AT_LEAST",
-      "value": 30,
-      "unit": "seconds",
-      "label": "Hold a freestanding handstand for 30 consecutive seconds"
-    }
-  ],
-  "verification_instructions": "Record one continuous video with no cuts, showing your full body, both hands and the floor. The hold starts when both feet leave the ground and ends when a foot touches down, a hand leaves the floor, or you use a wall, parallettes or any other support. The hold must last at least 30 seconds, with a timer visible.",
-  "resources": [
-    {
-      "title": "Do a Handstand for 30 Seconds: The Complete Beginner's Guide (NerdMaxxing)",
-      "url": "https://nerdmaxxing.com/blog?slug=do-a-handstand-for-30-seconds-the-complete-beginner-s-guide",
-      "resource_type": "ARTICLE",
-      "rationale": "Our starter guide with the full progression, safety basics, a 12-week plan and a filming checklist.",
-      "order_index": 0
-    },
-    {
-      "title": "Wrist Strength & Mobility Exercises",
-      "url": "https://www.youtube.com/watch?v=mSZWSQSSEjE",
-      "resource_type": "VIDEO",
-      "rationale": "A step-by-step wrist warm-up to prepare your wrists for the load of handstand practice.",
-      "order_index": 1
-    },
-    {
-      "title": "Handstand Warm-Up Routine: Prepare Your Wrists & Shoulders",
-      "url": "https://www.youtube.com/watch?v=BBbQ1FUpewk",
-      "resource_type": "VIDEO",
-      "rationale": "A short pre-session routine covering wrists, shoulders, leg squeezes and bailing.",
-      "order_index": 2
-    },
-    {
-      "title": "How to Do a Perfect Handstand (GMB Fitness)",
-      "url": "https://gmb.io/handstand/",
-      "resource_type": "ARTICLE",
-      "rationale": "A complete guide with drills, positioning tips, a training plan and an FAQ.",
-      "order_index": 3
-    },
-    {
-      "title": "Taking Your Handstand Off the Wall (Handstand Factory)",
-      "url": "https://gmb.io/freestanding-handstand/",
-      "resource_type": "ARTICLE",
-      "rationale": "Covers chest-to-wall holds, safe bailing, kick-ups and the move to freestanding.",
-      "order_index": 4
-    },
-    {
-      "title": "Handstand Progression for Perfect Freestanding Handstands (GMB Fitness)",
-      "url": "https://www.youtube.com/watch?v=d6_lcWtQDxw",
-      "resource_type": "VIDEO",
-      "rationale": "A one-minute overview of the four steps, from wall walk-ups to freestanding balance.",
-      "order_index": 5
-    },
-    {
-      "title": "Handbalancing Community",
-      "url": "https://www.reddit.com/r/handbalancing/",
-      "resource_type": "COMMUNITY",
-      "rationale": "A place to share videos, ask questions and get form feedback.",
-      "order_index": 6
-    }
-  ],
-  "milestones": [
-    {
-      "title": "Prepare Your Body",
-      "description": "Make a wrist and shoulder warm-up your habit before every session.",
-      "target_value": 1,
-      "resource_order_indexes": [0, 1, 2]
-    },
-    {
-      "title": "Master the Wall Handstand",
-      "description": "Hold a controlled chest-to-wall handstand and learn to bail out safely.",
-      "target_value": 10,
-      "resource_order_indexes": [2, 3]
-    },
-    {
-      "title": "Learn the Kick-Up",
-      "description": "Practise controlled entries and safe exits.",
-      "target_value": 15,
-      "resource_order_indexes": [2, 5]
-    },
-    {
-      "title": "Find Your Balance",
-      "description": "Build short freestanding holds using finger pressure and shoulder control.",
-      "target_value": 20,
-      "resource_order_indexes": [3, 4, 5]
-    },
-    {
-      "title": "Hold for 30 Seconds",
-      "description": "Record a clean 30-second freestanding hold.",
-      "target_value": 30,
-      "resource_order_indexes": [0, 4, 5, 6]
-    }
-  ]
-},
-    {
-      "title": "Cook 20 New Recipes",
-      "image_url": "https://source.unsplash.com/featured/800x600/?cooking,kitchen",
-      "short_description": "Cook 20 different new recipes you've never made before.",
-      "full_description": "Expand your culinary skills by cooking 20 recipes you've never tried, exploring different cuisines and techniques along the way.",
-      "difficulty_level": "BEGINNER",
-      "verification_type": "ACCOUNT_VERIFIED",
+      "title": "Do a Handstand for 30 Seconds",
+      "image_url": "https://pub-a2856655d1b247a696d16744a412d1e3.r2.dev/images/d4b73bc7cfd640e29f65f4436f985c12.jpg",
+      "short_description": "Hold a freestanding handstand for 30 seconds, with no wall or support.",
+      "full_description": "Build the wrist strength, shoulder mobility and balance to hold a freestanding handstand for 30 seconds. You'll progress from wall walk-ups and kick-ups to balancing on your own, and learn to bail out safely first. Expect weeks to months of patient practice.",
+      "difficulty_level": "ADVANCED",
+      "estimated_effort_min_minutes": 360,
+      "estimated_effort_max_minutes": 600,
+      "estimated_duration_minutes": 129600,
+      "verification_type": "VIDEO_UPLOAD",
+      "metrics": [
+        {
+          "key": "hold_duration",
+          "label": "Freestanding hold",
+          "kind": "DURATION",
+          "unit": "seconds",
+          "target": 30,
+          "baseline": 0,
+          "direction": "AT_LEAST",
+          "is_primary": true,
+          "format": "INTEGER"
+        }
+      ],
+      "requirements": [
+        {
+          "metric_key": "hold_duration",
+          "operator": "AT_LEAST",
+          "value": 30,
+          "unit": "seconds",
+          "label": "Hold a freestanding handstand for 30 consecutive seconds"
+        }
+      ],
+      "verification_instructions": "Record one continuous video with no cuts, showing your full body, both hands and the floor. The hold starts when both feet leave the ground and ends when a foot touches down, a hand leaves the floor, or you use a wall, parallettes or any other support. The hold must last at least 30 seconds, with a timer visible.",
       "resources": [
         {
-          "title": "Beginner Cooking Techniques",
-          "url": "https://example.com/cooking-techniques",
+          "title": "Do a Handstand for 30 Seconds: The Complete Beginner's Guide (NerdMaxxing)",
+          "url": "https://nerdmaxxing.com/blog?slug=do-a-handstand-for-30-seconds-the-complete-beginner-s-guide",
           "resource_type": "ARTICLE",
-          "rationale": "Covers foundational techniques useful across many new recipes."
+          "rationale": "Our starter guide with the full progression, safety basics, a 12-week plan and a filming checklist.",
+          "order_index": 0
         },
         {
-          "title": "NYT Cooking - Recipe Database",
-          "url": "https://cooking.nytimes.com/",
-          "resource_type": "TOOL",
-          "rationale": "A huge searchable recipe library to source your 20 new dishes from."
+          "title": "Wrist Strength & Mobility Exercises",
+          "url": "https://www.youtube.com/watch?v=mSZWSQSSEjE",
+          "resource_type": "VIDEO",
+          "rationale": "A step-by-step wrist warm-up to prepare your wrists for the load of handstand practice.",
+          "order_index": 1
+        },
+        {
+          "title": "Handstand Warm-Up Routine: Prepare Your Wrists & Shoulders",
+          "url": "https://www.youtube.com/watch?v=BBbQ1FUpewk",
+          "resource_type": "VIDEO",
+          "rationale": "A short pre-session routine covering wrists, shoulders, leg squeezes and bailing.",
+          "order_index": 2
+        },
+        {
+          "title": "How to Do a Perfect Handstand (GMB Fitness)",
+          "url": "https://gmb.io/handstand/",
+          "resource_type": "ARTICLE",
+          "rationale": "A complete guide with drills, positioning tips, a training plan and an FAQ.",
+          "order_index": 3
+        },
+        {
+          "title": "Taking Your Handstand Off the Wall (Handstand Factory)",
+          "url": "https://gmb.io/freestanding-handstand/",
+          "resource_type": "ARTICLE",
+          "rationale": "Covers chest-to-wall holds, safe bailing, kick-ups and the move to freestanding.",
+          "order_index": 4
+        },
+        {
+          "title": "Handstand Progression for Perfect Freestanding Handstands (GMB Fitness)",
+          "url": "https://www.youtube.com/watch?v=d6_lcWtQDxw",
+          "resource_type": "VIDEO",
+          "rationale": "A one-minute overview of the four steps, from wall walk-ups to freestanding balance.",
+          "order_index": 5
+        },
+        {
+          "title": "Handbalancing Community",
+          "url": "https://www.reddit.com/r/handbalancing/",
+          "resource_type": "COMMUNITY",
+          "rationale": "A place to share videos, ask questions and get form feedback.",
+          "order_index": 6
+        }
+      ],
+      "milestones": [
+        {
+          "title": "Prepare Your Body",
+          "description": "Make a wrist and shoulder warm-up your habit before every session.",
+          "target_value": 1,
+          "resource_order_indexes": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "title": "Master the Wall Handstand",
+          "description": "Hold a controlled chest-to-wall handstand and learn to bail out safely.",
+          "target_value": 10,
+          "resource_order_indexes": [
+            2,
+            3
+          ]
+        },
+        {
+          "title": "Learn the Kick-Up",
+          "description": "Practise controlled entries and safe exits.",
+          "target_value": 15,
+          "resource_order_indexes": [
+            2,
+            5
+          ]
+        },
+        {
+          "title": "Find Your Balance",
+          "description": "Build short freestanding holds using finger pressure and shoulder control.",
+          "target_value": 20,
+          "resource_order_indexes": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "title": "Hold for 30 Seconds",
+          "description": "Record a clean 30-second freestanding hold.",
+          "target_value": 30,
+          "resource_order_indexes": [
+            0,
+            4,
+            5,
+            6
+          ]
         }
       ]
     },
     {
       "title": "Make Fire From Sticks: Light a Flame Without Matches or a Lighter",
-      "image_url": "https://pub-a2856655d1b247a696d16744a412d1e3.r2.dev/images/23181ff2d5994455a73d079f06557842.jpg",
+      "image_url": "https://pub-a2856655d1b247a696d16744a412d1e3.r2.dev/images/8bea888cbc0449d1801d625761bead1d.jpg",
       "short_description": "Carve your own friction-fire kit from raw wood, coax a glowing ember out of dust, and grow it into a real fire. No matches, no lighter, no shortcuts.",
       "full_description": "Carve a friction-fire kit from raw wood, spin dust into a glowing ember, and grow it into a flame that burns on its own for 60 seconds. Bow drill, hand drill or fire plough only, with a handmade kit and natural tinder. No matches, lighters or ferro rods. Work outdoors on bare soil with water nearby, follow local fire rules, and put the fire fully out when you're done. Minors need adult supervision.",
       "difficulty_level": "ADVANCED",
+      "estimated_effort_min_minutes": 60,
+      "estimated_effort_max_minutes": 120,
+      "estimated_duration_minutes": 129600,
       "verification_type": "VIDEO_UPLOAD",
       "metrics": [
         {
@@ -608,12 +1114,12 @@
     },
     {
       "title": "Pick a Lock in Under 5 Minutes",
-      "image_url": "https://pub-a2856655d1b247a696d16744a412d1e3.r2.dev/images/e508471661f94034bfb23a3dea947a9f.png",
+      "image_url": "https://pub-a2856655d1b247a696d16744a412d1e3.r2.dev/images/1de747996dc24a0099862420fd1ad605.jpg",
       "short_description": "Open a padlock without its key, using only a pick and tension wrench, in under five minutes.",
       "full_description": "Learn how a pin tumbler lock works, then use a tension wrench and pick to open a padlock without its key. Only pick locks you own and don't rely on, and check your local laws on owning lock picks. Your successful attempt must be filmed in one take, from locked to open.",
       "difficulty_level": "INTERMEDIATE",
-      "estimated_effort_min_minutes": 20,
-      "estimated_effort_max_minutes": 60,
+      "estimated_effort_min_minutes": 600,
+      "estimated_effort_max_minutes": 1200,
       "estimated_duration_minutes": 20160,
       "verification_type": "VIDEO_UPLOAD",
       "metrics": [
@@ -735,12 +1241,12 @@
     },
     {
       "title": "Roll a Coin Across Your Fingers 5 Times in a Row",
-      "image_url": "https://pub-a2856655d1b247a696d16744a412d1e3.r2.dev/images/7d88d28321764c44961ddb3d9bd33984.png",
+      "image_url": "https://pub-a2856655d1b247a696d16744a412d1e3.r2.dev/images/6fff9597120d4ec2b6410bd13153a383.jpg",
       "short_description": "Roll a coin across your knuckles and back, five times in a row without dropping it.",
       "full_description": "Roll a coin from your index finger to your pinky and back, the classic move of magicians and card players. One trip there and back counts as one roll, and you need five in a row without a drop. It's easy to learn and surprisingly hard to make smooth, so expect a few dropped coins.",
       "difficulty_level": "BEGINNER",
-      "estimated_effort_min_minutes": 10,
-      "estimated_effort_max_minutes": 30,
+      "estimated_effort_min_minutes": 120,
+      "estimated_effort_max_minutes": 300,
       "estimated_duration_minutes": 10080,
       "verification_type": "VIDEO_UPLOAD",
       "metrics": [
@@ -855,12 +1361,12 @@
     },
     {
       "title": "Juggle Three Balls: 50 Catches in a Row",
-      "image_url": "https://pub-a2856655d1b247a696d16744a412d1e3.r2.dev/images/e4a10b493854497ba8a4b194ab69c504.png",
+      "image_url": "https://pub-a2856655d1b247a696d16744a412d1e3.r2.dev/images/7f6cdd7e5e8a4dbf939df5b57f887c74.jpg",
       "short_description": "Juggle three balls in a steady cascade for 50 catches in a row, without a single drop.",
       "full_description": "Learn the three-ball cascade, the pattern behind almost every juggling trick. You'll build up from one ball to two to three, then stretch your runs until you hit 50 catches without a drop. Expect lots of dropped balls, so use soft bean bags and a clear space.",
       "difficulty_level": "INTERMEDIATE",
-      "estimated_effort_min_minutes": 15,
-      "estimated_effort_max_minutes": 45,
+      "estimated_effort_min_minutes": 180,
+      "estimated_effort_max_minutes": 480,
       "estimated_duration_minutes": 30240,
       "verification_type": "VIDEO_UPLOAD",
       "metrics": [
@@ -974,295 +1480,2303 @@
       ]
     },
     {
-  "title": "Hold a Plank for 3 Minutes",
-  "image_url": "https://pub-a2856655d1b247a696d16744a412d1e3.r2.dev/images/6d46b8351ea14f458bdf3753982b8f11.jpg",
-  "short_description": "Hold a forearm plank with good form for 3 minutes straight.",
-  "full_description": "Build your core endurance step by step until you can hold a clean forearm plank for 3 full minutes. Form comes first: if your hips sag or lift, the hold ends. Most people need a couple of months of steady practice.",
-  "difficulty_level": "INTERMEDIATE",
-  "estimated_effort_min_minutes": 10,
-  "estimated_effort_max_minutes": 30,
-  "estimated_duration_minutes": 120960,
-  "verification_type": "VIDEO_UPLOAD",
-  "metrics": [
+      "title": "Hold a Plank for 3 Minutes",
+      "image_url": "https://pub-a2856655d1b247a696d16744a412d1e3.r2.dev/images/86ca9141682e4171bba136f456a46d31.jpg",
+      "short_description": "Hold a forearm plank with good form for 3 minutes straight.",
+      "full_description": "Build your core endurance step by step until you can hold a clean forearm plank for 3 full minutes. Form comes first: if your hips sag or lift, the hold ends. Most people need a couple of months of steady practice.",
+      "difficulty_level": "INTERMEDIATE",
+      "estimated_effort_min_minutes": 600,
+      "estimated_effort_max_minutes": 1200,
+      "estimated_duration_minutes": 120960,
+      "verification_type": "VIDEO_UPLOAD",
+      "metrics": [
+        {
+          "key": "hold_duration",
+          "label": "Plank hold",
+          "kind": "DURATION",
+          "unit": "seconds",
+          "target": 180,
+          "baseline": 0,
+          "direction": "AT_LEAST",
+          "is_primary": true,
+          "format": "INTEGER"
+        }
+      ],
+      "requirements": [
+        {
+          "metric_key": "hold_duration",
+          "operator": "AT_LEAST",
+          "value": 180,
+          "unit": "seconds",
+          "label": "Hold a forearm plank with good form for 180 consecutive seconds"
+        }
+      ],
+      "verification_instructions": "Record one continuous video from the side with no cuts, showing your full body from head to heels and a visible timer. Hold a forearm plank (forearms and toes only) with a straight line from head to heels for 180 seconds. The hold ends if your knees or any other body part touches the floor, or your hips visibly sag or lift.",
+      "resources": [
+        {
+          "title": "Hold a Plank for 3 Minutes: The Complete Beginner's Guide (NerdMaxxing)",
+          "url": "https://nerdmaxxing.com/blog?slug=hold-a-plank-for-3-minutes-the-complete-beginner-s-guide",
+          "resource_type": "ARTICLE",
+          "rationale": "Our starter guide with form cues, a 12-week plan and a filming checklist.",
+          "order_index": 0
+        },
+        {
+          "title": "Want to strengthen your abs? Try a plank (Mayo Clinic)",
+          "url": "https://www.mayoclinic.org/connected-care/want-to-strengthen-your-abs-try-a-plank/vid-20307379",
+          "resource_type": "VIDEO",
+          "rationale": "Physical therapists show the forearm plank setup, with a knee version for beginners.",
+          "order_index": 1
+        },
+        {
+          "title": "Straight talk on planking (Harvard Health)",
+          "url": "https://www.health.harvard.edu/blog/straight-talk-on-planking-2019111318304",
+          "resource_type": "ARTICLE",
+          "rationale": "Clear form steps, how often to plank, and easier options if forearms or back are an issue.",
+          "order_index": 2
+        },
+        {
+          "title": "How to Do a Plank: Correct Form and Common Mistakes (BodySpec)",
+          "url": "https://www.bodyspec.com/blog/post/how_to_do_a_plank_correct_form_and_common_mistakes",
+          "resource_type": "ARTICLE",
+          "rationale": "NASM-based setup, three common mistakes with fixes, and easier and harder variations.",
+          "order_index": 3
+        },
+        {
+          "title": "4-Week Core Workout Challenge (ACE Fitness)",
+          "url": "https://www.acefitness.org/resources/everyone/blog/6280/4-week-core-workout-challenge/",
+          "resource_type": "ARTICLE",
+          "rationale": "A weekly plank circuit that adds 5 to 10 seconds a week, plus a daily plank option.",
+          "order_index": 4
+        },
+        {
+          "title": "How Long Should You Hold a Plank? (ACTIVE / Men's Health)",
+          "url": "https://www.active.com/fitness/articles/how-long-should-you-hold-your-plank",
+          "resource_type": "ARTICLE",
+          "rationale": "Explains why shorter repeated holds work, so you can train smartly for a long one.",
+          "order_index": 5
+        },
+        {
+          "title": "r/bodyweightfitness Core Progression",
+          "url": "https://www.reddit.com/r/bodyweightfitness/wiki/exercises/core",
+          "resource_type": "COMMUNITY",
+          "rationale": "A community wiki of core progressions, and a place to ask for form feedback.",
+          "order_index": 6
+        }
+      ],
+      "milestones": [
+        {
+          "title": "Learn Perfect Form",
+          "description": "Hold a clean 30-second forearm plank.",
+          "target_value": 30,
+          "resource_order_indexes": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "title": "Hold One Minute",
+          "description": "Build up with sets and keep your form clean.",
+          "target_value": 60,
+          "resource_order_indexes": [
+            2,
+            4,
+            5
+          ]
+        },
+        {
+          "title": "Reach 90 Seconds",
+          "description": "Add 5 to 10 seconds a week without losing form.",
+          "target_value": 90,
+          "resource_order_indexes": [
+            4,
+            5
+          ]
+        },
+        {
+          "title": "Hold Two Minutes",
+          "description": "Push through the hardest jump, from one minute to two.",
+          "target_value": 120,
+          "resource_order_indexes": [
+            5,
+            6
+          ]
+        },
+        {
+          "title": "Hold Three Minutes",
+          "description": "Record your 3-minute plank, side view.",
+          "target_value": 180,
+          "resource_order_indexes": [
+            3,
+            6
+          ]
+        }
+      ]
+    },
     {
-      "key": "hold_duration",
-      "label": "Plank hold",
-      "kind": "DURATION",
-      "unit": "seconds",
-      "target": 180,
-      "baseline": 0,
-      "direction": "AT_LEAST",
-      "is_primary": true,
-      "format": "INTEGER"
+      "title": "Make Pottery",
+      "image_url": "https://pub-a2856655d1b247a696d16744a412d1e3.r2.dev/images/d8e5ac91434b4a158ca614f497dbfa3d.jpg",
+      "short_description": "Make a hand-built pinch pot from a ball of clay and finish it.",
+      "full_description": "No wheel, no studio needed. Learn to prepare clay, pinch a bowl with even walls, dry it slowly and finish it. You can use air-dry clay at home, or kiln-fired clay if you can get access to a kiln or a studio. Expect to make a few practice pots before you make one you're proud of.",
+      "difficulty_level": "BEGINNER",
+      "estimated_effort_min_minutes": 180,
+      "estimated_effort_max_minutes": 420,
+      "estimated_duration_minutes": 30240,
+      "verification_type": "VIDEO_UPLOAD",
+      "metrics": [
+        {
+          "key": "stages_completed",
+          "label": "Pottery stages completed",
+          "kind": "COUNT",
+          "unit": "stages",
+          "target": 5,
+          "baseline": 0,
+          "direction": "AT_LEAST",
+          "is_primary": true,
+          "format": "INTEGER"
+        }
+      ],
+      "requirements": [
+        {
+          "metric_key": "stages_completed",
+          "operator": "AT_LEAST",
+          "value": 5,
+          "unit": "stages",
+          "label": "Make a hand-built pot from a ball of clay, with fairly even walls and a smooth rim, and finish it (fully dry, or fired and glazed)"
+        }
+      ],
+      "verification_instructions": "Record one video of up to 2 minutes. Start by showing your ball of clay in your hands. Speed-ups and cuts are fine for the shaping part. Then show the finished pot: turn it slowly in your hands so we can see the outside, the rim, the inside and the bottom, with your initials or mark carved into the base. The pot must be hand-built (no wheel needed), fully dry or fired, and free of large cracks. Air-dry clay is accepted.",
+      "resources": [
+        {
+          "title": "Make Pottery: The Complete Beginner's Guide to Your First Handmade Pot (NerdMaxxing)",
+          "url": "https://nerdmaxxing.com/blog?slug=make-pottery-the-complete-beginner-s-guide-to-your-first-handmade-pot",
+          "resource_type": "ARTICLE",
+          "rationale": "Our starter guide with a 3-week plan, safety basics and a filming checklist.",
+          "order_index": 0
+        },
+        {
+          "title": "Ceramics video tutorial: How to make a clay pinch pot (V&A)",
+          "url": "https://www.vam.ac.uk/mused/art-design/ceramics-video-tutorial-how-to-make-a-pinch-pot",
+          "resource_type": "VIDEO",
+          "rationale": "A ceramicist walks you through your first pinch pot, start to finish.",
+          "order_index": 1
+        },
+        {
+          "title": "How to Wedge Clay Properly (Ceramic Arts Network)",
+          "url": "https://ceramicartsnetwork.org/daily/article/How-to-Wedge-Clay-Properly",
+          "resource_type": "ARTICLE",
+          "rationale": "Why wedging matters and how to do it without adding air bubbles.",
+          "order_index": 2
+        },
+        {
+          "title": "How to Make a Pinch Pot (The Pottery Wheel)",
+          "url": "https://thepotterywheel.com/how-to-make-a-pinch-pot/",
+          "resource_type": "ARTICLE",
+          "rationale": "Step-by-step pinch pot method, plus a bowl with a foot ring to try next.",
+          "order_index": 3
+        },
+        {
+          "title": "How to Start Making Pottery at Home (Sheffield Pottery)",
+          "url": "https://www.sheffield-pottery.com/blogs/ceramic-arts-blog/how-to-start-making-pottery-at-home-beginner-s-guide-best-tools-to-get-started",
+          "resource_type": "ARTICLE",
+          "rationale": "A simple starter tool list and what beginners usually make first.",
+          "order_index": 4
+        },
+        {
+          "title": "3 Stages of Firing Clay (The Pottery Wheel)",
+          "url": "https://thepotterywheel.com/stages-of-firing-clay/",
+          "resource_type": "ARTICLE",
+          "rationale": "Drying, bisque firing and glaze firing explained, so you know what happens after you shape your pot.",
+          "order_index": 5
+        },
+        {
+          "title": "Keeping Your Ceramics Classroom Clean, Safe, and Mindful: A Practical Guide to Silica Safety (Sheffield Pottery)",
+          "url": "https://www.sheffield-pottery.com/blogs/ceramic-arts-blog/keeping-your-ceramics-classroom-clean-safe-and-mindful-a-practical-guide-to-silica-safety",
+          "resource_type": "ARTICLE",
+          "rationale": "Simple habits (wet cleaning, no sweeping) that keep clay dust out of your lungs.",
+          "order_index": 6
+        },
+        {
+          "title": "r/Pottery Wiki",
+          "url": "https://www.reddit.com/r/Pottery/wiki/index/",
+          "resource_type": "COMMUNITY",
+          "rationale": "A community wiki with beginner advice, kiln and safety links, and a place to ask for feedback on kiln-fired work.",
+          "order_index": 7
+        }
+      ],
+      "milestones": [
+        {
+          "title": "Prep Your Clay and Space",
+          "description": "Get your clay and a few basic tools, wedge the clay and set up a surface you can wet-clean.",
+          "target_value": 1,
+          "resource_order_indexes": [
+            0,
+            2,
+            4,
+            6
+          ]
+        },
+        {
+          "title": "Pinch Your First Pot",
+          "description": "Make a practice pinch pot. Squash it and start again as often as you like.",
+          "target_value": 2,
+          "resource_order_indexes": [
+            0,
+            1,
+            3
+          ]
+        },
+        {
+          "title": "Even Walls and a Smooth Rim",
+          "description": "Make the pot you'll submit, with even walls, a smooth rim and your mark on the base.",
+          "target_value": 3,
+          "resource_order_indexes": [
+            1,
+            3,
+            7
+          ]
+        },
+        {
+          "title": "Dry It Slowly",
+          "description": "Let the pot dry evenly and fully, then fire and glaze it if you have kiln access.",
+          "target_value": 4,
+          "resource_order_indexes": [
+            0,
+            5
+          ]
+        },
+        {
+          "title": "Film Your Finished Pot",
+          "description": "Record your video: clay ball, shaping, then a slow turn of the finished pot.",
+          "target_value": 5,
+          "resource_order_indexes": [
+            0,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Fold an Origami Crane",
+      "image_url": "https://pub-a2856655d1b247a696d16744a412d1e3.r2.dev/images/29c1dae92bb742c986107ec987806d71.jpg",
+      "short_description": "Turn a simple square sheet of paper into a traditional origami crane using nothing but your hands and careful folds.",
+      "full_description": "Learn the art of origami by folding a traditional crane from a single square sheet of paper. Follow a sequence of precise folds to transform a flat sheet into a recognizable crane with wings, a neck and a tail. No scissors, glue or special tools are needed—just patience, attention to detail and your hands.\n\nThe challenge is complete when you have folded one fully formed origami crane. Take your time, follow the folds carefully and enjoy turning something ordinary into something beautiful.",
+      "difficulty_level": "BEGINNER",
+      "verification_type": "VIDEO_UPLOAD",
+      "estimated_effort_min_minutes": 10,
+      "estimated_effort_max_minutes": 20,
+      "estimated_duration_minutes": 20,
+      "metrics": [
+        {
+          "key": "cranes_completed",
+          "label": "Origami cranes completed",
+          "kind": "COUNT",
+          "unit": "crane",
+          "target": 1,
+          "direction": "AT_LEAST",
+          "is_primary": true,
+          "format": "INTEGER"
+        }
+      ],
+      "requirements": [
+        {
+          "metric_key": "cranes_completed",
+          "operator": "AT_LEAST",
+          "value": 1,
+          "unit": "crane",
+          "label": "Fold one complete origami crane"
+        }
+      ],
+      "verification_instructions": "Upload a 5–10 second video showing your completed origami crane clearly from multiple angles. Show the wings, neck and tail so the finished fold can be verified. The crane must be made from a single sheet of paper without cutting or gluing.",
+      "resources": [
+        {
+          "title": "How to Fold an Origami Crane",
+          "url": "https://nerdmaxxing.com/blog?slug=fold-an-origami-crane-turn-one-sheet-into-a-bird",
+          "resource_type": "ARTICLE",
+          "rationale": "A beginner-friendly visual walkthrough demonstrating each fold, from the initial square base to the finished crane."
+        }
+      ],
+      "milestones": [
+        {
+          "title": "Fold Your First Crane",
+          "description": "Follow the folding instructions and transform a single square sheet of paper into a complete origami crane with recognizable wings, neck and tail. Submit a video of your finished creation.",
+          "target_value": 1,
+          "resource_order_indexes": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Learn to Crochet",
+      "image_url": "https://pub-a2856655d1b247a696d16744a412d1e3.r2.dev/images/d76447673bbb4a33931f6edaa8edd277.jpg",
+      "short_description": "Learn the basic stitches and crochet a flat square from start to finish.",
+      "full_description": "No experience needed. Learn the slip knot, chain and single crochet, then crochet a neat flat square and finish it properly. Expect to unravel a few practice rows along the way.",
+      "difficulty_level": "BEGINNER",
+      "estimated_effort_min_minutes": 30,
+      "estimated_effort_max_minutes": 90,
+      "estimated_duration_minutes": 30240,
+      "verification_type": "VIDEO_UPLOAD",
+      "metrics": [
+        {
+          "key": "stages_completed",
+          "label": "Crochet stages completed",
+          "kind": "COUNT",
+          "unit": "stages",
+          "target": 5,
+          "baseline": 0,
+          "direction": "AT_LEAST",
+          "is_primary": true,
+          "format": "INTEGER"
+        }
+      ],
+      "requirements": [
+        {
+          "metric_key": "stages_completed",
+          "operator": "AT_LEAST",
+          "value": 5,
+          "unit": "stages",
+          "label": "Crochet a flat square at least 15 cm (6 in) wide and long, with fairly straight edges, no big gaps or holes, and all loose yarn ends woven in"
+        }
+      ],
+      "verification_instructions": "Record one video of up to 2 minutes. Start by showing your hook and yarn, then make a slip knot and a few chain stitches on camera (speed-ups and cuts are fine for the rest of the work). Then show the finished piece: lay it flat next to a ruler or tape measure so we can see it is at least 15 cm (6 in) on each side, then turn it over so we can see both sides and all four edges, and give it a gentle tug to show it holds together. The piece must be crocheted by you with a hook (no knitting, no pre-made items), have its yarn ends woven in, and be free of large holes or unravelling sections. Any yarn and hook size is accepted.",
+      "resources": [
+        {
+          "title": "Learn to Crochet: The Complete Beginner's Guide to Your First Handmade Piece (NerdMaxxing)",
+          "url": "https://nerdmaxxing.com/blog?slug=REPLACE_WITH_REAL_SLUG",
+          "resource_type": "ARTICLE",
+          "rationale": "Our starter guide with a shopping list, a 3-week plan and a filming checklist.",
+          "order_index": 0
+        },
+        {
+          "title": "How to Crochet for Absolute Beginners: Part 1 (Simply Daisy)",
+          "url": "https://www.youtube.com/watch?v=aAxGTnVNJiE",
+          "resource_type": "VIDEO",
+          "rationale": "An 8-minute video that covers the basics: hold the hook and yarn, make a slip knot and a chain, and start single crochet.",
+          "order_index": 1
+        },
+        {
+          "title": "How to Crochet for Absolute Beginners: Part 2 (Simply Daisy)",
+          "url": "https://www.youtube.com/watch?v=jBj6MyMu9pU",
+          "resource_type": "VIDEO",
+          "rationale": "Picks up where Part 1 ends: work into your chain, then build your next rows.",
+          "order_index": 2
+        },
+        {
+          "title": "How to Read a Crochet Pattern: A Beginner's Guide (The Yarn Diary)",
+          "url": "https://www.yarn.com/blogs/the-yarn-diary/how-to-read-a-crochet-pattern",
+          "resource_type": "ARTICLE",
+          "rationale": "Walks through a real beginner scarf pattern line by line. Skim the abbreviations table.",
+          "order_index": 3
+        },
+        {
+          "title": "Crocheting for Beginners Step-by-Step Guide: Weaving In Your Yarn Tails (Make & Do Crew)",
+          "url": "https://makeanddocrew.com/how-to-crochet-beginners-video-course-giveaway/",
+          "resource_type": "ARTICLE",
+          "rationale": "Jump straight to the weaving-in-tails section so your piece doesn't unravel.",
+          "order_index": 4
+        }
+      ],
+      "milestones": [
+        {
+          "title": "Buy Your Starter Kit",
+          "description": "Get a 5 mm (US H/8) crochet hook, a ball of smooth, light-coloured worsted yarn (acrylic or cotton blend), and scissors. A tapestry needle for weaving in ends is a useful extra.",
+          "target_value": 1,
+          "resource_order_indexes": [
+            0
+          ]
+        },
+        {
+          "title": "Slip Knot, Chain and Your First Stitch",
+          "description": "Learn to hold the hook and yarn, make a slip knot and a chain of about 20 stitches, and work your first single crochet stitches into it.",
+          "target_value": 2,
+          "resource_order_indexes": [
+            1
+          ]
+        },
+        {
+          "title": "Build Rows with Straight Edges",
+          "description": "Work back-and-forth rows of single crochet using a turning chain. Practise until your stitch count stays the same each row. Unravel and restart as often as you like.",
+          "target_value": 3,
+          "resource_order_indexes": [
+            2
+          ]
+        },
+        {
+          "title": "Read a Pattern and Make Your Square",
+          "description": "Pick a simple beginner square or washcloth pattern, learn to read its abbreviations, and crochet it to at least 15 cm (6 in) wide and long.",
+          "target_value": 4,
+          "resource_order_indexes": [
+            3
+          ]
+        },
+        {
+          "title": "Finish and Film Your Piece",
+          "description": "Weave in your yarn ends, then record your video: slip knot and chain, then the finished square next to a ruler.",
+          "target_value": 5,
+          "resource_order_indexes": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Write with Your Non-Dominant Hand",
+      "image_url": "https://pub-a2856655d1b247a696d16744a412d1e3.r2.dev/images/9ed7ac67bfba4caaa2f17d5c6e94c5d2.jpg",
+      "short_description": "Practise 10 hours over 30 days until you can write clearly with your weaker hand.",
+      "full_description": "No talent needed, just daily practice. Spend 15 to 30 minutes a day on lines, letters and sentences with your non-dominant hand. Your first pages will look messy, so keep every sample and watch yourself improve.",
+      "difficulty_level": "INTERMEDIATE",
+      "estimated_effort_min_minutes": 300,
+      "estimated_effort_max_minutes": 600,
+      "estimated_duration_minutes": 43200,
+      "verification_type": "VIDEO_UPLOAD",
+      "metrics": [
+        {
+          "key": "practice_minutes",
+          "label": "Practice time",
+          "kind": "DURATION",
+          "unit": "minutes",
+          "target": 600,
+          "baseline": 0,
+          "direction": "AT_LEAST",
+          "is_primary": true,
+          "format": "INTEGER"
+        }
+      ],
+      "requirements": [
+        {
+          "metric_key": "practice_minutes",
+          "operator": "AT_LEAST",
+          "value": 600,
+          "unit": "minutes",
+          "label": "Practise writing with your non-dominant hand for at least 10 hours in total, and show a clear before and after: a final page of at least 5 sentences where every word is readable"
+        }
+      ],
+      "verification_instructions": "Record one video of up to 2 minutes. First show your Day 1 baseline page (your first sample, written with your non-dominant hand). Then write a sentence on camera with your non-dominant hand, keeping both hands visible (speed-ups and cuts are fine). Then show your final page of at least 5 full sentences, written with your non-dominant hand, with your name and today's date at the top. Hold the page still so we can read it, then place it next to the Day 1 page so the progress is clear. Every word on the final page must be readable. Any pen or pencil and any paper are accepted.",
+      "resources": [
+        {
+          "title": "Learn to Write with Your Non-Dominant Hand: The Practice Guide (NerdMaxxing)",
+          "url": "https://nerdmaxxing.com/blog?slug=learn-to-write-using-your-non-dominant-hand-the-practice-guide",
+          "resource_type": "ARTICLE",
+          "rationale": "Our starter guide with a daily practice plan, a baseline sheet and a filming checklist.",
+          "order_index": 0
+        }
+      ],
+      "milestones": [
+        {
+          "title": "Set Up and Save Your Day 1 Sample",
+          "description": "Get a pencil or pen you like and a notebook. Write your name and the alphabet with your non-dominant hand, date it and keep it. You'll compare it with your final page at the end. (30 minutes in total)",
+          "target_value": 30,
+          "resource_order_indexes": [
+            0
+          ]
+        },
+        {
+          "title": "Grip and Warm-Ups",
+          "description": "Practise a relaxed grip, then draw lines, loops and circles in big sizes for 15 to 20 minutes a day. Don't squeeze the pen. Warm up this way before every session. (2 hours in total)",
+          "target_value": 120,
+          "resource_order_indexes": []
+        },
+        {
+          "title": "Letters Every Day",
+          "description": "Write the full alphabet, lowercase and capitals, for 20 minutes a day. Start with big letters and shrink them slowly as they get neater. (5 hours in total)",
+          "target_value": 300,
+          "resource_order_indexes": []
+        },
+        {
+          "title": "Words and Sentences",
+          "description": "Move to common words, then short sentences, for 20 minutes a day. Slow and neat beats fast and messy. Redo your Day 1 sample at the end of the week. (8 hours in total)",
+          "target_value": 480,
+          "resource_order_indexes": []
+        },
+        {
+          "title": "Write Your Final Page and Film It",
+          "description": "Finish your 10 hours with a final page of at least 5 sentences. Then record your video: your Day 1 sample, one sentence written on camera, and your final page. (10 hours in total)",
+          "target_value": 600,
+          "resource_order_indexes": []
+        }
+      ]
+    },
+    {
+      "title": "Learn Cursive Handwriting",
+      "image_url": "https://pub-a2856655d1b247a696d16744a412d1e3.r2.dev/images/921c45779fe64af6b6202c67b3c72384.jpg",
+      "short_description": "Learn joined-up cursive and practise 10 hours over 30 days until it's neat and readable.",
+      "full_description": "No experience needed. First learn the basic strokes and letters, then practise joining them into words and sentences. A little every day beats one long session. Keep your Day 1 page and watch your handwriting change.",
+      "difficulty_level": "INTERMEDIATE",
+      "estimated_effort_min_minutes": 180,
+      "estimated_effort_max_minutes": 300,
+      "estimated_duration_minutes": 43200,
+      "verification_type": "VIDEO_UPLOAD",
+      "metrics": [
+        {
+          "key": "practice_minutes",
+          "label": "Practice time",
+          "kind": "DURATION",
+          "unit": "minutes",
+          "target": 300,
+          "baseline": 0,
+          "direction": "AT_LEAST",
+          "is_primary": true,
+          "format": "INTEGER"
+        }
+      ],
+      "requirements": [
+        {
+          "metric_key": "practice_minutes",
+          "operator": "AT_LEAST",
+          "value": 300,
+          "unit": "minutes",
+          "label": "Practise cursive for at least 5 hours in total, and show a clear before and after: a final page of at least 5 sentences in joined cursive where every word is readable"
+        }
+      ],
+      "verification_instructions": "Record one video of up to 2 minutes. First show your Day 1 page (your first attempt at writing a sentence in cursive). Then write a sentence on camera in cursive, keeping your pen and hand in view (speed-ups and cuts are fine). Then show your final page of at least 5 full sentences in cursive, with your name and today's date at the top. Hold the page still so we can read it, then place it next to the Day 1 page so the progress is clear. Letters must be joined within words, the slant should be fairly consistent, and every word must be readable. Any pen or pencil and any paper are accepted.",
+      "resources": [
+        {
+          "title": "Learn Cursive Handwriting: The Practice Guide (NerdMaxxing)",
+          "url": "https://nerdmaxxing.com/blog?slug=learn-cursive-handwriting-the-practice-guide",
+          "resource_type": "ARTICLE",
+          "rationale": "Our starter guide with a daily practice plan, a Day 1 sheet and a filming checklist.",
+          "order_index": 0
+        },
+        {
+          "title": "Basic Strokes and Shapes | Cursive Handwriting Practice (YouTube)",
+          "url": "https://www.youtube.com/watch?v=oYcpE7IlZeM",
+          "resource_type": "VIDEO",
+          "rationale": "Learn the basic strokes that every cursive letter is built from. Watch once, then practise them.",
+          "order_index": 1
+        },
+        {
+          "title": "Handwriting Drills and Warm-Ups: Daily Routine (YouTube)",
+          "url": "https://www.youtube.com/watch?v=HHpqQcjdct4",
+          "resource_type": "VIDEO",
+          "rationale": "A 10-minute pencil warm-up you can repeat before every practice session.",
+          "order_index": 2
+        },
+        {
+          "title": "How to Write Every Letter in Cursive (YouTube)",
+          "url": "https://www.youtube.com/watch?v=_cU8weQLh6M",
+          "resource_type": "VIDEO",
+          "rationale": "Step-by-step A to Z, lowercase and capitals. Pause and copy each letter, then keep this open for reference.",
+          "order_index": 3
+        },
+        {
+          "title": "Cursive Connecting Letters a to z: Lesson 1 (YouTube)",
+          "url": "https://www.youtube.com/watch?v=lYOzm0zyQ84",
+          "resource_type": "VIDEO",
+          "rationale": "Shows how to join the letter 'a' to every other lowercase letter. Joining is what makes cursive look like cursive.",
+          "order_index": 4
+        },
+        {
+          "title": "Beautiful Handwriting for Beginners: Lesson 2, Connecting Letters a-z (YouTube)",
+          "url": "https://www.youtube.com/watch?v=vkLe_UvAkO4",
+          "resource_type": "VIDEO",
+          "rationale": "More joining practice for all lowercase letters. Practise along with the video, then move on to real words.",
+          "order_index": 5
+        }
+      ],
+      "milestones": [
+        {
+          "title": "Set Up and Save Your Day 1 Page",
+          "description": "Get a pen or pencil you like and a ruled notebook. Write your name and a sentence in your best cursive attempt, date it and keep it. You'll compare it with your final page at the end. (30 minutes in total)",
+          "target_value": 30,
+          "resource_order_indexes": [
+            0
+          ]
+        },
+        {
+          "title": "Basic Strokes and Warm-Ups",
+          "description": "Practise a relaxed grip, then curves, ovals and slanted lines for 15 to 20 minutes a day. Warm up this way before every session. (2 hours in total)",
+          "target_value": 60,
+          "resource_order_indexes": [
+            1,
+            2
+          ]
+        },
+        {
+          "title": "Learn and Practise the Letters",
+          "description": "Write the lowercase alphabet, then the capitals, for 20 minutes a day. Keep the letters even in size and slant. (5 hours in total)",
+          "target_value": 120,
+          "resource_order_indexes": [
+            3
+          ]
+        },
+        {
+          "title": "Join Letters into Words and Sentences",
+          "description": "Practise joining letters, then common words, then short sentences, for 20 minutes a day. Write each word without lifting your pen. (8 hours in total)",
+          "target_value": 180,
+          "resource_order_indexes": [
+            4,
+            5
+          ]
+        },
+        {
+          "title": "Write Your Final Page and Film It",
+          "description": "Finish your 5 hours with a final page of at least 5 sentences in joined cursive. Then record your video: your Day 1 page, one sentence written on camera, and your final page. (5 hours in total)",
+          "target_value": 300,
+          "resource_order_indexes": []
+        }
+      ]
+    },
+    {
+      "title": "Learn 5 Card Magic Tricks",
+      "image_url": "https://pub-a2856655d1b247a696d16744a412d1e3.r2.dev/images/045601a7dccc4d38914f237f31368d98.jpg",
+      "short_description": "Learn 5 card tricks, from self-working to sleight of hand, and perform them on video.",
+      "full_description": "All you need is a deck of cards. Start with an easy self-working trick, then build up to the double lift, the Elmsley count and the classic Triumph. Each trick is harder than the last, and each one needs real practice.",
+      "difficulty_level": "INTERMEDIATE",
+      "estimated_effort_min_minutes": 1200,
+      "estimated_effort_max_minutes": 2400,
+      "estimated_duration_minutes": 80640,
+      "verification_type": "VIDEO_UPLOAD",
+      "metrics": [
+        {
+          "key": "tricks_learned",
+          "label": "Card tricks learned",
+          "kind": "COUNT",
+          "unit": "tricks",
+          "target": 5,
+          "baseline": 0,
+          "direction": "AT_LEAST",
+          "is_primary": true,
+          "format": "INTEGER"
+        }
+      ],
+      "requirements": [
+        {
+          "metric_key": "tricks_learned",
+          "operator": "AT_LEAST",
+          "value": 5,
+          "unit": "tricks",
+          "label": "Perform 5 different card tricks of increasing difficulty, each one smoothly from start to finish, with the final effect clearly visible"
+        }
+      ],
+      "verification_instructions": "Record one video of up to 5 minutes. Perform 5 different card tricks one after another, from the easiest to the hardest, about 1 minute each (cuts between tricks are fine, but each trick must be one unbroken take). Say the name of each trick before you start. Perform for a friend or straight to the camera, with your hands and the cards in view. Each trick must reach its final effect without visible flashes, dropped cards or restarts. At least 2 of the 5 tricks must use a sleight (for example the double lift, Elmsley count or Triumph shuffle). Any standard deck of playing cards is accepted.",
+      "resources": [
+        {
+          "title": "Learn 5 Card Tricks: The Practice Guide (NerdMaxxing)",
+          "url": "https://nerdmaxxing.com/blog?slug=REPLACE_WITH_REAL_SLUG",
+          "resource_type": "ARTICLE",
+          "rationale": "Our starter guide with a practice plan, tips on handling a deck and a filming checklist.",
+          "order_index": 0
+        },
+        {
+          "title": "Impossible Location: Easy Self-Working Card Trick Tutorial (YouTube)",
+          "url": "https://www.youtube.com/watch?v=bHdkEkGaGok",
+          "resource_type": "VIDEO",
+          "rationale": "Trick 1: no sleight of hand needed, and a good first trick to learn how to perform.",
+          "order_index": 1
+        },
+        {
+          "title": "Find a Card in a Shuffled Deck: Self-Working Card Trick Tutorial (YouTube)",
+          "url": "https://www.youtube.com/watch?v=b7eFkhcefOs",
+          "resource_type": "VIDEO",
+          "rationale": "Trick 2: find a spectator's card with the upside-down card principle. Still easy, but the handling must look natural.",
+          "order_index": 2
+        },
+        {
+          "title": "Easy Beginner Double Lift Technique (52Kards, YouTube)",
+          "url": "https://www.youtube.com/watch?v=Gjd4EDm3EWU",
+          "resource_type": "VIDEO",
+          "rationale": "Learn this first for trick 3: the reliable beginner double lift, with no split cards.",
+          "order_index": 3
+        },
+        {
+          "title": "Ambitious Card Routine Tutorial (DefyLogic, YouTube)",
+          "url": "https://www.youtube.com/watch?v=ya_dUxrMUxU",
+          "resource_type": "VIDEO",
+          "rationale": "Trick 3: a chosen card keeps rising to the top, using the double lift you just learned.",
+          "order_index": 4
+        },
+        {
+          "title": "Elmsley Count Tutorial (Card Tricks Forever, YouTube)",
+          "url": "https://www.youtube.com/watch?v=GEIY7nD7jh0",
+          "resource_type": "VIDEO",
+          "rationale": "Learn this first for trick 4: the false count that shows three cards as four. Timestamps are in the description.",
+          "order_index": 5
+        },
+        {
+          "title": "Learn the Four Card Monte, Includes Elmsley/Jordan Count Tutorial (YouTube)",
+          "url": "https://www.youtube.com/watch?v=gC7Lf9md680",
+          "resource_type": "VIDEO",
+          "rationale": "Trick 4: Alex Elmsley's classic four-card trick, where cards change colour right in front of the spectator.",
+          "order_index": 6
+        },
+        {
+          "title": "Learn Triumph by Dai Vernon (YouTube)",
+          "url": "https://www.youtube.com/watch?v=WBpM2iKry54",
+          "resource_type": "VIDEO",
+          "rationale": "Trick 5: the classic shuffle where the deck mixes itself face up and face down and only the chosen card is the right way round.",
+          "order_index": 7
+        }
+      ],
+      "milestones": [
+        {
+          "title": "Get Your Deck and Learn Trick 1",
+          "description": "Get a standard deck of playing cards. Learn a self-working trick and practise performing it out loud, because the talking is part of the trick. (About 1 hour)",
+          "target_value": 1,
+          "resource_order_indexes": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "Trick 2: Find the Chosen Card",
+          "description": "Learn a trick where you find a spectator's card in a shuffled deck, with simple handling. Practise until nobody sees the secret move. (About 2 hours)",
+          "target_value": 2,
+          "resource_order_indexes": [
+            2
+          ]
+        },
+        {
+          "title": "Trick 3: The Double Lift and the Ambitious Card",
+          "description": "Learn the double lift first. It takes many repetitions to look natural. Then add the Ambitious Card routine. (About 5 hours)",
+          "target_value": 3,
+          "resource_order_indexes": [
+            3,
+            4
+          ]
+        },
+        {
+          "title": "Trick 4: Elmsley Count and Four Card Trick",
+          "description": "Learn the Elmsley count on its own until it looks like a normal count. Then learn the four-card trick that uses it. (About 6 hours)",
+          "target_value": 4,
+          "resource_order_indexes": [
+            5,
+            6
+          ]
+        },
+        {
+          "title": "Trick 5: Triumph, Then Film All 5",
+          "description": "Learn the Triumph shuffle, the hardest trick here, and polish it. Then record your video of all 5 tricks in order. (About 10 hours, plus filming)",
+          "target_value": 5,
+          "resource_order_indexes": [
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Science of Cancer",
+      "image_url": "https://pub-a2856655d1b247a696d16744a412d1e3.r2.dev/images/5b4fd0c86b874edbb9b9349d1ab7cc9c.jpg",
+      "short_description": "Learn how cancer starts and how the body fights it, in 2 hours over 14 days.",
+      "full_description": "No experience needed. Watch 3 short videos and make simple notes. Then explain what you learned on camera. Want to go further? Two optional resources at the end cover oncogenes, metastasis and treatments in more depth.",
+      "difficulty_level": "BEGINNER",
+      "estimated_effort_min_minutes": 72,
+      "estimated_effort_max_minutes": 120,
+      "estimated_duration_minutes": 20160,
+      "verification_type": "VIDEO_UPLOAD",
+      "metrics": [
+        {
+          "key": "study_minutes",
+          "label": "Study time",
+          "kind": "DURATION",
+          "unit": "minutes",
+          "target": 120,
+          "baseline": 0,
+          "direction": "AT_LEAST",
+          "is_primary": true,
+          "format": "INTEGER"
+        }
+      ],
+      "requirements": [
+        {
+          "metric_key": "study_minutes",
+          "operator": "AT_LEAST",
+          "value": 120,
+          "unit": "minutes",
+          "label": "Study for at least 2 hours in total, and explain in your own words how a normal cell becomes cancerous, how the body fights cancer, and why some cancers survive"
+        }
+      ],
+      "verification_instructions": "Record one video of up to 3 minutes. First show your notes with your name and today's date at the top (handwritten or typed, at least 5 key points). Then explain on camera, in your own words, three things: (1) how a normal cell becomes cancerous, mentioning mutations and the cell cycle; (2) how the immune system finds and kills most cancer cells; (3) why some cancer cells survive and grow. You may glance at your notes but do not read them word for word. Your face does not need to be shown, but your voice must be clear. To pass, all 3 points must be covered and be broadly correct. The optional resources are not required for passing. This is for learning only and is not medical advice.",
+      "resources": [
+        {
+          "title": "Science of Cancer: The Practice Guide (NerdMaxxing)",
+          "url": "https://nerdmaxxing.com/blog?slug=science-of-cancer-the-practice-guide",
+          "resource_type": "ARTICLE",
+          "rationale": "Our starter guide with a study plan, a notes template and a filming checklist.",
+          "order_index": 0
+        },
+        {
+          "title": "The Cell Cycle (and cancer) | Amoeba Sisters (YouTube)",
+          "url": "https://www.youtube.com/watch?v=QVCjdNxJreE",
+          "resource_type": "VIDEO",
+          "rationale": "Shows how cells divide and what goes wrong when the controls fail. Pause often and note key points.",
+          "order_index": 1
+        },
+        {
+          "title": "Your Body Killed Cancer 5 Minutes Ago | Kurzgesagt (YouTube)",
+          "url": "https://www.youtube.com/watch?v=zFhYJRqz_xk",
+          "resource_type": "VIDEO",
+          "rationale": "Explains how your immune system removes cancer cells all the time. Note the steps it uses.",
+          "order_index": 2
+        },
+        {
+          "title": "The Reason Why Cancer is so Hard to Beat | Kurzgesagt (YouTube)",
+          "url": "https://www.youtube.com/watch?v=uoJwt9l-XhQ",
+          "resource_type": "VIDEO",
+          "rationale": "Shows how cancer cells evolve to escape the immune system. Watch last, then rewatch any part that confused you.",
+          "order_index": 3
+        },
+        {
+          "title": "Optional: Cancer Biology Animations and Videos (CancerQuest)",
+          "url": "https://cancerquest.org/multimedia-center/videos/cancer-biology-animations",
+          "resource_type": "INTERACTIVE_GUIDE",
+          "rationale": "Optional go-deeper. Short scientific animations on oncogenes, tumor suppressors, angiogenesis, metastasis, apoptosis and drug resistance. Not needed to pass.",
+          "order_index": 4
+        },
+        {
+          "title": "Optional: Types of Cancer Treatment (National Cancer Institute)",
+          "url": "https://www.cancer.gov/about-cancer/treatment/types",
+          "resource_type": "LINK",
+          "rationale": "Optional go-deeper. See how surgery, chemotherapy, radiation, targeted therapy and immunotherapy each approach cancer differently. Not needed to pass.",
+          "order_index": 5
+        }
+      ],
+      "milestones": [
+        {
+          "title": "Start Here and Set Up Your Notes",
+          "description": "Read the guide and get a notebook. Write what you already know about cancer. (15 minutes)",
+          "target_value": 15,
+          "resource_order_indexes": [
+            0
+          ]
+        },
+        {
+          "title": "How a Cell Turns Cancerous",
+          "description": "Watch the video, then write 3 key points in your own words. (30 minutes)",
+          "target_value": 45,
+          "resource_order_indexes": [
+            1
+          ]
+        },
+        {
+          "title": "How Your Body Fights Cancer",
+          "description": "Watch the video, then note how immune cells spot and kill cancer cells. (30 minutes)",
+          "target_value": 75,
+          "resource_order_indexes": [
+            2
+          ]
+        },
+        {
+          "title": "Why Cancer Is Hard to Beat",
+          "description": "Watch the video, then note how cancer cells escape the immune system. (25 minutes)",
+          "target_value": 100,
+          "resource_order_indexes": [
+            3
+          ]
+        },
+        {
+          "title": "Explain It on Video",
+          "description": "Practise your explanation, then record your video. (20 minutes) Curious for more? The two optional resources are there once you have submitted.",
+          "target_value": 120,
+          "resource_order_indexes": [
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Learn Video Editing",
+      "image_url": "https://pub-a2856655d1b247a696d16744a412d1e3.r2.dev/images/5072f407e947426c882c47694c7590b1.jpg",
+      "short_description": "Learn to edit from scratch and finish 2 videos in 60 days.",
+      "full_description": "About 40 hours. Learn cuts, story, sound and colour with free software, then make a finished video.",
+      "difficulty_level": "BEGINNER",
+      "estimated_effort_min_minutes": 2400,
+      "estimated_effort_max_minutes": 3000,
+      "estimated_duration_minutes": 86400,
+      "verification_type": "VIDEO_UPLOAD",
+      "metrics": [
+        {
+          "key": "editing_steps_completed",
+          "label": "Editing steps completed",
+          "kind": "COUNT",
+          "unit": "steps",
+          "target": 7,
+          "baseline": 0,
+          "direction": "AT_LEAST",
+          "is_primary": true,
+          "format": "INTEGER"
+        }
+      ],
+      "requirements": [
+        {
+          "metric_key": "editing_steps_completed",
+          "operator": "AT_LEAST",
+          "value": 7,
+          "unit": "steps",
+          "label": "Complete all 7 steps, including a practice edit and a 2 to 4 minute final video"
+        }
+      ],
+      "verification_instructions": "Record one video of up to 8 minutes.\n\n1. Show your timeline. It needs 2 video tracks, 2 audio tracks and a title.\n2. Play 20 to 30 seconds of your practice edit.\n3. Say in one sentence what your final video is about, then play it in full (2 to 4 minutes).\n\nThe final video needs:\n- A clear start, middle and end\n- Clean cuts, no black frames\n- 5 or more B-roll shots\n- One on-screen title\n- Music, with voice louder\n- Matching colours\n- A fade-out ending\n\nAny free editing software works. Use footage and music you have rights to.",
+      "resources": [
+        {
+          "title": "Learn Video Editing: The Practice Guide (NerdMaxxing)",
+          "url": "https://nerdmaxxing.com/blog?slug=learn-video-editing-the-practice-guide",
+          "resource_type": "ARTICLE",
+          "rationale": "Your 60-day plan, free footage and music, and a story checklist.",
+          "order_index": 0
+        },
+        {
+          "title": "DaVinci Resolve 21 FULL Course for Beginners (All 8 Pages in 90 Minutes) (YouTube)",
+          "url": "https://www.youtube.com/watch?v=0PZVXLPYNRY",
+          "resource_type": "VIDEO",
+          "rationale": "Watch the full course on your computer and follow along. Pause to practise each page, from project setup to export.",
+          "order_index": 1
+        },
+        {
+          "title": "Side quest: DaVinci Resolve Free Training Books (Blackmagic Design)",
+          "url": "https://www.blackmagicdesign.com/products/davinciresolve/training",
+          "resource_type": "COURSE",
+          "rationale": "Side quest. Free official PDFs with lesson files. Use the Beginner's Guide in milestone 1, the Editor's Guide in milestone 4, and the Fairlight audio and colour books in milestones 5 and 6.",
+          "order_index": 2
+        },
+        {
+          "title": "Video Editing Fundamentals: Cuts, Transitions & Pacing (YouTube)",
+          "url": "https://www.youtube.com/watch?v=CcLarHrGbfo",
+          "resource_type": "VIDEO",
+          "rationale": "A 5-minute overview of cuts, transitions and pacing. Watch it first to learn the words.",
+          "order_index": 3
+        },
+        {
+          "title": "Why Pacing Matters in Film Editing (YouTube)",
+          "url": "https://www.youtube.com/watch?v=CdyTIng0M8Q",
+          "resource_type": "VIDEO",
+          "rationale": "How pace is shaped across an edit, the four things that change it, and a pacing practice plan to follow.",
+          "order_index": 4
+        },
+        {
+          "title": "J and L Cuts: An Essential Video Editing Technique (YouTube)",
+          "url": "https://www.youtube.com/watch?v=gB_rtJSyjFU",
+          "resource_type": "VIDEO",
+          "rationale": "Learn J cuts and L cuts on a sample clip, then use one of each in your 30-second re-edit.",
+          "order_index": 5
+        },
+        {
+          "title": "Side quest: 6 Rules for Good Cutting According to Walter Murch (No Film School)",
+          "url": "https://nofilmschool.com/2016/11/6-rules-good-cutting-according-oscar-winning-editor-walter-murch",
+          "resource_type": "ARTICLE",
+          "rationale": "Side quest. What makes a cut good: emotion, story, rhythm and more, in priority order. Use it again as a checklist before your final video.",
+          "order_index": 6
+        },
+        {
+          "title": "Side quest: How to Edit Videos: L-Cuts and J-Cuts (TechSmith)",
+          "url": "https://www.techsmith.com/blog/video-cuts-you-should-know/",
+          "resource_type": "ARTICLE",
+          "rationale": "Side quest. Quick definitions of jump cuts, J and L cuts and cutaways.",
+          "order_index": 7
+        },
+        {
+          "title": "How To Become A Master Storyteller (YouTube)",
+          "url": "https://www.youtube.com/watch?v=t5Z-Q1bg1tU",
+          "resource_type": "VIDEO",
+          "rationale": "Learn how to shape a story. Write your start, middle and end before you touch the timeline.",
+          "order_index": 8
+        },
+        {
+          "title": "How to Shoot & Edit B Roll For Beginners (Step-by-Step Tutorial) (YouTube)",
+          "url": "https://www.youtube.com/watch?v=83lrpsKcbqQ",
+          "resource_type": "VIDEO",
+          "rationale": "Learn what B-roll is and plan the 5 or more B-roll shots your video needs.",
+          "order_index": 9
+        },
+        {
+          "title": "How I Plan Shots & Transitions (YouTube)",
+          "url": "https://www.youtube.com/watch?v=3mZuJAWH1Ow",
+          "resource_type": "VIDEO",
+          "rationale": "See how to plan your shots and the transitions between them. Use it to make your shot list.",
+          "order_index": 10
+        },
+        {
+          "title": "Side quest: Free Stock Video Sites and Their Licences (Wyzowl)",
+          "url": "https://www.wyzowl.com/free-stock-video",
+          "resource_type": "LINK",
+          "rationale": "Side quest. Where to find free B-roll, and which sites need credit.",
+          "order_index": 11
+        },
+        {
+          "title": "Side quest: YouTube Audio Library: Free Music and Attribution Rules (vidIQ)",
+          "url": "https://vidiq.com/blog/post/royalty-free-music-youtube-audio-library/",
+          "resource_type": "ARTICLE",
+          "rationale": "Side quest. Find free music and learn which tracks need credit.",
+          "order_index": 12
+        },
+        {
+          "title": "DaVinci Resolve Full Editing Workflow for Beginners (Start to Finish Tutorial) (YouTube)",
+          "url": "https://www.youtube.com/watch?v=vuLeiemX1e4",
+          "resource_type": "VIDEO",
+          "rationale": "Watch a whole edit from start to finish and follow along while you make your practice video.",
+          "order_index": 13
+        },
+        {
+          "title": "How to Actually Mix Audio in DaVinci Resolve Fairlight! (YouTube)",
+          "url": "https://www.youtube.com/watch?v=NT7DgllZQ74",
+          "resource_type": "VIDEO",
+          "rationale": "Balance voice and music. Use it to fix your practice edit.",
+          "order_index": 14
+        },
+        {
+          "title": "Side quest: DaVinci Resolve Audio Ducking Tutorial in 5 Steps (Boris FX)",
+          "url": "https://borisfx.com/blog/davinci-resolve-audio-ducking-tutorial-in-5-steps/",
+          "resource_type": "ARTICLE",
+          "rationale": "Side quest. Make the music dip automatically when someone speaks.",
+          "order_index": 15
+        },
+        {
+          "title": "Side quest: How to Set the Perfect Audio Levels for Video (Descript)",
+          "url": "https://www.descript.com/blog/article/how-to-set-the-perfect-audio-levels-for-video",
+          "resource_type": "ARTICLE",
+          "rationale": "Side quest. Real numbers for your mix: dialogue between -6 and -12 dB, averaging near -16 LUFS.",
+          "order_index": 16
+        },
+        {
+          "title": "Basics of Color Grading in DaVinci Resolve 20 | Step by Step (YouTube)",
+          "url": "https://www.youtube.com/watch?v=IK-xSIAxtIU",
+          "resource_type": "VIDEO",
+          "rationale": "Match the colours across your clips.",
+          "order_index": 17
+        },
+        {
+          "title": "Side quest: Color Grading vs Color Correction (StudioBinder)",
+          "url": "https://www.studiobinder.com/blog/color-grading-vs-color-correction-process/",
+          "resource_type": "ARTICLE",
+          "rationale": "Side quest. Fix the clips first so they match, then add a look.",
+          "order_index": 18
+        },
+        {
+          "title": "How To Export Video In DaVinci Resolve - Full Tutorial (YouTube)",
+          "url": "https://www.youtube.com/watch?v=K2TGrPglmXY",
+          "resource_type": "VIDEO",
+          "rationale": "Export your final video with the right settings.",
+          "order_index": 19
+        }
+      ],
+      "milestones": [
+        {
+          "title": "Learn the Software",
+          "description": "Install DaVinci Resolve and read the guide. Follow the full course on your computer and practise each page. Finish a 30-second practice cut and export it. (8 hours)",
+          "target_value": 1,
+          "resource_order_indexes": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "title": "Learn How Cuts Work",
+          "description": "Learn pacing, rhythm, J cuts and L cuts. Re-edit your 30-second cut so it flows. (5 hours)",
+          "target_value": 2,
+          "resource_order_indexes": [
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "title": "Plan Your Story and Gather Footage",
+          "description": "Pick a 2 to 4 minute subject. Write a start, middle and end and a shot list with 5 or more B-roll shots. Collect footage and music you have rights to. (3 hours)",
+          "target_value": 3,
+          "resource_order_indexes": [
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        {
+          "title": "Edit a Practice Video",
+          "description": "Edit 1 to 2 minutes with a start, middle and end, B-roll and a title. (8 hours)",
+          "target_value": 4,
+          "resource_order_indexes": [
+            13,
+            2
+          ]
+        },
+        {
+          "title": "Fix the Sound",
+          "description": "Learn audio mixing. Make the voice louder than the music and duck the music under speech. (5 hours)",
+          "target_value": 5,
+          "resource_order_indexes": [
+            14,
+            15,
+            16,
+            2
+          ]
+        },
+        {
+          "title": "Match the Colours",
+          "description": "Correct each clip first, then match them so they look consistent. (4 hours)",
+          "target_value": 6,
+          "resource_order_indexes": [
+            17,
+            18,
+            2
+          ]
+        },
+        {
+          "title": "Make and Submit Your Final Video",
+          "description": "Edit and export a 2 to 4 minute video, then record your submission. (7 hours)",
+          "target_value": 7,
+          "resource_order_indexes": [
+            19,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Learn Mobile Photography",
+      "image_url": "https://pub-a2856655d1b247a696d16744a412d1e3.r2.dev/images/cf030e52b75e4e4dabfa71a6c8e6a4c8.jpg",
+      "short_description": "Click 100 photos in 30 days and upload your best work.",
+      "full_description": "About 20 hours. Learn composition, light and simple editing with just your phone, then shoot at least 100 photos and share your best 5.",
+      "difficulty_level": "BEGINNER",
+      "estimated_effort_min_minutes": 1200,
+      "estimated_effort_max_minutes": 1500,
+      "estimated_duration_minutes": 43200,
+      "verification_type": "VIDEO_UPLOAD",
+      "metrics": [
+        {
+          "key": "photos_clicked",
+          "label": "Photos clicked",
+          "kind": "COUNT",
+          "unit": "photos",
+          "target": 100,
+          "baseline": 0,
+          "direction": "AT_LEAST",
+          "is_primary": true,
+          "format": "INTEGER"
+        }
+      ],
+      "requirements": [
+        {
+          "metric_key": "photos_clicked",
+          "operator": "AT_LEAST",
+          "value": 100,
+          "unit": "photos",
+          "label": "Click at least 100 photos with your phone"
+        }
+      ],
+      "verification_instructions": "Upload your 5 best photos from the challenge.\n\nChoose 5 different subjects, for example: person or pet, food or object, street or building, landscape or sky, close-up detail.\n\nRules:\n- Phone photos only, taken by you\n- No downloaded or AI-made images\n- Light editing only\n- Photos must be taken during the challenge\n\nA reviewer checks your 5 photos against this checklist:\n- Sharp focus\n- Subject placed on purpose\n- Clean background\n- Straight lines and horizon\n- Good exposure\n- Soft, flattering light\n- Natural colour\n- One clear subject\n- Subject big enough in frame\n- Varied angle or distance",
+      "resources": [
+        {
+          "title": "Learn Mobile Photography: The Practice Guide (NerdMaxxing)",
+          "url": "https://nerdmaxxing.com/blog?slug=learn-mobile-photography-the-practice-guide",
+          "resource_type": "ARTICLE",
+          "rationale": "Day 1 shot list, the 10-point checklist and a 30-day plan.",
+          "order_index": 0
+        },
+        {
+          "title": "Composition (YouTube)",
+          "url": "https://www.youtube.com/watch?v=HBWYieo5RmU",
+          "resource_type": "VIDEO",
+          "rationale": "Every major composition technique in 8 chapters: framing, geometry, perspective, balance and flow, light, colour and subject relationships. Replay one chapter per session and shoot 20 photos with it.",
+          "order_index": 1
+        },
+        {
+          "title": "Photography Composition: Rule of Thirds, Leading Lines and More (Adobe)",
+          "url": "https://www.adobe.com/creativecloud/photography/technique/composition",
+          "resource_type": "ARTICLE",
+          "rationale": "Balance, thirds, leading lines, depth of field and point of view in one place. Try one idea per session.",
+          "order_index": 2
+        },
+        {
+          "title": "10 Steps to Improve Your Smartphone Photography (TechRadar)",
+          "url": "https://www.techradar.com/how-to/10-steps-to-improve-your-smartphone-photography",
+          "resource_type": "ARTICLE",
+          "rationale": "Ten quick habits, like getting close, filling the frame, using negative space and the grid. Try one each session.",
+          "order_index": 3
+        },
+        {
+          "title": "Lighting (YouTube)",
+          "url": "https://www.youtube.com/watch?v=hBoF5xk_n00",
+          "resource_type": "VIDEO",
+          "rationale": "Foundations of light, light modifiers, a deep dive into natural light and crucial lighting tips. Then shoot one subject in three kinds of light.",
+          "order_index": 4
+        },
+        {
+          "title": "Camera Settings (YouTube)",
+          "url": "https://www.youtube.com/watch?v=V83Na0fUfDw",
+          "resource_type": "VIDEO",
+          "rationale": "A quick tour of your camera: focus and exposure, the camera menu, portrait and night modes and advanced settings. Practise each on the same subject.",
+          "order_index": 5
+        },
+        {
+          "title": "How to Get the Best Lighting for Phone Photography (Expert Photography)",
+          "url": "https://expertphotography.com/best-lighting-smartphone",
+          "resource_type": "ARTICLE",
+          "rationale": "Golden hour, overcast, window light and harsh sun, with what to do in each.",
+          "order_index": 6
+        },
+        {
+          "title": "Use iPhone Camera Tools to Set Up Your Shot (Apple Support)",
+          "url": "https://support.apple.com/guide/iphone/iph3dc593597/26/ios",
+          "resource_type": "ARTICLE",
+          "rationale": "iPhone users: Apple's official guide to focus, exposure, flash and timer.",
+          "order_index": 7
+        },
+        {
+          "title": "Pixel Camera Help: Take Better Photos (Google)",
+          "url": "https://support.google.com/pixelcamera/answer/14106982?hl=en-GB",
+          "resource_type": "ARTICLE",
+          "rationale": "Pixel users: tap to focus, lock focus and exposure, macro focus, framing hints and horizon levelling.",
+          "order_index": 8
+        },
+        {
+          "title": "Edit Photos with Snapseed (YouTube)",
+          "url": "https://www.youtube.com/watch?v=yf4mldtk3W0",
+          "resource_type": "VIDEO",
+          "rationale": "Learn the free Snapseed app from start to finish. Follow along on one of your Day 1 photos and keep your edits light.",
+          "order_index": 9
+        },
+        {
+          "title": "Snapseed Beginner's Guide (ShotKit)",
+          "url": "https://shotkit.com/snapseed-beginners-guide/",
+          "resource_type": "ARTICLE",
+          "rationale": "Every basic tool in order: Tune Image, White Balance, Crop, Rotate, Perspective, Healing, Brush and Selective.",
+          "order_index": 10
+        },
+        {
+          "title": "Snapseed Tutorial: Edit Photos on Your Phone (Android Authority)",
+          "url": "https://www.androidauthority.com/snapseed-tutorial-edit-photo-1058200/",
+          "resource_type": "ARTICLE",
+          "rationale": "A worked example: Tune Image, White Balance, Rotate to level a horizon, Brush and Healing.",
+          "order_index": 11
+        },
+        {
+          "title": "Bonus: Colour Theory and Psychology (YouTube)",
+          "url": "https://www.youtube.com/watch?v=muXeSghtLwE",
+          "resource_type": "VIDEO",
+          "rationale": "Optional. Why colours work together, what they make people feel, and how to edit colour without overdoing it. Helps with the natural colour point on your checklist.",
+          "order_index": 12
+        },
+        {
+          "title": "Bonus: Learn Photography for Beginners | Parker Photographic (YouTube)",
+          "url": "https://www.youtube.com/watch?v=yhAmMUi2NmM",
+          "resource_type": "VIDEO",
+          "rationale": "Optional. A full beginner photography course to watch after you finish, or any time you want the bigger picture.",
+          "order_index": 13
+        },
+        {
+          "title": "Optional: The 30-Day No-Excuses Photo Challenge (Photography Talk)",
+          "url": "https://www.photographytalk.com/the-30-day-no-excuses-photo-challenge-daily-prompts-you-can-shoot-anywhere-with-any-camera/",
+          "resource_type": "ARTICLE",
+          "rationale": "Optional daily prompts of 5 to 15 minutes each, for when you don't know what to shoot.",
+          "order_index": 14
+        }
+      ],
+      "milestones": [
+        {
+          "title": "Shoot Your Day 1 Photos",
+          "description": "Read the guide. Shoot the 5 subjects as you normally would. Don't edit or delete. (1 hour)",
+          "target_value": 5,
+          "resource_order_indexes": [
+            0
+          ]
+        },
+        {
+          "title": "Learn Composition",
+          "description": "Practise one technique per session: thirds, lines, framing, angles. Shoot 20 photos per technique. (5 hours)",
+          "target_value": 30,
+          "resource_order_indexes": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "title": "Learn Light and Settings",
+          "description": "Tap to focus and set exposure. Shoot one subject in different light. (5 hours)",
+          "target_value": 60,
+          "resource_order_indexes": [
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "title": "Learn Simple Editing",
+          "description": "Edit your 10 best photos with light crop, brightness and contrast. (4 hours)",
+          "target_value": 80,
+          "resource_order_indexes": [
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        {
+          "title": "Shoot Your Best Work and Upload It",
+          "description": "Keep shooting until you reach 100 photos. Pick your best 5 and upload them. (5 hours)",
+          "target_value": 100,
+          "resource_order_indexes": [
+            0,
+            13,
+            14
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Learn Pen Spinning",
+      "image_url": "https://pub-a2856655d1b247a696d16744a412d1e3.r2.dev/images/c4e16dad632b4cd2b72d1a86e2980044.jpg",
+      "short_description": "Learn 4 pen spinning tricks and link them into a combo in 2 weeks.",
+      "full_description": "No experience needed. About 5 hours of short, easy practice sessions. Expect a few dropped pens at first.",
+      "difficulty_level": "BEGINNER",
+      "estimated_effort_min_minutes": 180,
+      "estimated_effort_max_minutes": 300,
+      "estimated_duration_minutes": 20160,
+      "verification_type": "VIDEO_UPLOAD",
+      "metrics": [
+        {
+          "key": "tricks_learnt",
+          "label": "Tricks learnt",
+          "kind": "COUNT",
+          "unit": "tricks",
+          "target": 4,
+          "baseline": 0,
+          "direction": "AT_LEAST",
+          "is_primary": true,
+          "format": "INTEGER"
+        }
+      ],
+      "requirements": [
+        {
+          "metric_key": "tricks_learnt",
+          "operator": "AT_LEAST",
+          "value": 4,
+          "unit": "tricks",
+          "label": "Land Thumb Around, Fingerpass, Charge and Sonic 3 times each, then link 3 in a combo"
+        }
+      ],
+      "verification_instructions": "Record one video of up to 3 minutes. Keep your whole hand and the pen in view.\n\n1. Say each trick's name, then do it 3 times in a row.\n2. Do this for Thumb Around, Fingerpass, Charge and Sonic.\n3. Link at least 3 of the 4 tricks in one combo.\n\nRules:\n- No drops\n- No help from your other hand\n- No slow motion or speed-ups\n- Each trick and the combo in one unbroken clip\n\nAny normal pen works.",
+      "resources": [
+        {
+          "title": "Learn Pen Spinning: The Practice Guide (NerdMaxxing)",
+          "url": "https://nerdmaxxing.com/blog?slug=REPLACE_WITH_REAL_SLUG",
+          "resource_type": "ARTICLE",
+          "rationale": "Pick a pen, daily practice routine and filming checklist.",
+          "order_index": 0
+        },
+        {
+          "title": "Thumb Around - basic pen spinning trick for beginners / tutorial (YouTube)",
+          "url": "https://www.youtube.com/watch?v=ad9HpOXeBTc",
+          "resource_type": "VIDEO",
+          "rationale": "Your first trick. Watch once, then practise slowly.",
+          "order_index": 1
+        },
+        {
+          "title": "4 Pen Spinning tricks for beginners and basic combo (YouTube)",
+          "url": "https://www.youtube.com/watch?v=S6Fh9JTLb1k",
+          "resource_type": "VIDEO",
+          "rationale": "Fingerpass from 1:55, Charge from 4:07. The combo is for the end.",
+          "order_index": 2
+        },
+        {
+          "title": "Sonic - basic pen spinning trick for beginners / tutorial (YouTube)",
+          "url": "https://www.youtube.com/watch?v=qTdb8sYkD6w",
+          "resource_type": "VIDEO",
+          "rationale": "Step-by-step Sonic lesson. Replay the tricky parts.",
+          "order_index": 3
+        }
+      ],
+      "milestones": [
+        {
+          "title": "Learn the Thumb Around",
+          "description": "Pick a light pen and read the guide. Practise until you land 3 in a row. (1 hour)",
+          "target_value": 1,
+          "resource_order_indexes": [
+            1
+          ]
+        },
+        {
+          "title": "Learn the Fingerpass",
+          "description": "Watch from 1:55. Practise until you land 3 in a row. (1 hour)",
+          "target_value": 2,
+          "resource_order_indexes": [
+            2
+          ]
+        },
+        {
+          "title": "Learn the Charge",
+          "description": "Watch from 4:07. Practise until you land 3 in a row. (1 hour)",
+          "target_value": 3,
+          "resource_order_indexes": [
+            2
+          ]
+        },
+        {
+          "title": "Learn the Sonic",
+          "description": "Watch the video. Practise until you land 3 in a row. (1 hour)",
+          "target_value": 4,
+          "resource_order_indexes": [
+            3
+          ]
+        },
+        {
+          "title": "Link a Combo and Film It",
+          "description": "Link 3 tricks without a drop, then record your video. (1 hour)",
+          "target_value": 4,
+          "resource_order_indexes": []
+        }
+      ]
+    },
+    {
+      "title": "Know Your Constitution: 5 Key Articles",
+      "image_url": "https://pub-a2856655d1b247a696d16744a412d1e3.r2.dev/images/33fad842f37140c892ba64b503b78d13.jpg",
+      "short_description": "Learn 5 key Articles of the Indian Constitution in 14 days.",
+      "full_description": "About 6 hours. Watch one video and read one Article at a time. Then explain all five in your own words on camera.",
+      "difficulty_level": "BEGINNER",
+      "estimated_effort_min_minutes": 216,
+      "estimated_effort_max_minutes": 360,
+      "estimated_duration_minutes": 20160,
+      "verification_type": "VIDEO_UPLOAD",
+      "metrics": [
+        {
+          "key": "articles_covered",
+          "label": "Articles covered",
+          "kind": "COUNT",
+          "unit": "articles",
+          "target": 5,
+          "baseline": 0,
+          "direction": "AT_LEAST",
+          "is_primary": true,
+          "format": "INTEGER"
+        }
+      ],
+      "requirements": [
+        {
+          "metric_key": "articles_covered",
+          "operator": "AT_LEAST",
+          "value": 5,
+          "unit": "articles",
+          "label": "Cover Articles 14, 19, 21, 25 and 32 in your own words"
+        }
+      ],
+      "verification_instructions": "Record one video of up to 6 minutes. Cover Articles 14, 19, 21, 25 and 32 in order.\n\nFor each one:\n- Say its number and name\n- Explain what it protects\n- Give one everyday example\n\nAlso include:\n- 14: 'equality before law' vs 'equal protection of the laws'\n- 19: at least 4 of the 6 freedoms, that it applies to citizens, and that it has reasonable limits\n- 21: life and personal liberty, plus 2 things courts added (e.g. dignity, privacy, livelihood)\n- 25: freedom of conscience, and that religion is subject to public order, morality and health\n- 32: you can go straight to the Supreme Court, plus 2 of the 5 writs\n\nPass: all 5 covered and broadly correct. Don't read notes word for word. English or Hindi is fine. No face needed. For learning only, not legal advice.",
+      "resources": [
+        {
+          "title": "Know Your Constitution: The Practice Guide (NerdMaxxing)",
+          "url": "https://nerdmaxxing.com/blog?slug=know-your-constitution-5-articles-every-indian-should-understand",
+          "resource_type": "ARTICLE",
+          "rationale": "Notes template, 14-day plan and filming checklist.",
+          "order_index": 0
+        },
+        {
+          "title": "Article 14",
+          "url": "https://youtu.be/Uf8VzgFtSds?si=1IleS9R-qSHVWiom",
+          "resource_type": "VIDEO",
+          "rationale": "Note the difference between the two equality ideas.",
+          "order_index": 1
+        },
+        {
+          "title": "Article 14: Equality before law (Constitution text)",
+          "url": "https://www.constitutionofindia.net/articles/article-14-equality-before-law",
+          "resource_type": "ARTICLE",
+          "rationale": "The exact words. Read after the video.",
+          "order_index": 2
+        },
+        {
+          "title": "Article 19",
+          "url": "https://youtu.be/H2XUFF38bf0?si=xr2wkzAKu9XNXwt-",
+          "resource_type": "VIDEO",
+          "rationale": "List the six freedoms as you watch.",
+          "order_index": 3
+        },
+        {
+          "title": "Article 19: Protection of certain rights regarding freedom of speech, etc. (Constitution text)",
+          "url": "https://www.constitutionofindia.net/articles/article-19/",
+          "resource_type": "ARTICLE",
+          "rationale": "Check your list of freedoms against it.",
+          "order_index": 4
+        },
+        {
+          "title": "Article 21",
+          "url": "https://youtu.be/0JEyG1V_OL8?si=srTz1qDT0rZgmoFf",
+          "resource_type": "VIDEO",
+          "rationale": "Note one example each of dignity, livelihood and privacy.",
+          "order_index": 5
+        },
+        {
+          "title": "Article 21: Protection of life and personal liberty (Constitution text)",
+          "url": "https://www.constitutionofindia.net/articles/article-21-protection-of-life-and-personal-liberty/",
+          "resource_type": "ARTICLE",
+          "rationale": "A short text. Read after the video.",
+          "order_index": 6
+        },
+        {
+          "title": "Article 25",
+          "url": "https://youtu.be/j7eUDN_BLV4?si=FvDn9uQwiyrKvR3l",
+          "resource_type": "VIDEO",
+          "rationale": "Note what the limits on religious freedom are.",
+          "order_index": 7
+        },
+        {
+          "title": "Article 25: Freedom of conscience and free profession, practice and propagation of religion (Constitution text)",
+          "url": "https://www.constitutionofindia.net/articles/article-25",
+          "resource_type": "ARTICLE",
+          "rationale": "The full text. Read after the video.",
+          "order_index": 8
+        },
+        {
+          "title": "Article 32",
+          "url": "https://youtu.be/HPK76h1eESs?si=dOLbumdVUDmYQLYA",
+          "resource_type": "VIDEO",
+          "rationale": "Ambedkar's 'heart and soul' Article. Note what you can do under it.",
+          "order_index": 9
+        },
+        {
+          "title": "Article 32: Remedies for enforcement of rights conferred by this Part (Constitution text)",
+          "url": "https://www.constitutionofindia.net/articles/article-32/",
+          "resource_type": "ARTICLE",
+          "rationale": "Includes the Supreme Court's power to issue writs.",
+          "order_index": 10
+        },
+        {
+          "title": "Optional: Article 17: Abolition of Untouchability",
+          "url": "https://indiacode.ecourtsindia.com/constitution-of-india/article/17/",
+          "resource_type": "LINK",
+          "rationale": "Optional bonus. Read how the Constitution bans untouchability. Not needed to pass.",
+          "order_index": 11
+        }
+      ],
+      "milestones": [
+        {
+          "title": "Article 14: Equality Before Law",
+          "description": "Read the guide, watch the video and read the text. Write 3 lines in your own words. (1 hour 15 minutes)",
+          "target_value": 1,
+          "resource_order_indexes": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "title": "Article 19: Six Freedoms",
+          "description": "Watch, read, then list the six freedoms with one example each. (1 hour)",
+          "target_value": 2,
+          "resource_order_indexes": [
+            3,
+            4
+          ]
+        },
+        {
+          "title": "Article 21: Life and Liberty",
+          "description": "Watch, read, then note 3 things courts have added to it. (1 hour 15 minutes)",
+          "target_value": 3,
+          "resource_order_indexes": [
+            5,
+            6
+          ]
+        },
+        {
+          "title": "Article 25: Freedom of Religion",
+          "description": "Watch, read, then write what it protects and where it is limited. (1 hour)",
+          "target_value": 4,
+          "resource_order_indexes": [
+            7,
+            8
+          ]
+        },
+        {
+          "title": "Article 32 and Film It",
+          "description": "Watch and read. Practise all 5 Articles, then record your video. Optional: read Article 17. (1 hour 30 minutes)",
+          "target_value": 5,
+          "resource_order_indexes": [
+            9,
+            10,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Explore the Harappan Civilization",
+      "image_url": "https://pub-a2856655d1b247a696d16744a412d1e3.r2.dev/images/b622b9b8e4714e3f8b77136f464750c1.jpg",
+      "short_description": "Explore the rise, cities, people, culture and transformation of the Harappan Civilization in 14 days.",
+      "full_description": "Spend approximately 5–6 hours exploring one of the world's earliest urban civilizations. Learn through carefully selected videos, investigate archaeological evidence, and create a one-page Harappan Civilization Field Guide. Finish by explaining what you learned in your own words.",
+      "difficulty_level": "BEGINNER",
+      "estimated_effort_min_minutes": 300,
+      "estimated_effort_max_minutes": 360,
+      "estimated_duration_minutes": 20160,
+      "verification_type": "VIDEO_UPLOAD",
+      "metrics": [
+        {
+          "key": "study_minutes",
+          "label": "Study time",
+          "kind": "DURATION",
+          "unit": "minutes",
+          "target": 300,
+          "baseline": 0,
+          "direction": "AT_LEAST",
+          "is_primary": true,
+          "format": "INTEGER"
+        },
+        {
+          "key": "topics_explained",
+          "label": "Topics explained",
+          "kind": "COUNT",
+          "unit": "topics",
+          "target": 5,
+          "baseline": 0,
+          "direction": "AT_LEAST",
+          "is_primary": false,
+          "format": "INTEGER"
+        }
+      ],
+      "requirements": [
+        {
+          "metric_key": "study_minutes",
+          "operator": "AT_LEAST",
+          "value": 300,
+          "unit": "minutes",
+          "label": "Spend at least 5 hours learning and documenting your findings"
+        },
+        {
+          "metric_key": "topics_explained",
+          "operator": "AT_LEAST",
+          "value": 5,
+          "unit": "topics",
+          "label": "Explain all five topics in your own words"
+        }
+      ],
+      "verification_instructions": "Submit one video of up to 4 minutes.\n\nBefore recording, prepare a one-page Harappan Civilization Field Guide. Show it clearly at the beginning of your video for approximately 10 seconds.\n\nYour field guide should include:\n- A basic timeline of the civilization.\n- A map marking at least 5 important Harappan archaeological sites.\n- A labelled illustration or reconstruction of a Harappan city or neighbourhood.\n- Important artifacts and what they reveal about Harappan life.\n- At least 2 unresolved archaeological questions or debates.\n\nThen explain all five topics in your own words. Include at least 2 historically accurate facts per topic.\n\nTOPICS TO COVER:\n\n1. Origins and Geography\n- When and where did the Harappan Civilization emerge?\n- What were its major chronological phases?\n- Name important archaeological sites and their present-day countries.\n\n2. Cities and Engineering\n- Explain the urban planning of Harappan cities.\n- Describe at least 2 engineering features, such as drainage, wells, reservoirs, standardized bricks or water management.\n- Compare at least 2 cities, such as Mohenjo-daro, Dholavira and Lothal.\n\n3. People, Economy and Daily Life\n- Describe agriculture, food, occupations or crafts.\n- Explain at least one internal or long-distance trade connection.\n- Use archaeological evidence to explain something about everyday life.\n\n4. Culture, Art and Mysteries\n- Discuss important artifacts, seals, pottery, sculptures or ornaments.\n- Explain what the Harappan script is and why it remains undeciphered.\n- Discuss at least one unresolved question about Harappan beliefs, society or culture.\n\n5. Transformation, Decline and Legacy\n- Explain one or more proposed reasons for the transformation of Harappan urban centres.\n- Describe at least one major change and one continuity after the Mature Harappan phase.\n- Acknowledge that the causes and processes remain subjects of scholarly debate.\n\nPASS CRITERIA:\n- All five topics are covered.\n- At least 2 broadly correct facts are explained for each topic.\n- The field guide is shown and contains meaningful historical information.\n- Explanations are in the participant's own words, not simply read from notes.\n- Uncertain interpretations are not presented as established facts.\n\nNo face is required. English or Hindi is accepted. The video should demonstrate understanding, not editing quality or presentation skills.",
+      "resources": [
+        {
+          "title": "Discover the Harappan Civilization: Explore the Rise, Life and Transformation of an Ancient World (NerdMaxxing)",
+          "url": "http://nerdmaxxing.com/blog?slug=discover-the-harappan-civilization-explore-the-rise-life-and-transformation-of-an-ancient-world",
+          "resource_type": "ARTICLE",
+          "rationale": "Your 14-day plan, field guide template and filming checklist.",
+          "order_index": -1
+        },
+        {
+          "title": "Origins and Geography — Selected Video 1",
+          "url": "https://www.youtube.com/watch?v=BxyxVgAMM_4",
+          "resource_type": "VIDEO",
+          "rationale": "Selected learning resource for understanding the origins, discovery and geographical context of the Harappan Civilization.",
+          "order_index": 0
+        },
+        {
+          "title": "Indians | Episode 1: The Harappans",
+          "url": "https://www.youtube.com/watch?v=ZAqQ-tQQEyQ",
+          "resource_type": "VIDEO",
+          "rationale": "Introduces the Harappan Civilization and provides broader historical context.",
+          "order_index": 1
+        },
+        {
+          "title": "Origins and Geography — Selected Video 3",
+          "url": "https://www.youtube.com/watch?v=T10JsyZA7dw",
+          "resource_type": "VIDEO",
+          "rationale": "Additional selected resource for the origins and geographical development of the civilization.",
+          "order_index": 2
+        },
+        {
+          "title": "Harappan Expertise in Civil Engineering",
+          "url": "https://youtu.be/HYSVYD00c1w?si=hVPuz_fldAxqDfU8&t=1705",
+          "resource_type": "VIDEO",
+          "rationale": "Selected lecture on Harappan urban planning, construction techniques, water management and engineering, starting at the chosen timestamp.",
+          "order_index": 3
+        },
+        {
+          "title": "People, Economy and Daily Life — Selected Video",
+          "url": "https://youtu.be/8zcGLlLEbmI?si=Z0GsD3a8oPL2KrjA",
+          "resource_type": "VIDEO",
+          "rationale": "Selected resource for exploring the people, livelihoods, economic activities and everyday life of the Harappans.",
+          "order_index": 4
+        },
+        {
+          "title": "Culture, Art and Mysteries — Selected Video",
+          "url": "https://www.youtube.com/watch?v=83KQpvQpWts",
+          "resource_type": "VIDEO",
+          "rationale": "Selected resource for investigating Harappan artifacts, cultural practices, art and unresolved questions.",
+          "order_index": 5
+        },
+        {
+          "title": "Transformation, Decline and Legacy — Selected Video",
+          "url": "https://www.youtube.com/watch?v=orW9x51bewE",
+          "resource_type": "VIDEO",
+          "rationale": "Selected resource for understanding the transformation of Harappan urban settlements and possible explanations for their decline.",
+          "order_index": 6
+        },
+        {
+          "title": "Where Did the Harappan Civilization Go?",
+          "url": "https://www.youtube.com/watch?v=dk1trNO_Hx4",
+          "resource_type": "VIDEO",
+          "rationale": "Explores the environmental changes, settlement shifts and historical questions associated with the transformation of the civilization.",
+          "order_index": 7
+        }
+      ],
+      "milestones": [
+        {
+          "title": "Origins and Geography",
+          "description": "Explore how the Harappan Civilization emerged, its geographical spread, early settlements, discovery and chronological phases. Understand the difference between Early, Mature and Late Harappan periods.",
+          "target_value": 60,
+          "resource_order_indexes": [
+            -1,
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "title": "Cities and Engineering",
+          "description": "Investigate how Harappan cities were designed and constructed. Study urban planning, architecture, drainage, wells, reservoirs and water management. Compare important cities such as Mohenjo-daro, Dholavira and Lothal.",
+          "target_value": 135,
+          "resource_order_indexes": [
+            3
+          ]
+        },
+        {
+          "title": "People, Economy and Daily Life",
+          "description": "Discover how ordinary Harappans lived. Explore agriculture, food, animals, occupations, craft production, trade networks, houses, clothing and social organization. Use archaeological evidence to reconstruct everyday life.",
+          "target_value": 210,
+          "resource_order_indexes": [
+            4
+          ]
+        },
+        {
+          "title": "Culture, Art and Mysteries",
+          "description": "Investigate Harappan seals, sculptures, pottery, ornaments, symbols and other artifacts. Explore what archaeology reveals about their culture and beliefs, and examine unresolved questions such as the undeciphered script.",
+          "target_value": 270,
+          "resource_order_indexes": [
+            5
+          ]
+        },
+        {
+          "title": "Transformation, Decline and Legacy",
+          "description": "Understand what changed after the Mature Harappan period. Investigate climate, river systems, migration, changing settlements, regional cultures and cultural continuity. Compare competing explanations instead of assuming a single proven cause.",
+          "target_value": 300,
+          "resource_order_indexes": [
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Sculpt a Human Face from Soil",
+      "image_url": "https://pub-a2856655d1b247a696d16744a412d1e3.r2.dev/images/418c263f2822401792de0c2436a5fb51.jpg",
+      "short_description": "Turn local soil into clay and sculpt a detailed human face in 30 days.",
+      "full_description": "Spend about 15 hours testing soil, making your own clay and learning facial anatomy and proportions. Create a practice face and a detailed final face sculpture using clay made from local soil.",
+      "difficulty_level": "INTERMEDIATE",
+      "estimated_effort_min_minutes": 900,
+      "estimated_effort_max_minutes": 1080,
+      "estimated_duration_minutes": 43200,
+      "verification_type": "VIDEO_UPLOAD",
+      "metrics": [
+        {
+          "key": "sculpting_minutes",
+          "label": "Making and sculpting time",
+          "kind": "DURATION",
+          "unit": "minutes",
+          "target": 900,
+          "baseline": 0,
+          "direction": "AT_LEAST",
+          "is_primary": true,
+          "format": "INTEGER"
+        },
+        {
+          "key": "faces_finished",
+          "label": "Face sculptures finished",
+          "kind": "COUNT",
+          "unit": "sculptures",
+          "target": 2,
+          "baseline": 0,
+          "direction": "AT_LEAST",
+          "is_primary": false,
+          "format": "INTEGER"
+        }
+      ],
+      "requirements": [
+        {
+          "metric_key": "sculpting_minutes",
+          "operator": "AT_LEAST",
+          "value": 900,
+          "unit": "minutes",
+          "label": "Spend at least 15 hours making clay and sculpting"
+        },
+        {
+          "metric_key": "faces_finished",
+          "operator": "AT_LEAST",
+          "value": 2,
+          "unit": "sculptures",
+          "label": "Complete one practice face and one final face using your own soil clay"
+        }
+      ],
+      "verification_instructions": "Record one video of up to 5 minutes.\n\n1. Show the soil you collected and the clay you made from it.\n2. Show your completed practice face sculpture for 10 seconds.\n3. Show your final face sculpture, fully dry, slowly rotating it to show the front, both sides and three-quarter views.\n4. Show the final sculpture beside a ruler to demonstrate its size.\n\nThe final face sculpture needs:\n- Made using your own homemade soil clay; no shop-bought clay.\n- A three-dimensional human face, not a drawing or painted flat image.\n- A clearly defined forehead, cheeks, nose, lips, chin and jawline.\n- Two eyes placed at approximately the same height and with reasonable symmetry.\n- Clearly formed eyebrows, eyelids, nostrils and lips.\n- Recognisable facial proportions and a coherent overall structure.\n- At least 10 cm in height, measured from chin to forehead.\n- No broken or detached facial features.\n- No cracks wider than 2 mm.\n- A reasonably smooth, finished surface.\n- Fully dry, with no damp patches.\n\nNo firing needed. Any tools are allowed. You do not need to show your own face in the verification video.",
+      "resources": [
+        {
+          "title": "Learn Soil Sculpting: The Practice Guide (NerdMaxxing)",
+          "url": "https://nerdmaxxing.com/blog?slug=sculpt-a-human-face-from-soil-the-complete-30-day-field-guide",
+          "resource_type": "ARTICLE",
+          "rationale": "Materials list, soil safety, clay preparation, facial proportion references and filming checklist.",
+          "order_index": 0
+        },
+        {
+          "title": "Not All Dirt Makes Pottery — Here's How to Test Wild Clay (YouTube)",
+          "url": "https://www.youtube.com/watch?v=SZd-M_tm7tY",
+          "resource_type": "VIDEO",
+          "rationale": "Learn how to test soil from different locations and identify soil with enough clay content.",
+          "order_index": 1
+        },
+        {
+          "title": "How To Make CLAY From Dirt (EASY) (YouTube)",
+          "url": "https://www.youtube.com/watch?v=Vbnp2lOHR8E",
+          "resource_type": "VIDEO",
+          "rationale": "Learn to mix, sieve, settle and drain soil into workable clay. Takes about a day.",
+          "order_index": 2
+        },
+        {
+          "title": "Sculpting The Face: Part One (YouTube)",
+          "url": "https://youtu.be/FvJAIcNij3E",
+          "resource_type": "VIDEO",
+          "rationale": "Study the placement and proportions of the eyes, nose, mouth, ears, forehead and jaw before sculpting.",
+          "order_index": 3
+        },
+        {
+          "title": "Sculpting a Half Size Head in Clay (YouTube)",
+          "url": "https://youtu.be/vLwJL1Z1Vs0",
+          "resource_type": "VIDEO",
+          "rationale": "Follow along to build the basic facial mass and shape the features for your practice face. Use your soil clay, not shop clay.",
+          "order_index": 4
+        },
+        {
+          "title": "How to Sculpt the Facial Features (YouTube)",
+          "url": "https://youtu.be/5sSi8bNhMjM",
+          "resource_type": "VIDEO",
+          "rationale": "Refine the eyes, nose, lips, cheeks and jawline on your final face.",
+          "order_index": 5
+        },
+        {
+          "title": "Essential Tips for Sculpting with Air Dry Clay: A Beginner's Guide (YouTube)",
+          "url": "https://www.youtube.com/watch?v=1WyT5gbpPiw",
+          "resource_type": "VIDEO",
+          "rationale": "Slow drying and fixing cracks with slip. Watch before your final face.",
+          "order_index": 6
+        }
+      ],
+      "milestones": [
+        {
+          "title": "Set Up and Test Your Soil",
+          "description": "Read the practice guide. Collect soil from a few places and test which samples contain enough clay. (1 hour)",
+          "target_value": 60,
+          "resource_order_indexes": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "Turn Soil into Clay",
+          "description": "Mix, sieve and settle your selected soil. Drain it until you have workable clay. (2 hours)",
+          "target_value": 180,
+          "resource_order_indexes": [
+            2
+          ]
+        },
+        {
+          "title": "Learn Facial Proportions",
+          "description": "Study basic facial anatomy and the relative positions of the eyes, nose, mouth, cheeks and jaw. Sketch a front-facing reference and practise dividing clay into basic facial forms. (1 hour 30 minutes)",
+          "target_value": 270,
+          "resource_order_indexes": [
+            3
+          ]
+        },
+        {
+          "title": "Sculpt a Practice Face",
+          "description": "Create a small practice face. Focus on the overall shape, eye placement, nose, lips and facial symmetry. Let it dry slowly and note what to improve. (3 hours 30 minutes)",
+          "target_value": 480,
+          "resource_order_indexes": [
+            4
+          ]
+        },
+        {
+          "title": "Sculpt Your Final Face",
+          "description": "Create your final face from your homemade soil clay. Refine the facial structure, proportions, eyes, nose, lips, cheeks and jawline. Keep thickness even to avoid cracks. (5 hours)",
+          "target_value": 780,
+          "resource_order_indexes": [
+            5,
+            6
+          ]
+        },
+        {
+          "title": "Dry, Repair and Film It",
+          "description": "Dry slowly over a few days. Repair small cracks with slip, smooth the surface if needed, then record a video showing the soil, homemade clay, practice face and final sculpture. (2 hours)",
+          "target_value": 900,
+          "resource_order_indexes": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Intro to Philosophy: 5 Big Questions",
+      "image_url": "https://pub-a2856655d1b247a696d16744a412d1e3.r2.dev/images/9ee180a1ccd148aa86c83229d64ecaeb.jpg",
+      "short_description": "Explore 5 big questions, from 'What is real?' to 'Who am I?', in 14 days.",
+      "full_description": "About 3 hours. A beginner's journey through philosophy, inspired by Sophie's World. Watch short videos, think each question through, then explain it on camera.",
+      "difficulty_level": "BEGINNER",
+      "estimated_effort_min_minutes": 120,
+      "estimated_effort_max_minutes": 180,
+      "estimated_duration_minutes": 20160,
+      "verification_type": "VIDEO_UPLOAD",
+      "metrics": [
+        {
+          "key": "questions_explored",
+          "label": "Big questions explored",
+          "kind": "COUNT",
+          "unit": "questions",
+          "target": 5,
+          "baseline": 0,
+          "direction": "AT_LEAST",
+          "is_primary": true,
+          "format": "INTEGER"
+        }
+      ],
+      "requirements": [
+        {
+          "metric_key": "questions_explored",
+          "operator": "AT_LEAST",
+          "value": 5,
+          "unit": "questions",
+          "label": "Explain all 5 big questions in your own words"
+        }
+      ],
+      "verification_instructions": "Record one video of up to 5 minutes. For each of the 5 questions below, name the thinker or idea, explain it in your own words, and give one everyday example.\n\n1. What is philosophy? Name its 3 main branches and say how it differs from science.\n2. What is real? Plato's cave: what the shadows stand for, and what leaving the cave means.\n3. How do we know? Descartes: his doubt, the evil genius, and 'I think, therefore I am'.\n4. Who am I? One puzzle about what keeps you the same person over time.\n5. What is a good life? One idea from existentialism.\n\nEnd with your own one-sentence answer to any one question, with a reason. There is no right answer.\n\nPass: all 5 covered and broadly correct. Don't read your notes word for word. No face needed. English or Hindi is fine.",
+      "resources": [
+        {
+          "title": "Intro to Philosophy: The Practice Guide (NerdMaxxing)",
+          "url": "https://nerdmaxxing.com/blog?slug=intro-to-philosophy-the-practice-guide",
+          "resource_type": "ARTICLE",
+          "rationale": "Notes template, a 14-day plan and a filming checklist.",
+          "order_index": 0
+        },
+        {
+          "title": "Crash Course Philosophy (YouTube playlist)",
+          "url": "https://www.youtube.com/playlist?list=PL8dPuuaLjXtNgK6MZucdYldNkMybYIHKR",
+          "resource_type": "VIDEO",
+          "rationale": "Short episodes by Hank Green. You need #1, #16 and #19. Pause to note key points.",
+          "order_index": 1
+        },
+        {
+          "title": "Plato's Allegory of the Cave (TED-Ed)",
+          "url": "https://www.ted.com/talks/alex_gendler_plato_s_allegory_of_the_cave",
+          "resource_type": "VIDEO",
+          "rationale": "A short animation of the cave story. Watch twice, then retell it.",
+          "order_index": 2
+        },
+        {
+          "title": "Cartesian Skepticism - Neo, Meet Rene: Crash Course Philosophy #5 (YouTube)",
+          "url": "https://www.youtube.com/watch?v=MLKrmw906TM",
+          "resource_type": "VIDEO",
+          "rationale": "Descartes' doubt, explained through The Matrix. Note the evil genius idea.",
+          "order_index": 3
+        },
+        {
+          "title": "Optional: Sophie's World by Jostein Gaarder (novel)",
+          "url": "https://academic.macmillan.com/academictrade/9780374530716/sophiesworld",
+          "resource_type": "LINK",
+          "rationale": "Optional. The novel that inspired this challenge. Not needed to pass.",
+          "order_index": 4
+        }
+      ],
+      "milestones": [
+        {
+          "title": "What Is Philosophy?",
+          "description": "Read the guide. Watch episode #1. Write what you already think philosophy is. (30 minutes)",
+          "target_value": 1,
+          "resource_order_indexes": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "What Is Real?",
+          "description": "Watch the cave video twice. Retell the story in your own words. (30 minutes)",
+          "target_value": 2,
+          "resource_order_indexes": [
+            2
+          ]
+        },
+        {
+          "title": "How Do We Know?",
+          "description": "Watch the Descartes video. Note his 3 steps from doubt to certainty. (35 minutes)",
+          "target_value": 3,
+          "resource_order_indexes": [
+            3
+          ]
+        },
+        {
+          "title": "Who Am I?",
+          "description": "Watch episode #19. Note one puzzle and your own view of it. (35 minutes)",
+          "target_value": 4,
+          "resource_order_indexes": [
+            1
+          ]
+        },
+        {
+          "title": "What Is a Good Life? Then Film It",
+          "description": "Watch episode #16. Practise all 5 answers aloud, then record your video. Optional: start Sophie's World. (50 minutes)",
+          "target_value": 5,
+          "resource_order_indexes": [
+            1,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "title": "First Aid & Basic Healthcare",
+      "image_url": "https://pub-a2856655d1b247a696d16744a412d1e3.r2.dev/images/bcf63e85a40b40f9a1b3a3c069100793.png",
+      "short_description": "Learn essential first aid, recognise medical emergencies, respond safely to injuries and understand everyday healthcare.",
+      "full_description": "Would you know what to do if someone suddenly collapsed, suffered a burn, got bitten by a dog or snake, or showed signs of a heatstroke? Learn the fundamentals of first aid and basic healthcare through practical demonstrations and reliable medical resources. Understand how to assess emergencies, provide safe immediate assistance, recognise warning signs, use medicines responsibly and prepare yourself for unexpected situations. The goal isn't to become a doctor. It's to become someone who knows how to respond, what to avoid and when to seek professional help.",
+      "difficulty_level": "BEGINNER",
+      "estimated_effort_min_minutes": 360,
+      "estimated_effort_max_minutes": 480,
+      "estimated_duration_minutes": 20160,
+      "verification_type": "VIDEO_UPLOAD",
+      "metrics": [
+        {
+          "key": "milestones_completed",
+          "label": "Learning milestones completed",
+          "kind": "COUNT",
+          "unit": "milestones",
+          "target": 6,
+          "baseline": 0,
+          "direction": "AT_LEAST",
+          "is_primary": true,
+          "format": "INTEGER"
+        }
+      ],
+      "requirements": [
+        {
+          "metric_key": "milestones_completed",
+          "operator": "AT_LEAST",
+          "value": 6,
+          "unit": "milestones",
+          "label": "Complete all 6 learning milestones and demonstrate your understanding of essential first-aid and healthcare concepts."
+        }
+      ],
+      "verification_instructions": "Record one video of up to 6 minutes. Demonstrate your understanding through safe simulations rather than using a real injured or ill person. First, explain how you would assess an emergency scene, check responsiveness and breathing, and call for help in India (112). Next, demonstrate the recovery position on a consenting, healthy volunteer or suitable training model, explain how to respond to severe bleeding using a dressing or cloth on a simulated wound, and explain the correct first-aid response to snakebite, dog bite and heatstroke. Finally, show a basic first-aid kit and explain the purpose of at least five items. Explain at least three dangerous first-aid mistakes that people should avoid. Your video must show that you understand when professional medical help is needed. Do not perform CPR on a real person or simulate dangerous procedures. CPR and AED practical competence should ideally be developed through supervised hands-on training. This challenge does not certify medical or first-aid competence.",
+      "resources": [
+        {
+          "title": "First Aid & Basic Healthcare: The Practice Guide (NerdMaxxing)",
+          "url": "https://nerdmaxxing.com/blog?slug=first-aid-basic-healthcare-the-practice-guide",
+          "resource_type": "ARTICLE",
+          "rationale": "The main learning guide covering all six milestones, essential concepts, common mistakes and the final practical task.",
+          "order_index": 0
+        },
+        {
+          "title": "How to Do the Primary Survey – St John Ambulance",
+          "url": "https://www.youtube.com/watch?v=ea1RJUOiNfQ",
+          "resource_type": "VIDEO",
+          "rationale": "Learn how to approach an emergency, assess danger and check the casualty before providing assistance.",
+          "order_index": 1
+        },
+        {
+          "title": "First Aid Guidelines – American Heart Association and American Red Cross",
+          "url": "https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines",
+          "resource_type": "ARTICLE",
+          "rationale": "An evidence-based reference for first-aid principles, emergency recognition and recommended responses.",
+          "order_index": 2
+        },
+        {
+          "title": "Emergency Response Support System – Government of India",
+          "url": "https://www.mha.gov.in/emergency-response-support-system-erss",
+          "resource_type": "ARTICLE",
+          "rationale": "Understand India's emergency response system and the national emergency number 112.",
+          "order_index": 3
+        },
+        {
+          "title": "How to Do CPR on an Adult – St John Ambulance",
+          "url": "https://www.youtube.com/watch?v=BQNN0h8c8ks",
+          "resource_type": "VIDEO",
+          "rationale": "Introduction to adult CPR and the importance of early emergency response. Supplement with supervised practical training.",
+          "order_index": 4
+        },
+        {
+          "title": "How to Use a Defibrillator (AED) – St John Ambulance",
+          "url": "https://www.youtube.com/watch?v=UFvL7wTFzl0",
+          "resource_type": "VIDEO",
+          "rationale": "Understand what an AED does and how it supports someone experiencing cardiac arrest.",
+          "order_index": 5
+        },
+        {
+          "title": "What to Do If Someone Is Choking – St John Ambulance",
+          "url": "https://www.youtube.com/watch?v=PA9hpOnvtCk",
+          "resource_type": "VIDEO",
+          "rationale": "Understand how to recognise choking and the appropriate response.",
+          "order_index": 6
+        },
+        {
+          "title": "How to Treat Severe Bleeding – St John Ambulance",
+          "url": "https://www.youtube.com/watch?v=NxO5LvgqZe0",
+          "resource_type": "VIDEO",
+          "rationale": "Learn how to respond to serious bleeding and understand the importance of prompt medical assistance.",
+          "order_index": 7
+        },
+        {
+          "title": "First Aid for Snakebite",
+          "url": "https://youtu.be/nH8o-bgwo_g?si=NtLKdeC9SN0eDHej",
+          "resource_type": "VIDEO",
+          "rationale": "Learn the immediate response to snakebite, what actions to avoid and why urgent medical assessment is essential.",
+          "order_index": 8
+        },
+        {
+          "title": "First Aid for Dog Bite",
+          "url": "https://youtu.be/J5AeWWQ3eN0?si=dsIzzHz9QD1ozxm3",
+          "resource_type": "VIDEO",
+          "rationale": "Understand immediate wound care and the importance of prompt assessment for rabies exposure and tetanus prevention.",
+          "order_index": 9
+        },
+        {
+          "title": "First Aid for Heatstroke",
+          "url": "https://youtu.be/R6VdoV8dZRc?si=ZW1FbaFwD05qNcds",
+          "resource_type": "VIDEO",
+          "rationale": "Learn to recognise heatstroke, begin appropriate cooling and seek emergency medical assistance.",
+          "order_index": 10
+        },
+        {
+          "title": "How to Treat a Seizure – St John Ambulance",
+          "url": "https://www.youtube.com/watch?v=Ovsw7tdneqE",
+          "resource_type": "VIDEO",
+          "rationale": "Learn how to keep someone having a seizure safe and recognise when emergency assistance is required.",
+          "order_index": 11
+        },
+        {
+          "title": "Heart Attack Symptoms and First Aid – St John Ambulance",
+          "url": "https://www.youtube.com/watch?v=gDwt7dD3awc",
+          "resource_type": "VIDEO",
+          "rationale": "Recognise common heart attack warning signs and understand the importance of emergency medical care.",
+          "order_index": 12
+        },
+        {
+          "title": "How to Treat an Asthma Attack – St John Ambulance",
+          "url": "https://www.youtube.com/watch?v=hdVKpUR513M",
+          "resource_type": "VIDEO",
+          "rationale": "Understand how to recognise an asthma attack and assist someone with their prescribed reliever medication.",
+          "order_index": 13
+        },
+        {
+          "title": "Fainting: Causes and Treatment – St John Ambulance",
+          "url": "https://www.youtube.com/watch?v=ddHKwkMwNyI",
+          "resource_type": "VIDEO",
+          "rationale": "Learn how to respond to fainting and distinguish it from more serious emergencies.",
+          "order_index": 14
+        },
+        {
+          "title": "First Aid – MedlinePlus",
+          "url": "https://medlineplus.gov/firstaid.html",
+          "resource_type": "ARTICLE",
+          "rationale": "A broad reference covering burns, wounds, poisoning, injuries and other common first-aid situations.",
+          "order_index": 15
+        },
+        {
+          "title": "Vital Signs – MedlinePlus",
+          "url": "https://medlineplus.gov/vitalsigns.html",
+          "resource_type": "ARTICLE",
+          "rationale": "Understand body temperature, pulse, breathing rate and blood pressure.",
+          "order_index": 16
+        },
+        {
+          "title": "How to Measure Blood Pressure",
+          "url": "https://medlineplus.gov/ency/article/007490.htm",
+          "resource_type": "ARTICLE",
+          "rationale": "Learn how blood pressure is measured and why correct technique matters.",
+          "order_index": 17
+        },
+        {
+          "title": "Antimicrobial Resistance – World Health Organization",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance",
+          "resource_type": "ARTICLE",
+          "rationale": "Understand antibiotic resistance and why antibiotics should not be used casually or without appropriate medical guidance.",
+          "order_index": 18
+        },
+        {
+          "title": "Self-care for Health and Well-being – World Health Organization",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/self-care-health-interventions",
+          "resource_type": "ARTICLE",
+          "rationale": "Understand preventive healthcare, responsible self-care and the limits of managing health problems independently.",
+          "order_index": 19
+        },
+        {
+          "title": "First Aid Training Manual – Indian Red Cross Society",
+          "url": "https://www.indianredcross.org/ircs/program/firstaid/",
+          "resource_type": "ARTICLE",
+          "rationale": "An Indian first-aid reference with additional context for learning fundamental emergency response.",
+          "order_index": 20
+        }
+      ],
+      "milestones": [
+        {
+          "title": "The First Responder Mindset",
+          "description": "Learn how to approach an emergency safely. Understand scene assessment, responsiveness, normal breathing, the primary survey, consent and when to call emergency services. Remember India's emergency number 112. (About 45–60 minutes)",
+          "target_value": 1,
+          "resource_order_indexes": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "title": "Life-Saving First Aid",
+          "description": "Understand the basics of adult CPR, AED use, choking response and severe bleeding management. Learn why early action matters and what a bystander can safely do. Whenever possible, attend a supervised hands-on CPR and AED training session. (About 90–120 minutes)",
+          "target_value": 2,
+          "resource_order_indexes": [
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "title": "Injuries, Accidents and Environmental Emergencies",
+          "description": "Learn how to respond to common injuries and environmental emergencies. Cover snakebites, dog bites, heatstroke, wounds, burns, fractures and seizures. Understand what to do immediately, what not to do and when urgent medical attention is necessary. (About 75–90 minutes)",
+          "target_value": 3,
+          "resource_order_indexes": [
+            8,
+            9,
+            10,
+            11,
+            15,
+            20
+          ]
+        },
+        {
+          "title": "Recognising Sudden Illness and Medical Emergencies",
+          "description": "Learn to recognise warning signs of heart attacks, asthma attacks, seizures and fainting. Understand that first aid is about recognising danger and responding promptly, not diagnosing the underlying condition. (About 45–60 minutes)",
+          "target_value": 4,
+          "resource_order_indexes": [
+            11,
+            12,
+            13,
+            14,
+            2
+          ]
+        },
+        {
+          "title": "Understanding Your Body, Medicines and Common Illnesses",
+          "description": "Understand basic health measurements such as temperature, pulse and blood pressure. Learn how to read medicine labels, recognise active ingredients, understand antibiotic resistance and distinguish responsible self-care from unsafe self-medication. (About 60–75 minutes)",
+          "target_value": 5,
+          "resource_order_indexes": [
+            16,
+            17,
+            18,
+            19
+          ]
+        },
+        {
+          "title": "Preventive Healthcare and Everyday Preparedness",
+          "description": "Learn how hygiene, vaccination, nutrition, hydration, sleep and preventive checkups help protect your health. Assemble a basic home first-aid kit and review what you have learned. Finish by recording your final first-aid demonstration. (About 45–60 minutes)",
+          "target_value": 6,
+          "resource_order_indexes": [
+            19,
+            20
+          ]
+        }
+      ]
     }
-  ],
-  "requirements": [
-    {
-      "metric_key": "hold_duration",
-      "operator": "AT_LEAST",
-      "value": 180,
-      "unit": "seconds",
-      "label": "Hold a forearm plank with good form for 180 consecutive seconds"
-    }
-  ],
-  "verification_instructions": "Record one continuous video from the side with no cuts, showing your full body from head to heels and a visible timer. Hold a forearm plank (forearms and toes only) with a straight line from head to heels for 180 seconds. The hold ends if your knees or any other body part touches the floor, or your hips visibly sag or lift.",
-  "resources": [
-    {
-      "title": "Hold a Plank for 3 Minutes: The Complete Beginner's Guide (NerdMaxxing)",
-      "url": "https://nerdmaxxing.com/blog?slug=hold-a-plank-for-3-minutes-the-complete-beginner-s-guide",
-      "resource_type": "ARTICLE",
-      "rationale": "Our starter guide with form cues, a 12-week plan and a filming checklist.",
-      "order_index": 0
-    },
-    {
-      "title": "Want to strengthen your abs? Try a plank (Mayo Clinic)",
-      "url": "https://www.mayoclinic.org/connected-care/want-to-strengthen-your-abs-try-a-plank/vid-20307379",
-      "resource_type": "VIDEO",
-      "rationale": "Physical therapists show the forearm plank setup, with a knee version for beginners.",
-      "order_index": 1
-    },
-    {
-      "title": "Straight talk on planking (Harvard Health)",
-      "url": "https://www.health.harvard.edu/blog/straight-talk-on-planking-2019111318304",
-      "resource_type": "ARTICLE",
-      "rationale": "Clear form steps, how often to plank, and easier options if forearms or back are an issue.",
-      "order_index": 2
-    },
-    {
-      "title": "How to Do a Plank: Correct Form and Common Mistakes (BodySpec)",
-      "url": "https://www.bodyspec.com/blog/post/how_to_do_a_plank_correct_form_and_common_mistakes",
-      "resource_type": "ARTICLE",
-      "rationale": "NASM-based setup, three common mistakes with fixes, and easier and harder variations.",
-      "order_index": 3
-    },
-    {
-      "title": "4-Week Core Workout Challenge (ACE Fitness)",
-      "url": "https://www.acefitness.org/resources/everyone/blog/6280/4-week-core-workout-challenge/",
-      "resource_type": "ARTICLE",
-      "rationale": "A weekly plank circuit that adds 5 to 10 seconds a week, plus a daily plank option.",
-      "order_index": 4
-    },
-    {
-      "title": "How Long Should You Hold a Plank? (ACTIVE / Men's Health)",
-      "url": "https://www.active.com/fitness/articles/how-long-should-you-hold-your-plank",
-      "resource_type": "ARTICLE",
-      "rationale": "Explains why shorter repeated holds work, so you can train smartly for a long one.",
-      "order_index": 5
-    },
-    {
-      "title": "r/bodyweightfitness Core Progression",
-      "url": "https://www.reddit.com/r/bodyweightfitness/wiki/exercises/core",
-      "resource_type": "COMMUNITY",
-      "rationale": "A community wiki of core progressions, and a place to ask for form feedback.",
-      "order_index": 6
-    }
-  ],
-  "milestones": [
-    {
-      "title": "Learn Perfect Form",
-      "description": "Hold a clean 30-second forearm plank.",
-      "target_value": 30,
-      "resource_order_indexes": [0, 1, 2, 3]
-    },
-    {
-      "title": "Hold One Minute",
-      "description": "Build up with sets and keep your form clean.",
-      "target_value": 60,
-      "resource_order_indexes": [2, 4, 5]
-    },
-    {
-      "title": "Reach 90 Seconds",
-      "description": "Add 5 to 10 seconds a week without losing form.",
-      "target_value": 90,
-      "resource_order_indexes": [4, 5]
-    },
-    {
-      "title": "Hold Two Minutes",
-      "description": "Push through the hardest jump, from one minute to two.",
-      "target_value": 120,
-      "resource_order_indexes": [5, 6]
-    },
-    {
-      "title": "Hold Three Minutes",
-      "description": "Record your 3-minute plank, side view.",
-      "target_value": 180,
-      "resource_order_indexes": [0, 3, 6]
-    }
-  ]
-},
-{
-  "title": "Make Pottery",
-  "image_url": "https://pub-a2856655d1b247a696d16744a412d1e3.r2.dev/images/0b4f58da294a47cda91dc7bf716b539e.jpg",
-  "short_description": "Make a hand-built pinch pot from a ball of clay and finish it.",
-  "full_description": "No wheel, no studio needed. Learn to prepare clay, pinch a bowl with even walls, dry it slowly and finish it. You can use air-dry clay at home, or kiln-fired clay if you can get access to a kiln or a studio. Expect to make a few practice pots before you make one you're proud of.",
-  "difficulty_level": "BEGINNER",
-  "estimated_effort_min_minutes": 30,
-  "estimated_effort_max_minutes": 90,
-  "estimated_duration_minutes": 30240,
-
-  "verification_type": "VIDEO_UPLOAD",
-  "metrics": [
-    {
-      "key": "stages_completed",
-      "label": "Pottery stages completed",
-      "kind": "COUNT",
-      "unit": "stages",
-      "target": 5,
-      "baseline": 0,
-      "direction": "AT_LEAST",
-      "is_primary": true,
-      "format": "INTEGER"
-    }
-  ],
-  "requirements": [
-    {
-      "metric_key": "stages_completed",
-      "operator": "AT_LEAST",
-      "value": 5,
-      "unit": "stages",
-      "label": "Make a hand-built pot from a ball of clay, with fairly even walls and a smooth rim, and finish it (fully dry, or fired and glazed)"
-    }
-  ],
-  "verification_instructions": "Record one video of up to 2 minutes. Start by showing your ball of clay in your hands. Speed-ups and cuts are fine for the shaping part. Then show the finished pot: turn it slowly in your hands so we can see the outside, the rim, the inside and the bottom, with your initials or mark carved into the base. The pot must be hand-built (no wheel needed), fully dry or fired, and free of large cracks. Air-dry clay is accepted.",
-  "resources": [
-    {
-      "title": "Make Pottery: The Complete Beginner's Guide to Your First Handmade Pot (NerdMaxxing)",
-      "url": "https://nerdmaxxing.com/blog?slug=make-pottery-the-complete-beginner-s-guide-to-your-first-handmade-pot",
-      "resource_type": "ARTICLE",
-      "rationale": "Our starter guide with a 3-week plan, safety basics and a filming checklist.",
-      "order_index": 0
-    },
-    {
-      "title": "Ceramics video tutorial: How to make a clay pinch pot (V&A)",
-      "url": "https://www.vam.ac.uk/mused/art-design/ceramics-video-tutorial-how-to-make-a-pinch-pot",
-      "resource_type": "VIDEO",
-      "rationale": "A ceramicist walks you through your first pinch pot, start to finish.",
-      "order_index": 1
-    },
-    {
-      "title": "How to Wedge Clay Properly (Ceramic Arts Network)",
-      "url": "https://ceramicartsnetwork.org/daily/article/How-to-Wedge-Clay-Properly",
-      "resource_type": "ARTICLE",
-      "rationale": "Why wedging matters and how to do it without adding air bubbles.",
-      "order_index": 2
-    },
-    {
-      "title": "How to Make a Pinch Pot (The Pottery Wheel)",
-      "url": "https://thepotterywheel.com/how-to-make-a-pinch-pot/",
-      "resource_type": "ARTICLE",
-      "rationale": "Step-by-step pinch pot method, plus a bowl with a foot ring to try next.",
-      "order_index": 3
-    },
-    {
-      "title": "How to Start Making Pottery at Home (Sheffield Pottery)",
-      "url": "https://www.sheffield-pottery.com/blogs/ceramic-arts-blog/how-to-start-making-pottery-at-home-beginner-s-guide-best-tools-to-get-started",
-      "resource_type": "ARTICLE",
-      "rationale": "A simple starter tool list and what beginners usually make first.",
-      "order_index": 4
-    },
-    {
-      "title": "3 Stages of Firing Clay (The Pottery Wheel)",
-      "url": "https://thepotterywheel.com/stages-of-firing-clay/",
-      "resource_type": "ARTICLE",
-      "rationale": "Drying, bisque firing and glaze firing explained, so you know what happens after you shape your pot.",
-      "order_index": 5
-    },
-    {
-      "title": "Keeping Your Ceramics Classroom Clean, Safe, and Mindful: A Practical Guide to Silica Safety (Sheffield Pottery)",
-      "url": "https://www.sheffield-pottery.com/blogs/ceramic-arts-blog/keeping-your-ceramics-classroom-clean-safe-and-mindful-a-practical-guide-to-silica-safety",
-      "resource_type": "ARTICLE",
-      "rationale": "Simple habits (wet cleaning, no sweeping) that keep clay dust out of your lungs.",
-      "order_index": 6
-    },
-    {
-      "title": "r/Pottery Wiki",
-      "url": "https://www.reddit.com/r/Pottery/wiki/index/",
-      "resource_type": "COMMUNITY",
-      "rationale": "A community wiki with beginner advice, kiln and safety links, and a place to ask for feedback on kiln-fired work.",
-      "order_index": 7
-    }
-  ],
-  "milestones": [
-    {
-      "title": "Prep Your Clay and Space",
-      "description": "Get your clay and a few basic tools, wedge the clay and set up a surface you can wet-clean.",
-      "target_value": 1,
-      "resource_order_indexes": [0, 2, 4, 6]
-    },
-    {
-      "title": "Pinch Your First Pot",
-      "description": "Make a practice pinch pot. Squash it and start again as often as you like.",
-      "target_value": 2,
-      "resource_order_indexes": [0, 1, 3]
-    },
-    {
-      "title": "Even Walls and a Smooth Rim",
-      "description": "Make the pot you'll submit, with even walls, a smooth rim and your mark on the base.",
-      "target_value": 3,
-      "resource_order_indexes": [1, 3, 7]
-    },
-    {
-      "title": "Dry It Slowly",
-      "description": "Let the pot dry evenly and fully, then fire and glaze it if you have kiln access.",
-      "target_value": 4,
-      "resource_order_indexes": [0, 5]
-    },
-    {
-      "title": "Film Your Finished Pot",
-      "description": "Record your video: clay ball, shaping, then a slow turn of the finished pot.",
-      "target_value": 5,
-      "resource_order_indexes": [0, 7]
-    }
-  ]
-},
-{
-  "title": "Fold an Origami Crane",
-  "image_url": "https://pub-a2856655d1b247a696d16744a412d1e3.r2.dev/images/ffe5ad303fa243438f95afd071aa7397.jpg",
-  "short_description": "Turn a simple square sheet of paper into a traditional origami crane using nothing but your hands and careful folds.",
-  "full_description": "Learn the art of origami by folding a traditional crane from a single square sheet of paper. Follow a sequence of precise folds to transform a flat sheet into a recognizable crane with wings, a neck and a tail. No scissors, glue or special tools are needed—just patience, attention to detail and your hands.\n\nThe challenge is complete when you have folded one fully formed origami crane. Take your time, follow the folds carefully and enjoy turning something ordinary into something beautiful.",
-  "difficulty_level": "BEGINNER",
-  "verification_type": "VIDEO_UPLOAD",
-  "estimated_effort_min_minutes": 10,
-  "estimated_effort_max_minutes": 20,
-  "estimated_duration_minutes": 20,
-  "metrics": [
-    {
-      "key": "cranes_completed",
-      "label": "Origami cranes completed",
-      "kind": "COUNT",
-      "unit": "crane",
-      "target": 1,
-      "direction": "AT_LEAST",
-      "is_primary": true,
-      "format": "INTEGER"
-    }
-  ],
-  "requirements": [
-    {
-      "metric_key": "cranes_completed",
-      "operator": "AT_LEAST",
-      "value": 1,
-      "unit": "crane",
-      "label": "Fold one complete origami crane"
-    }
-  ],
-  "verification_instructions": "Upload a 5–10 second video showing your completed origami crane clearly from multiple angles. Show the wings, neck and tail so the finished fold can be verified. The crane must be made from a single sheet of paper without cutting or gluing.",
-  "resources": [
-    {
-      "title": "How to Fold an Origami Crane",
-      "url": "https://nerdmaxxing.com/blog?slug=fold-an-origami-crane-turn-one-sheet-into-a-bird",
-      "resource_type": "ARTICLE",
-      "rationale": "A beginner-friendly visual walkthrough demonstrating each fold, from the initial square base to the finished crane."
-    }
-  ],
-  "milestones": [
-    {
-      "title": "Fold Your First Crane",
-      "description": "Follow the folding instructions and transform a single square sheet of paper into a complete origami crane with recognizable wings, neck and tail. Submit a video of your finished creation.",
-      "target_value": 1,
-      "resource_order_indexes": [0]
-    }
-  ]
-}
   ]
 }
