@@ -3780,14 +3780,14 @@
       },
       {
   "title": "Learn Behaviour Profiling",
-  "image_url": "https://pub-a2856655d1b247a696d16744a412d1e3.r2.dev/images/b2bb3c2947f342cfbdb5a586139996cd.png",
+  "image_url": "https://pub-a2856655d1b247a696d16744a412d1e3.r2.dev/images/d1cbf6567f6b4d689e050d946b323262.png",
   "short_description": "Learn to notice how people change under pressure, and what you can and can't conclude from it. Finish with a filmed walkthrough of one clip.",
   "full_description": "About 6 hours over two weeks. Three steps, each with a video and one task: the limits of reading people, finding a baseline and spotting changes, and reading speech. You'll work on one light-hearted practice clip, pick four behaviours to watch, and film a 3-minute walkthrough that includes a mistake you made.",
   "difficulty_level": "INTERMEDIATE",
   "estimated_effort_min_minutes": 330,
   "estimated_effort_max_minutes": 420,
   "estimated_duration_minutes": 20160,
-  "verification_type": "VIDEO_UPLOAD",
+  "verification_type": "TEXT",
   "metrics": [
     {
       "key": "profiling_steps_completed",
