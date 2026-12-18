@@ -30,6 +30,7 @@ from app.schemas.evidence import (
     EvidenceResponse,
     EvidenceSubmissionListResponse,
     EvidenceSubmissionStatusResponse,
+    TextEvidenceSubmissionRequest,
     EvidenceVerificationRequest,
 )
 from app.services.blob_storage import (
@@ -56,6 +57,81 @@ def _video_upload_details(challenge: Challenge) -> tuple[int, set[str]]:
     maximum = config.get("max_file_size_bytes") or MAX_VIDEO_UPLOAD_BYTES
     allowed_types = set(config.get("allowed_mime_types") or VIDEO_CONTENT_TYPES)
     return maximum, allowed_types
+
+
+@router.post(
+    "/participation/{participant_id}/text",
+    response_model=EvidenceCreatedResponse,
+    status_code=status.HTTP_201_CREATED,
+)
+def submit_text_evidence(
+    participant_id: str,
+    request: TextEvidenceSubmissionRequest,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+) -> EvidenceCreatedResponse:
+    participant = get_owned_participation(participant_id, db, current_user)
+    challenge = db.get(Challenge, participant.challenge_id)
+    if challenge is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Challenge not found.")
+
+    kind = verification_kind(challenge)
+    evidence_config = verification_config(challenge)["evidence"]
+    allowed_types = set(evidence_config.get("allowed_types") or [])
+    if kind == "EXTERNAL_ACCOUNT" or "TEXT" not in allowed_types or evidence_config.get("requires_file"):
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail="This challenge does not accept text evidence.",
+        )
+    if participant.status not in {"ACCEPTED", "IN_PROGRESS", "PAUSED"} and not (
+        kind == "SELF_REPORTED" and participant.completion_status == "READY_FOR_PROOF"
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Evidence can only be submitted for an active challenge attempt.",
+        )
+    if db.scalar(
+        select(EvidenceSubmission.id).where(
+            EvidenceSubmission.participant_id == participant.id,
+            EvidenceSubmission.status.in_(("PENDING", "PROCESSING", "VERIFIED")),
+        )
+    ) is not None:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Evidence was already submitted.")
+    if not request.text_content.strip():
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="Text evidence is required.")
+    explanation = request.explanation
+    if evidence_config.get("requires_explanation") and not explanation:
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="An explanation is required for this challenge.")
+
+    submission = EvidenceSubmission(
+        challenge_id=participant.challenge_id,
+        participant_id=participant.id,
+        user_id=current_user.id,
+        explanation=explanation,
+        verification_kind=kind,
+        status="PENDING",
+    )
+    db.add(submission)
+    db.flush()
+    db.add(
+        EvidenceItem(
+            submission_id=submission.id,
+            evidence_type="TEXT",
+            text_content=request.text_content.strip(),
+        )
+    )
+    participant.status = "SUBMITTED"
+    participant.completion_status = "NOT_COMPLETED"
+    participant.verification_status = "PENDING"
+    participant.completed_at = None
+    participant.last_activity_at = datetime.utcnow()
+    try:
+        db.commit()
+    except SQLAlchemyError:
+        db.rollback()
+        raise
+    db.refresh(submission)
+    return EvidenceCreatedResponse(id=submission.id, status=submission.status)
 
 
 @router.post("/participation/{participant_id}/upload-url")
@@ -153,6 +229,7 @@ def evidence_reward_values(
 def evidence_response(
     submission: EvidenceSubmission,
     db: Session,
+    include_text_content: bool = False,
 ) -> EvidenceResponse:
     items = list(
         db.scalars(
@@ -183,6 +260,7 @@ def evidence_response(
             EvidenceItemResponse(
                 id=item.id,
                 evidence_type=item.evidence_type,
+                text_content=item.text_content if include_text_content else None,
                 content_type=item.content_type,
                 file_size=item.file_size,
                 video_url=(
@@ -547,7 +625,7 @@ def get_active_evidence_submissions(
         ).all()
     )
     return EvidenceSubmissionListResponse(
-        items=[evidence_response(submission, db) for submission in submissions],
+        items=[evidence_response(submission, db, include_text_content=True) for submission in submissions],
         total=total,
         limit=limit,
         offset=offset,
@@ -561,7 +639,7 @@ def get_evidence(
     current_user: User = Depends(get_current_user),
 ) -> EvidenceResponse:
     submission = get_submission(submission_id, db, current_user)
-    return evidence_response(submission, db)
+    return evidence_response(submission, db, include_text_content=current_user.is_admin)
 
 
 @router.get(
@@ -731,7 +809,7 @@ def verify_evidence(
     db.refresh(submission)
     for notification in notifications:
         send_notification_push(db, notification)
-    return evidence_response(submission, db)
+    return evidence_response(submission, db, include_text_content=True)
 
 
 @router.delete("/{submission_id}", status_code=status.HTTP_204_NO_CONTENT)

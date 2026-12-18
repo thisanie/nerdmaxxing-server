@@ -8,6 +8,7 @@ from pydantic import BaseModel, ConfigDict, Field
 class EvidenceItemResponse(BaseModel):
     id: str
     evidence_type: str
+    text_content: str | None = None
     content_type: str | None
     file_size: int | None
     video_url: str | None
@@ -20,6 +21,11 @@ class EvidenceSubmissionStatusResponse(BaseModel):
 class EvidenceCreatedResponse(BaseModel):
     id: str
     status: str
+
+
+class TextEvidenceSubmissionRequest(BaseModel):
+    text_content: str = Field(min_length=1, max_length=20000)
+    explanation: str | None = Field(default=None, max_length=5000)
 
 
 class EvidenceApprovalStatusResponse(BaseModel):

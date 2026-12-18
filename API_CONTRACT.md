@@ -1114,6 +1114,27 @@ Vercel serverless functions), use the direct-upload flow:
 The API verifies that the uploaded object belongs to the caller's challenge,
 matches the declared size and MIME type, and is within the challenge limit.
 
+### `POST /api/v1/evidence/participation/{participant_id}/text`
+
+Requires authentication. Submits text-only evidence for an active participation.
+The challenge must allow `TEXT` evidence and must not require a file. The request
+is JSON; `text_content` is required and must contain non-whitespace text
+(maximum 20,000 characters). `explanation` is optional (maximum 5,000
+characters), but is required when the challenge's evidence configuration sets
+`requires_explanation` to `true`. The submission enters `PENDING` review and
+uses the same duplicate-submission and participation-state rules as the
+multipart evidence endpoint. Admin evidence responses include the submitted
+`text_content`; non-admin responses do not expose it.
+
+Request:
+
+```json
+{
+  "text_content": "I completed the challenge and learned the key concepts.",
+  "explanation": "I followed the challenge instructions."
+}
+```
+
 ### `GET /api/v1/evidence/status/{challenge_id}`
 
 Requires authentication. Uses the authenticated user and returns whether they

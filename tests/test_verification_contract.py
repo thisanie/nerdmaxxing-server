@@ -10,12 +10,14 @@ from sqlalchemy import create_engine, func, select
 from sqlalchemy.orm import Session
 
 from app.api.evidence import (
+    evidence_response,
     get_active_evidence_submissions,
     get_evidence,
     get_evidence_approval_status,
     get_evidence_submission_status,
     get_owned_participation,
     submit_evidence,
+    submit_text_evidence,
     verify_evidence,
 )
 from app.api.users import get_profile
@@ -28,7 +30,7 @@ from app.models.invitation import Notification
 from app.models.participation import ChallengeParticipant
 from app.models.skill import UserSkill
 from app.models.user import User
-from app.schemas.evidence import EvidenceVerificationRequest
+from app.schemas.evidence import EvidenceVerificationRequest, TextEvidenceSubmissionRequest
 from app.services.verification_service import challenge_verification, verification_state
 
 
@@ -218,6 +220,117 @@ def test_self_reported_submission_still_accepts_text(monkeypatch):
     assert participant_value.status == "SUBMITTED"
     assert participant_value.completion_status == "NOT_COMPLETED"
     assert participant_value.verification_status == "PENDING"
+
+
+def test_text_endpoint_creates_text_evidence_submission(monkeypatch):
+    db = FakeDb()
+    _, participant_value = configure_submission_dependencies(
+        monkeypatch,
+        challenge(
+            "SELF_REPORTED",
+            {
+                "kind": "SELF_REPORTED",
+                "evidence": {
+                    "allowed_types": ["TEXT"],
+                    "requires_file": False,
+                    "requires_explanation": False,
+                },
+            },
+        ),
+        db,
+    )
+
+    result = submit_text_evidence(
+        "participant-1",
+        TextEvidenceSubmissionRequest(text_content="I completed the challenge."),
+        db,
+        user(),
+    )
+
+    evidence = next(item for item in db.added if isinstance(item, EvidenceItem))
+    assert result.id == "submission-id"
+    assert result.status == "PENDING"
+    assert evidence.evidence_type == "TEXT"
+    assert evidence.text_content == "I completed the challenge."
+    assert participant_value.status == "SUBMITTED"
+    assert participant_value.verification_status == "PENDING"
+
+
+def test_text_endpoint_rejects_challenges_that_require_video(monkeypatch):
+    db = FakeDb()
+    configure_submission_dependencies(monkeypatch, challenge("VIDEO_UPLOAD", video_config()), db)
+
+    with pytest.raises(HTTPException) as error:
+        submit_text_evidence(
+            "participant-1",
+            TextEvidenceSubmissionRequest(text_content="I completed the challenge."),
+            db,
+            user(),
+        )
+
+    assert error.value.status_code == 422
+    assert db.added == []
+
+
+def test_text_endpoint_rejects_blank_text(monkeypatch):
+    db = FakeDb()
+    configure_submission_dependencies(monkeypatch, challenge("SELF_REPORTED"), db)
+
+    with pytest.raises(HTTPException) as error:
+        submit_text_evidence(
+            "participant-1",
+            TextEvidenceSubmissionRequest(text_content="   "),
+            db,
+            user(),
+        )
+
+    assert error.value.status_code == 422
+
+
+def test_text_evidence_content_is_only_included_for_admin_responses(monkeypatch):
+    import app.api.evidence as evidence_api
+
+    text_item = EvidenceItem(
+        id="text-evidence",
+        submission_id="submission-id",
+        evidence_type="TEXT",
+        text_content="Private proof text",
+    )
+
+    class EvidenceRows:
+        def all(self):
+            return [text_item]
+
+    class EvidenceDb(FakeDb):
+        def scalars(self, statement):
+            return EvidenceRows()
+
+    db = EvidenceDb()
+    monkeypatch.setattr(evidence_api, "private_blob_url", lambda *args: "https://private.test/video")
+    submission = SimpleNamespace(
+        id="submission-id",
+        challenge_id="challenge-1",
+        participant_id="participant-1",
+        user_id="user-1",
+        status="PENDING",
+        explanation=None,
+        submitted_at=datetime.utcnow(),
+        reviewed_at=None,
+        verification_kind="SELF_REPORTED",
+        provider_id=None,
+        provider_metric=None,
+        provider_value=None,
+        provider_observed_at=None,
+        review_reason=None,
+        aura_rewarded=0,
+        day_streak_at_completion=None,
+    )
+
+    user_response = evidence_response(submission, db)
+    admin_response = evidence_response(submission, db, include_text_content=True)
+
+    assert user_response.items[0].text_content is None
+    assert admin_response.items[0].text_content == "Private proof text"
 
 
 def test_verification_state_exposes_submission_lifecycle():
