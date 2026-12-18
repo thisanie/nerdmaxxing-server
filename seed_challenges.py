@@ -6,7 +6,7 @@ from pathlib import Path
 from sqlalchemy import delete, select
 
 from app.core.config import settings
-from app.core.database import SessionLocal
+from app.core.database import SessionLocal, schema_engine
 from app.core.time import utcnow
 from app.models.challenge import Challenge, ChallengeMilestone, ChallengeResource
 from app.models.category import Category
@@ -312,7 +312,7 @@ def seed_special_challenges(db, owner: User) -> None:
 def seed() -> None:
     from app.main import app
 
-    db = SessionLocal()
+    db = SessionLocal(bind=schema_engine)
     try:
         owner = db.get(User, SEED_USER_ID)
         if owner is None:
