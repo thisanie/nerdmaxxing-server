@@ -67,7 +67,7 @@ def _get(path: str) -> dict:
 
 
 def fetch_profile(username: str) -> ChessComProfile:
-    payload = _get(f"user/{username}")
+    payload = _get(f"player/{username}")
     player_id = payload.get("player_id")
     canonical_username = payload.get("username")
     if not isinstance(player_id, (int, str)) or not isinstance(canonical_username, str):
@@ -81,7 +81,7 @@ def fetch_profile(username: str) -> ChessComProfile:
 
 
 def fetch_rapid_rating(username: str) -> ChessComRapidRating:
-    payload = _get(f"user/{username}/stats")
+    payload = _get(f"player/{username}/stats")
     rapid = payload.get("chess_rapid")
     if not isinstance(rapid, dict):
         raise ChessComMalformedResponse("Chess.com rapid statistics are unavailable.")

@@ -38,6 +38,7 @@ def test_public_chess_com_check_is_unauthenticated_and_read_only(monkeypatch):
 
 
 def test_profile_and_rapid_rating_are_parsed_from_public_api(monkeypatch):
+    requested_urls = []
     responses = [
         SimpleNamespace(
             status_code=200,
@@ -48,12 +49,20 @@ def test_profile_and_rapid_rating_are_parsed_from_public_api(monkeypatch):
             json=lambda: {"chess_rapid": {"last": {"rating": 1234}}},
         ),
     ]
-    monkeypatch.setattr(chess_com.requests, "get", lambda *args, **kwargs: responses.pop(0))
+    def fake_get(url, *args, **kwargs):
+        requested_urls.append(url)
+        return responses.pop(0)
+
+    monkeypatch.setattr(chess_com.requests, "get", fake_get)
     profile = chess_com.fetch_profile("player")
     rating = chess_com.fetch_rapid_rating("player")
     assert profile.player_id == "42"
     assert profile.location == "NMX-ABC123"
     assert rating.value == 1234
+    assert requested_urls == [
+        "https://api.chess.com/pub/player/player",
+        "https://api.chess.com/pub/player/player/stats",
+    ]
 
 
 def test_malformed_rating_is_not_treated_as_zero(monkeypatch):
