@@ -368,6 +368,7 @@ def seed() -> None:
                     difficulty_level=item["difficulty_level"],
                     estimated_effort_min_minutes=effort_min,
                     estimated_effort_max_minutes=effort_max,
+                    verification_config=item.get("verification_config"),
                     status="PUBLISHED",
                     visibility="PUBLIC",
                     verification_type=item["verification_type"],
@@ -394,6 +395,8 @@ def seed() -> None:
                 challenge.estimated_effort_min_minutes = effort_min
                 challenge.estimated_effort_max_minutes = effort_max
                 challenge.verification_type = item["verification_type"]
+                if "verification_config" in item:
+                    challenge.verification_config = item["verification_config"]
                 challenge.target_value = target_value
                 challenge.target_unit = target_unit
                 challenge.min_accuracy_percent = 95 if target_unit == "WPM" else None
