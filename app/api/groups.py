@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
-from sqlalchemy import func, select
+from sqlalchemy import delete, func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -15,6 +15,7 @@ from app.models.challenge import Challenge
 from app.models.user import User
 from app.schemas.group import (
     GroupCreate,
+    GroupLeaveRequest,
     GroupJoinRequestResponse,
     GroupMemberResponse,
     GroupMembershipResponse,
@@ -332,12 +333,11 @@ def join_group(
 @router.delete("/{group_id}/leave", status_code=status.HTTP_204_NO_CONTENT)
 def leave_group(
     group_id: str,
+    payload: GroupLeaveRequest | None = None,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ) -> None:
     group = get_group_or_404(db, group_id)
-    if group.creator_id == current_user.id:
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="The group creator cannot leave the group.")
     membership = db.scalar(
         select(GroupMembership).where(
             GroupMembership.group_id == group.id,
@@ -346,8 +346,74 @@ def leave_group(
     )
     if membership is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="You are not a member of this group.")
+
+    if group.creator_id == current_user.id:
+        other_active_member_count = db.scalar(
+            select(func.count()).select_from(GroupMembership).where(
+                GroupMembership.group_id == group.id,
+                GroupMembership.status == "ACTIVE",
+                GroupMembership.user_id != current_user.id,
+            )
+        ) or 0
+        if other_active_member_count == 0:
+            delete_group_data(db, group)
+            return
+
+        new_creator_id = payload.new_creator_id if payload else None
+        if new_creator_id is None:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Choose an active group member as the new creator before leaving.",
+            )
+        new_creator_membership = db.scalar(
+            select(GroupMembership).where(
+                GroupMembership.group_id == group.id,
+                GroupMembership.user_id == new_creator_id,
+                GroupMembership.user_id != current_user.id,
+                GroupMembership.status == "ACTIVE",
+            )
+        )
+        if new_creator_membership is None:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="The new creator must be another active member of this group.",
+            )
+        group.creator_id = new_creator_id
+
     db.delete(membership)
     db.commit()
+
+
+def delete_group_data(db: Session, group: Group) -> None:
+    invitation_ids = select(GroupChallengeInvitation.id).where(
+        GroupChallengeInvitation.group_id == group.id
+    )
+    db.execute(
+        delete(GroupChallengeInvitationResponse).where(
+            GroupChallengeInvitationResponse.invitation_id.in_(invitation_ids)
+        )
+    )
+    db.execute(delete(Notification).where(Notification.group_id == group.id))
+    db.execute(delete(GroupMessage).where(GroupMessage.group_id == group.id))
+    db.execute(delete(GroupChallengeInvitation).where(GroupChallengeInvitation.group_id == group.id))
+    db.execute(delete(GroupMembership).where(GroupMembership.group_id == group.id))
+    db.delete(group)
+    db.commit()
+
+
+@router.delete("/{group_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_group(
+    group_id: str,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+) -> None:
+    group = get_group_or_404(db, group_id)
+    if group.creator_id != current_user.id:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Only the group creator can delete this group.",
+        )
+    delete_group_data(db, group)
 
 
 @router.get("/{group_id}/join-requests", response_model=list[GroupJoinRequestResponse])

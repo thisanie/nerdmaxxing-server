@@ -466,7 +466,19 @@ Requires authentication. Joins a public group immediately and returns an `ACTIVE
 
 ### `DELETE /api/v1/groups/{group_id}/leave`
 
-Requires authentication. Removes the caller's active membership or pending request. The creator cannot leave their own group.
+Requires authentication. Removes the caller's active membership or pending request. If the creator is the only active member, leaving deletes the group. If other active members remain, the creator must choose one as the new creator:
+
+```json
+{
+  "new_creator_id": "active-member-user-id"
+}
+```
+
+The ownership transfer and creator's departure happen atomically. The selected creator must be another active member of the same group.
+
+### `DELETE /api/v1/groups/{group_id}`
+
+Requires authentication by the group creator. Permanently deletes the group and its memberships, messages, challenge invitations, and group notifications. Other users receive `403 Forbidden`.
 
 ### `GET /api/v1/groups/{group_id}/join-requests`
 
@@ -1160,6 +1172,11 @@ Request:
 `decision` must be `APPROVE` or `REJECT`; `note` may be omitted or `null`.
 The response is the reviewed evidence submission. Rejected submissions return
 the participation to `IN_PROGRESS` so the user can submit evidence again.
+After either decision, uploaded files are deleted from blob storage, evidence
+item rows, the submission explanation, and external-account proof values are
+removed, and the response contains no evidence content. The submission's review
+status, note, and reward metadata remain available for result and idempotency
+checks.
 Evidence responses include `day_streak`, the submitter's streak snapshot at
 approval. The streak advances on consecutive local dates with at least one
 completed daily quest or verified major challenge. They also include
