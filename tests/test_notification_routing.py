@@ -137,7 +137,29 @@ def test_notification_list_preserves_routing_fields_and_invitation_status():
         is_read=False,
         created_at=datetime.utcnow(),
     )
-    db = FakeDb(rows=[(notification, None), (invitation, "PENDING"), (group_invitation, None)])
+    evidence_approval = Notification(
+        id="notification-4",
+        user_id="user-b",
+        notification_type="EVIDENCE_APPROVED",
+        title="Evidence approved",
+        body="Your evidence was approved.",
+        challenge_id="challenge-2",
+        challenge_slug="chess-rapid",
+        challenge_title="Reach 1000 Rapid Rating on Chess.com",
+        submission_id="submission-1",
+        aura_rewarded=250,
+        day_streak=3,
+        is_read=False,
+        created_at=datetime.utcnow(),
+    )
+    db = FakeDb(
+        rows=[
+            (notification, None),
+            (invitation, "PENDING"),
+            (group_invitation, None),
+            (evidence_approval, None),
+        ]
+    )
     response = list_my_notifications(db, SimpleNamespace(id="user-b"), limit=20, offset=0)
 
     assert response[0].actor_username == "grace"
@@ -150,6 +172,10 @@ def test_notification_list_preserves_routing_fields_and_invitation_status():
     assert response[1].invitation_id == "invitation-1"
     assert response[1].invitation_status == "PENDING"
     assert response[2].group_invitation_id == "group-invitation-1"
+    assert response[3].notification_type == "EVIDENCE_APPROVED"
+    assert response[3].submission_id == "submission-1"
+    assert response[3].challenge_slug == "chess-rapid"
+    assert response[3].aura_rewarded == 250
 
 
 def test_group_message_notification_preserves_group_routing_fields():
