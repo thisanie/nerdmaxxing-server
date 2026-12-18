@@ -87,7 +87,12 @@ def challenge(kind, config=None):
 
 
 def user(identifier="user-1"):
-    return SimpleNamespace(id=identifier, is_admin=False)
+    return SimpleNamespace(
+        id=identifier,
+        username=identifier,
+        username_normalized=identifier.casefold(),
+        is_admin=False,
+    )
 
 
 def admin(identifier="admin-1"):
@@ -491,6 +496,8 @@ def configure_chess_com_challenge(challenge_value, participant_value, submission
 
 def test_chess_com_evidence_verification_completes_and_awards_aura(monkeypatch):
     db, current_user, _, challenge_value, participant_value, submission = create_review_database()
+    current_user.username = "aniket"
+    current_user.username_normalized = "aniket"
     configure_chess_com_challenge(challenge_value, participant_value, submission, db)
     monkeypatch.setattr(
         "app.api.evidence.fetch_profile",
@@ -498,7 +505,7 @@ def test_chess_com_evidence_verification_completes_and_awards_aura(monkeypatch):
             player_id="42",
             username="Player",
             avatar_url=None,
-            location=current_user.id,
+            location="Aniket",
         ),
     )
     monkeypatch.setattr(
@@ -556,7 +563,7 @@ def test_chess_com_evidence_verification_returns_false_when_requirement_fails(mo
             player_id="42",
             username="Player",
             avatar_url=None,
-            location=current_user.id,
+            location=current_user.username_normalized,
         ),
     )
     monkeypatch.setattr(
@@ -673,7 +680,7 @@ def test_chess_com_evidence_verification_rejects_reused_account(monkeypatch):
             player_id="42",
             username="Player",
             avatar_url=None,
-            location=current_user.id,
+            location=current_user.username_normalized,
         ),
     )
 

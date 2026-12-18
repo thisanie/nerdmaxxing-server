@@ -227,7 +227,12 @@ def verify_chess_com_evidence(
         .with_for_update()
     )
     already_linked = account is not None and account.provider_user_id == profile.player_id
-    if (profile.location or "").strip() != current_user.id and not already_linked:
+    expected_location = current_user.username_normalized
+    location_matches = (
+        expected_location is not None
+        and (profile.location or "").strip().casefold() == expected_location.casefold()
+    )
+    if not location_matches and not already_linked:
         return False
 
     existing_owner = db.scalar(

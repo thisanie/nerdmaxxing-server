@@ -1151,7 +1151,8 @@ Requires authentication and an active participation in an `EXTERNAL_ACCOUNT`
 challenge configured with the `chess_com` provider and `rapid_rating`
 requirements. The JSON body contains `chess_com_user_id`, the player's
 Chess.com username. For a first-time link or account change, the public
-Chess.com `Location` must exactly match the authenticated NerdMaxxing user ID.
+Chess.com `Location` must match the authenticated user's unique normalized
+NerdMaxxing username (case-insensitively), not the internal UUID.
 An account already linked to the caller remains valid if that marker has since
 been removed. The server fetches the latest Rapid
 rating and evaluates the challenge's configured requirements. A Chess.com

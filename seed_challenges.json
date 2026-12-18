@@ -3929,13 +3929,13 @@
 {
   "title": "Reach 1000 Rapid Rating on Chess.com",
   "short_description": "Verify a Chess.com account and reach a Rapid rating of at least 1000.",
-  "full_description": "Link your Chess.com account by temporarily adding your NerdMaxxing user ID to your public profile Location, then reach a Rapid rating of 1000 or higher. NerdMaxxing checks the public profile and latest Rapid rating.",
+  "full_description": "Link your Chess.com account by temporarily adding your NerdMaxxing username to your public profile Location, then reach a Rapid rating of 1000 or higher. NerdMaxxing checks the public profile and latest Rapid rating.",
   "difficulty_level": "INTERMEDIATE",
   "estimated_effort_min_minutes": 60,
   "estimated_effort_max_minutes": 600,
   "estimated_duration_minutes": 43200,
   "verification_type": "EXTERNAL_ACCOUNT",
-  "verification_instructions": "Enter your Chess.com username. For a first-time link or account change, temporarily set your public profile Location to your NerdMaxxing user ID. NerdMaxxing verifies the profile and checks your latest Rapid rating.",
+  "verification_instructions": "Enter your Chess.com username. For a first-time link or account change, temporarily set your public profile Location to your NerdMaxxing username (for example, aniket). NerdMaxxing verifies the profile and checks your latest Rapid rating.",
   "metrics": [
     {
       "key": "rapid_rating",
@@ -3959,7 +3959,7 @@
   ],
   "verification_config": {
     "kind": "EXTERNAL_ACCOUNT",
-    "instructions": "Enter your Chess.com username. For a first-time link or account change, temporarily set your public profile Location to your NerdMaxxing user ID. NerdMaxxing verifies the profile and checks your latest Rapid rating.",
+    "instructions": "Enter your Chess.com username. For a first-time link or account change, temporarily set your public profile Location to your NerdMaxxing username (for example, aniket). NerdMaxxing verifies the profile and checks your latest Rapid rating.",
     "required_runs": 1,
     "provider": {
       "id": "chess_com",
