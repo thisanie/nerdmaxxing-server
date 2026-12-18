@@ -45,6 +45,7 @@ class Settings(BaseSettings):
     refresh_auth_rate_limit: str = "30/minute"
     username_availability_rate_limit: str = "60/minute"
     discussion_post_rate_limit: str = "10/minute"
+    chess_com_public_check_rate_limit: str = "10/minute"
     chess_com_user_agent: str = "Nerdmaxxing/1.0 (contact: admin@nerdmaxxing.com)"
     chess_com_api_timeout_seconds: float = 8.0
     chess_com_challenge_ttl_minutes: int = 15

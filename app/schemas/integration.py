@@ -20,6 +20,23 @@ class ChessComStartRequest(BaseModel):
     username: str = Field(min_length=3, max_length=25)
 
 
+class ChessComPublicCheckRequest(BaseModel):
+    username: str = Field(
+        min_length=3,
+        max_length=25,
+        pattern=r"^[A-Za-z0-9][A-Za-z0-9_-]{2,24}$",
+    )
+
+
+class ChessComPublicCheckResponse(BaseModel):
+    provider_id: str = "chess_com"
+    username: str
+    profile_location: str | None
+    rapid_rating: int
+    rating_meets_1000: bool
+    observed_at: datetime
+
+
 class ChessComStartResponse(BaseModel):
     provider_id: str = "chess_com"
     challenge_id: str

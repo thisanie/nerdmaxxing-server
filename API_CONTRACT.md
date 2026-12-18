@@ -1060,6 +1060,12 @@ removes it and invalidates pending challenges. `GET
 /api/v1/integrations/chess_com/rating/rapid` fetches a short-lived server-side
 cache of the public Rapid rating and returns its observation timestamp.
 
+`POST /api/v1/integrations/chess_com/check` is an unauthenticated, read-only,
+rate-limited diagnostic endpoint. It accepts a Chess.com username and returns
+the public profile Location, latest Rapid rating, and whether that rating is at
+least 1000. It does not verify account ownership, link an account, complete a
+challenge, or award Aura; clients must not treat it as approval.
+
 The legacy `POST /api/v1/integrations/chess_com/connect` endpoint returns `410`
 and cannot create an unverified link. Chess.com requests use the configured
 identifiable `CHESS_COM_USER_AGENT`; no login scraping or client-supplied

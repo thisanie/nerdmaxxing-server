@@ -3,9 +3,38 @@ from types import SimpleNamespace
 
 import pytest
 from fastapi import HTTPException
+from fastapi.testclient import TestClient
 
 from app.api.integrations import confirm_chess_com_verification
+from app.main import app
 from app.services import chess_com
+
+
+def test_public_chess_com_check_is_unauthenticated_and_read_only(monkeypatch):
+    monkeypatch.setattr(
+        "app.api.integrations.fetch_profile",
+        lambda username: SimpleNamespace(
+            player_id="88880678",
+            username="thisanie",
+            avatar_url=None,
+            location="aniket",
+        ),
+    )
+    monkeypatch.setattr(
+        "app.api.integrations.fetch_rapid_rating",
+        lambda username: SimpleNamespace(value=1067, observed_at=datetime.utcnow()),
+    )
+
+    response = TestClient(app).post(
+        "/api/v1/integrations/chess_com/check",
+        json={"username": "Thisanie"},
+    )
+
+    assert response.status_code == 200
+    assert response.json()["username"] == "thisanie"
+    assert response.json()["profile_location"] == "aniket"
+    assert response.json()["rapid_rating"] == 1067
+    assert response.json()["rating_meets_1000"] is True
 
 
 def test_profile_and_rapid_rating_are_parsed_from_public_api(monkeypatch):

@@ -4,13 +4,13 @@ import secrets
 import re
 from datetime import datetime, timedelta
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Request, status
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
-from app.core.dependencies import get_current_user, get_db
+from app.core.dependencies import get_current_user, get_db, limiter
 from app.models.integration import (
     ExternalAccountConnection,
     ExternalAccountVerificationChallenge,
@@ -18,6 +18,8 @@ from app.models.integration import (
 from app.models.user import User
 from app.schemas.integration import (
     ChessComConfirmRequest,
+    ChessComPublicCheckRequest,
+    ChessComPublicCheckResponse,
     ChessComRatingResponse,
     ChessComStartRequest,
     ChessComStartResponse,
@@ -64,6 +66,27 @@ def _chess_error(error: ChessComError) -> HTTPException:
     if isinstance(error, ChessComUnavailable):
         return HTTPException(status_code=503, detail="Chess.com is temporarily unavailable.")
     return HTTPException(status_code=502, detail="Chess.com returned invalid player data.")
+
+
+@router.post("/chess_com/check", response_model=ChessComPublicCheckResponse)
+@limiter.limit(settings.chess_com_public_check_rate_limit)
+def check_public_chess_com_profile(
+    request: Request,
+    payload: ChessComPublicCheckRequest,
+) -> ChessComPublicCheckResponse:
+    try:
+        profile = fetch_profile(payload.username)
+        rating = fetch_rapid_rating(profile.username)
+    except ChessComError as error:
+        raise _chess_error(error) from error
+
+    return ChessComPublicCheckResponse(
+        username=profile.username,
+        profile_location=profile.location,
+        rapid_rating=rating.value,
+        rating_meets_1000=rating.value >= 1000,
+        observed_at=rating.observed_at,
+    )
 
 
 def _hash_code(code: str) -> str:
