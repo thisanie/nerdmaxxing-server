@@ -258,12 +258,21 @@ class VerificationAccountResponse(BaseModel):
     verified_at: datetime
 
 
+class VerificationInputFieldResponse(BaseModel):
+    key: str
+    label: str
+    type: str = "text"
+    required: bool = True
+
+
 class VerificationProviderResponse(BaseModel):
     id: str
     name: str
     connect_url: str
+    verify_url: str | None = None
     connected: bool
     account: VerificationAccountResponse | None = None
+    input_fields: list[VerificationInputFieldResponse] = Field(default_factory=list)
 
 
 class VerificationRequirementResponse(BaseModel):

@@ -10,6 +10,7 @@ from app.schemas.challenge import (
     VerificationAccountResponse,
     VerificationCompletionResponse,
     VerificationEvidenceResponse,
+    VerificationInputFieldResponse,
     VerificationProviderResponse,
     VerificationRequirementResponse,
     VerificationStateResponse,
@@ -58,6 +59,27 @@ def verification_config(challenge: Challenge) -> dict:
                 "connect_url": "/api/v1/integrations/chess_com/start",
             },
         )
+        provider = config["provider"]
+        requirements = config.get("requirements") or challenge.requirements or []
+        if provider.get("id") == "chess_com" and any(
+            (requirement.get("key") or requirement.get("metric_key")) == "rapid_rating"
+            for requirement in requirements
+        ):
+            provider.setdefault(
+                "input_fields",
+                [
+                    {
+                        "key": "chess_com_user_id",
+                        "label": "Chess.com username",
+                        "type": "text",
+                        "required": True,
+                    }
+                ],
+            )
+            provider.setdefault(
+                "verify_url",
+                "/api/v1/evidence/participation/{participant_id}/chess_com/verify",
+            )
         config.setdefault(
             "evidence",
             {
@@ -140,8 +162,13 @@ def challenge_verification(
                 "connect_url",
                 f"/api/v1/integrations/{provider_config['id']}/connect",
             ),
+            verify_url=provider_config.get("verify_url"),
             connected=connection is not None,
             account=account,
+            input_fields=[
+                VerificationInputFieldResponse(**field)
+                for field in provider_config.get("input_fields", [])
+            ],
         )
     evidence = config["evidence"]
     completion = config["completion"]

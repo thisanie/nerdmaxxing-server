@@ -28,6 +28,14 @@ class TextEvidenceSubmissionRequest(BaseModel):
     explanation: str | None = Field(default=None, max_length=5000)
 
 
+class ChessComEvidenceVerificationRequest(BaseModel):
+    chess_com_user_id: str = Field(
+        min_length=3,
+        max_length=25,
+        pattern=r"^[A-Za-z0-9][A-Za-z0-9_-]{2,24}$",
+    )
+
+
 class EvidenceApprovalStatusResponse(BaseModel):
     is_approved: bool
     note: str | None = None

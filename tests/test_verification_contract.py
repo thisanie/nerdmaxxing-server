@@ -18,6 +18,7 @@ from app.api.evidence import (
     get_owned_participation,
     submit_evidence,
     submit_text_evidence,
+    verify_chess_com_evidence,
     verify_evidence,
 )
 from app.api.users import get_profile
@@ -26,11 +27,16 @@ from app.models.aura import AuraTransaction
 from app.models.challenge import Challenge
 from app.models.evidence import EvidenceItem, EvidenceSubmission
 from app.models.follow import UserFollow
+from app.models.integration import ExternalAccountConnection
 from app.models.invitation import Notification
 from app.models.participation import ChallengeParticipant
 from app.models.skill import UserSkill
 from app.models.user import User
-from app.schemas.evidence import EvidenceVerificationRequest, TextEvidenceSubmissionRequest
+from app.schemas.evidence import (
+    ChessComEvidenceVerificationRequest,
+    EvidenceVerificationRequest,
+    TextEvidenceSubmissionRequest,
+)
 from app.services.verification_service import challenge_verification, verification_state
 
 
@@ -154,6 +160,38 @@ def test_detail_verification_payloads_have_canonical_kinds():
     external_response = challenge_verification(external, db)
     assert external_response.kind == "EXTERNAL_ACCOUNT"
     assert external_response.provider.connected is False
+
+
+def test_external_account_config_exposes_provider_input_fields():
+    chess = challenge(
+        "EXTERNAL_ACCOUNT",
+        {
+            "kind": "EXTERNAL_ACCOUNT",
+            "provider": {
+                "id": "chess_com",
+                "name": "Chess.com",
+                "verify_url": "/api/v1/evidence/participation/{participant_id}/chess_com/verify",
+                "input_fields": [
+                    {
+                        "key": "chess_com_user_id",
+                        "label": "Chess.com username",
+                        "type": "text",
+                        "required": True,
+                    }
+                ],
+            },
+            "requirements": [
+                {"key": "rapid_rating", "operator": "AT_LEAST", "value": 1000}
+            ],
+        },
+    )
+
+    response = challenge_verification(chess, FakeDb())
+
+    assert response.provider.input_fields[0].key == "chess_com_user_id"
+    assert response.provider.input_fields[0].type == "text"
+    assert response.provider.input_fields[0].required is True
+    assert response.provider.verify_url == "/api/v1/evidence/participation/{participant_id}/chess_com/verify"
 
 
 def test_missing_video_file_returns_422(monkeypatch):
@@ -410,6 +448,249 @@ def create_review_database():
     db.add_all([current_user, reviewer, challenge_value, participant_value, submission])
     db.commit()
     return db, current_user, reviewer, challenge_value, participant_value, submission
+
+
+def configure_chess_com_challenge(challenge_value, participant_value, submission, db):
+    db.delete(submission)
+    challenge_value.verification_type = "EXTERNAL_ACCOUNT"
+    challenge_value.requirements = [
+        {
+            "metric_key": "rapid_rating",
+            "operator": "AT_LEAST",
+            "value": 1000,
+            "label": "Rapid rating",
+        }
+    ]
+    challenge_value.verification_config = {
+        "kind": "EXTERNAL_ACCOUNT",
+        "provider": {
+            "id": "chess_com",
+            "name": "Chess.com",
+            "input_fields": [
+                {
+                    "key": "chess_com_user_id",
+                    "label": "Chess.com username",
+                    "type": "text",
+                    "required": True,
+                }
+            ],
+        },
+        "requirements": [
+            {
+                "key": "rapid_rating",
+                "operator": "AT_LEAST",
+                "value": 1000,
+            }
+        ],
+    }
+    participant_value.status = "IN_PROGRESS"
+    participant_value.verification_status = "NOT_SUBMITTED"
+    participant_value.completion_status = "INCOMPLETE"
+    db.commit()
+
+
+def test_chess_com_evidence_verification_completes_and_awards_aura(monkeypatch):
+    db, current_user, _, challenge_value, participant_value, submission = create_review_database()
+    configure_chess_com_challenge(challenge_value, participant_value, submission, db)
+    monkeypatch.setattr(
+        "app.api.evidence.fetch_profile",
+        lambda username: SimpleNamespace(
+            player_id="42",
+            username="Player",
+            avatar_url=None,
+            location=current_user.id,
+        ),
+    )
+    monkeypatch.setattr(
+        "app.api.evidence.fetch_rapid_rating",
+        lambda username: SimpleNamespace(value=1234, observed_at=datetime.utcnow()),
+    )
+    monkeypatch.setattr("app.api.evidence.send_notification_push", lambda *args: None)
+
+    result = verify_chess_com_evidence(
+        participant_value.id,
+        ChessComEvidenceVerificationRequest(chess_com_user_id="Player"),
+        db,
+        current_user,
+    )
+
+    verified_submission = db.scalar(
+        select(EvidenceSubmission).where(
+            EvidenceSubmission.participant_id == participant_value.id
+        )
+    )
+    connection = db.scalar(
+        select(ExternalAccountConnection).where(
+            ExternalAccountConnection.user_id == current_user.id,
+            ExternalAccountConnection.provider_user_id == "42",
+        )
+    )
+    assert result is True
+    assert verified_submission.status == "VERIFIED"
+    assert participant_value.status == "COMPLETED"
+    assert participant_value.verification_status == "VERIFIED"
+    assert connection is not None
+    assert current_user.aura_points == verified_submission.aura_rewarded
+    assert verified_submission.aura_rewarded > 0
+    assert verify_chess_com_evidence(
+        participant_value.id,
+        ChessComEvidenceVerificationRequest(chess_com_user_id="Player"),
+        db,
+        current_user,
+    ) is True
+    assert db.scalar(
+        select(func.count()).select_from(AuraTransaction).where(
+            AuraTransaction.user_id == current_user.id,
+            AuraTransaction.reference_type == "EVIDENCE_SUBMISSION",
+            AuraTransaction.reference_id == verified_submission.id,
+        )
+    ) == 1
+
+
+def test_chess_com_evidence_verification_returns_false_when_requirement_fails(monkeypatch):
+    db, current_user, _, challenge_value, participant_value, submission = create_review_database()
+    configure_chess_com_challenge(challenge_value, participant_value, submission, db)
+    monkeypatch.setattr(
+        "app.api.evidence.fetch_profile",
+        lambda username: SimpleNamespace(
+            player_id="42",
+            username="Player",
+            avatar_url=None,
+            location=current_user.id,
+        ),
+    )
+    monkeypatch.setattr(
+        "app.api.evidence.fetch_rapid_rating",
+        lambda username: SimpleNamespace(value=999, observed_at=datetime.utcnow()),
+    )
+
+    result = verify_chess_com_evidence(
+        participant_value.id,
+        ChessComEvidenceVerificationRequest(chess_com_user_id="Player"),
+        db,
+        current_user,
+    )
+
+    assert result is False
+    assert participant_value.status == "IN_PROGRESS"
+    assert db.scalar(
+        select(EvidenceSubmission).where(
+            EvidenceSubmission.participant_id == participant_value.id
+        )
+    ) is None
+    assert db.scalar(
+        select(ExternalAccountConnection).where(
+            ExternalAccountConnection.user_id == current_user.id
+        )
+    ) is None
+
+
+def test_chess_com_evidence_verification_requires_user_id_in_profile_location(monkeypatch):
+    db, current_user, _, challenge_value, participant_value, submission = create_review_database()
+    configure_chess_com_challenge(challenge_value, participant_value, submission, db)
+    monkeypatch.setattr(
+        "app.api.evidence.fetch_profile",
+        lambda username: SimpleNamespace(
+            player_id="42",
+            username="Player",
+            avatar_url=None,
+            location="someone-else",
+        ),
+    )
+    monkeypatch.setattr(
+        "app.api.evidence.fetch_rapid_rating",
+        lambda username: pytest.fail("Rating must not be fetched before ownership is verified."),
+    )
+
+    result = verify_chess_com_evidence(
+        participant_value.id,
+        ChessComEvidenceVerificationRequest(chess_com_user_id="Player"),
+        db,
+        current_user,
+    )
+
+    assert result is False
+    assert db.scalar(
+        select(ExternalAccountConnection).where(
+            ExternalAccountConnection.user_id == current_user.id
+        )
+    ) is None
+
+
+def test_chess_com_evidence_verification_reuses_previously_linked_account(monkeypatch):
+    db, current_user, _, challenge_value, participant_value, submission = create_review_database()
+    configure_chess_com_challenge(challenge_value, participant_value, submission, db)
+    db.add(
+        ExternalAccountConnection(
+            user_id=current_user.id,
+            provider_id="chess_com",
+            provider_user_id="42",
+            username="Player",
+        )
+    )
+    db.commit()
+    monkeypatch.setattr(
+        "app.api.evidence.fetch_profile",
+        lambda username: SimpleNamespace(
+            player_id="42",
+            username="Player",
+            avatar_url=None,
+            location=None,
+        ),
+    )
+    monkeypatch.setattr(
+        "app.api.evidence.fetch_rapid_rating",
+        lambda username: SimpleNamespace(value=1234, observed_at=datetime.utcnow()),
+    )
+    monkeypatch.setattr("app.api.evidence.send_notification_push", lambda *args: None)
+
+    result = verify_chess_com_evidence(
+        participant_value.id,
+        ChessComEvidenceVerificationRequest(chess_com_user_id="Player"),
+        db,
+        current_user,
+    )
+
+    assert result is True
+    assert participant_value.status == "COMPLETED"
+
+
+def test_chess_com_evidence_verification_rejects_reused_account(monkeypatch):
+    db, current_user, reviewer, challenge_value, participant_value, submission = create_review_database()
+    configure_chess_com_challenge(challenge_value, participant_value, submission, db)
+    db.add(
+        ExternalAccountConnection(
+            user_id=reviewer.id,
+            provider_id="chess_com",
+            provider_user_id="42",
+            username="Player",
+        )
+    )
+    db.commit()
+    monkeypatch.setattr(
+        "app.api.evidence.fetch_profile",
+        lambda username: SimpleNamespace(
+            player_id="42",
+            username="Player",
+            avatar_url=None,
+            location=current_user.id,
+        ),
+    )
+
+    result = verify_chess_com_evidence(
+        participant_value.id,
+        ChessComEvidenceVerificationRequest(chess_com_user_id="Player"),
+        db,
+        current_user,
+    )
+
+    assert result is False
+    assert participant_value.status == "IN_PROGRESS"
+    assert db.scalar(
+        select(EvidenceSubmission).where(
+            EvidenceSubmission.participant_id == participant_value.id
+        )
+    ) is None
 
 
 def test_admin_approval_completes_and_awards_aura_once(monkeypatch):

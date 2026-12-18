@@ -3777,6 +3777,87 @@
           ]
         }
       ]
+    },
+    {
+      "title": "Reach 1000 Rapid Rating on Chess.com",
+      "short_description": "Verify a Chess.com account and reach a Rapid rating of at least 1000.",
+      "full_description": "Link your Chess.com account by temporarily adding your NerdMaxxing user ID to your public profile Location, then reach a Rapid rating of 1000 or higher. NerdMaxxing checks the public profile and latest Rapid rating.",
+      "difficulty_level": "INTERMEDIATE",
+      "estimated_effort_min_minutes": 60,
+      "estimated_effort_max_minutes": 600,
+      "estimated_duration_minutes": 43200,
+      "verification_type": "EXTERNAL_ACCOUNT",
+      "verification_instructions": "Enter your Chess.com username. For a first-time link or account change, temporarily set your public profile Location to your NerdMaxxing user ID. NerdMaxxing verifies the profile and checks your latest Rapid rating.",
+      "metrics": [
+        {
+          "key": "rapid_rating",
+          "label": "Chess.com Rapid rating",
+          "kind": "RATING",
+          "unit": "rating",
+          "target": 1000,
+          "direction": "AT_LEAST",
+          "is_primary": true,
+          "format": "INTEGER"
+        }
+      ],
+      "requirements": [
+        {
+          "metric_key": "rapid_rating",
+          "operator": "AT_LEAST",
+          "value": 1000,
+          "unit": "rating",
+          "label": "Reach a Chess.com Rapid rating of at least 1000"
+        }
+      ],
+      "verification_config": {
+        "kind": "EXTERNAL_ACCOUNT",
+        "instructions": "Enter your Chess.com username. For a first-time link or account change, temporarily set your public profile Location to your NerdMaxxing user ID. NerdMaxxing verifies the profile and checks your latest Rapid rating.",
+        "required_runs": 1,
+        "provider": {
+          "id": "chess_com",
+          "name": "Chess.com",
+          "connect_url": "/api/v1/integrations/chess_com/start",
+          "verify_url": "/api/v1/evidence/participation/{participant_id}/chess_com/verify",
+          "input_fields": [
+            {
+              "key": "chess_com_user_id",
+              "label": "Chess.com username",
+              "type": "text",
+              "required": true
+            }
+          ]
+        },
+        "requirements": [
+          {
+            "key": "rapid_rating",
+            "label": "Chess.com Rapid rating",
+            "operator": "AT_LEAST",
+            "value": 1000,
+            "unit": "rating"
+          }
+        ],
+        "evidence": {
+          "allowed_types": ["ACCOUNT_CONNECTION"],
+          "requires_file": false,
+          "requires_explanation": false,
+          "max_file_size_bytes": null,
+          "max_duration_seconds": null,
+          "allowed_mime_types": []
+        },
+        "completion": {
+          "mode": "AUTOMATIC",
+          "requires_review": false
+        }
+      },
+      "resources": [
+        {
+          "title": "Chess.com Rapid Chess",
+          "url": "https://www.chess.com/play/online",
+          "resource_type": "LINK",
+          "rationale": "Play Rapid games on Chess.com and track your rating.",
+          "order_index": 0
+        }
+      ]
     }
   ]
 }

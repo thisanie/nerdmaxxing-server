@@ -656,7 +656,11 @@ For `VIDEO_UPLOAD`, the canonical evidence configuration is `VIDEO`, required,
 with a 50 MiB maximum, 120-second maximum duration, and MIME types
 `video/mp4` and `video/quicktime`; completion is `REVIEW` and requires review.
 For `EXTERNAL_ACCOUNT`, `provider` contains the provider ID, display name,
-connection URL, current connection state, and account when connected.
+connection URL, optional verification URL, current connection state, account
+when connected, and any provider-specific `input_fields` the client must render.
+For Chess.com Rapid rating challenges, the input field is `chess_com_user_id`
+(the player's Chess.com username). When `verify_url` is present, the client
+should render those fields and submit them to that endpoint.
 
 ### `POST /api/v1/challenges`
 
@@ -1132,6 +1136,32 @@ Request:
 {
   "text_content": "I completed the challenge and learned the key concepts.",
   "explanation": "I followed the challenge instructions."
+}
+```
+
+### `POST /api/v1/evidence/participation/{participant_id}/chess_com/verify`
+
+Requires authentication and an active participation in an `EXTERNAL_ACCOUNT`
+challenge configured with the `chess_com` provider and `rapid_rating`
+requirements. The JSON body contains `chess_com_user_id`, the player's
+Chess.com username. For a first-time link or account change, the public
+Chess.com `Location` must exactly match the authenticated NerdMaxxing user ID.
+An account already linked to the caller remains valid if that marker has since
+been removed. The server fetches the latest Rapid
+rating and evaluates the challenge's configured requirements. A Chess.com
+player ID already linked to another NerdMaxxing user cannot be reused.
+
+The response body is the JSON boolean `true` or `false`. `true` means the
+evidence was verified, the participation completed, and Aura was awarded once.
+`false` means the profile marker, account uniqueness, or rating requirements
+were not satisfied. Chess.com API errors return an appropriate error response
+instead of being treated as a failed verification.
+
+Request:
+
+```json
+{
+  "chess_com_user_id": "player"
 }
 ```
 
