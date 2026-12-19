@@ -78,7 +78,7 @@ def create_daily_quest(
         verification_type=payload.verification_type,
         resource_url=str(payload.resource_url) if payload.resource_url else None,
         related_challenge_id=payload.related_challenge_id,
-        aura_reward=payload.aura_reward,
+        aura_reward=200,
         status="DRAFT",
         created_by=current_user.id,
         questions=[

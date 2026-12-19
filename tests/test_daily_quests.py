@@ -83,6 +83,21 @@ def test_schema_upgrade_normalizes_daily_quest_rewards():
     assert quest.aura_reward == 200
 
 
+def test_daily_quest_creation_ignores_submitted_aura_reward():
+    db = make_db()
+    admin, _ = make_users(db)
+    payload_data = quest_payload().model_dump()
+    payload_data["aura_reward"] = 75
+    payload = DailyQuestCreate.model_validate(payload_data)
+
+    response = create_daily_quest(payload, db, admin)
+
+    quest = db.get(DailyQuest, response.id)
+    assert response.aura_reward == 200
+    assert quest is not None
+    assert quest.aura_reward == 200
+
+
 def make_users(db: Session) -> tuple[User, User]:
     admin = User(id="admin-1", username="admin", is_admin=True)
     user = User(id="user-1", username="user", timezone_name="UTC")

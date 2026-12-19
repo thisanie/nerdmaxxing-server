@@ -715,7 +715,7 @@ Daily Quests are short standalone activities, separate from Major Challenges. Th
 
 ### `POST /api/v1/admin/daily-quests`
 
-Requires an authenticated admin. Creates a private draft. Fields include title, descriptions/instructions, category (`KNOWLEDGE`, `PHYSICAL`, `CREATIVE`, `PRACTICAL`, or `MENTAL`), estimated minutes (5-15), verification type (`QUIZ`, `IMAGE`, or `VIDEO`), optional resource URL, optional `related_challenge_id`, and Aura reward (1-10, default 2).
+Requires an authenticated admin. Creates a private draft. Fields include title, descriptions/instructions, category (`KNOWLEDGE`, `PHYSICAL`, `CREATIVE`, `PRACTICAL`, or `MENTAL`), estimated minutes (5-15), verification type (`QUIZ`, `IMAGE`, or `VIDEO`), and optional resource URL and `related_challenge_id`. `aura_reward` is accepted for compatibility but ignored; every Daily Quest is created with a 200-point reward.
 
 For `QUIZ`, provide `questions`; each contains `prompt`, 2-6 `options`, and `correct_option_index`. Quiz questions are required for `QUIZ` and rejected for media quests. Correct answers are returned only by admin endpoints. User-facing quest responses never contain answer keys.
 
